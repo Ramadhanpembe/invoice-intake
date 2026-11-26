@@ -1,0 +1,35 @@
+{
+    "type": "object",
+    "properties": {
+        "invoice_number":   { "type": ["string", "null"] },
+        "invoice_date":     { "type": ["string", "null"], "description": "YYYY-MM-DD" },
+        "supplier_name":    { "type": ["string", "null"] },
+        "customer_name":    { "type": ["string", "null"] },
+        "currency":         { "type": ["string", "null"] },
+        "rows": { 
+            "type": "array",
+            "items": { 
+                "type": "object",
+                "properties": {
+                    "description":  { "type": ["string", "null"] },
+                    "quantity":     { "type": ["number", "null"] },
+                    "unit_price":   { "type": ["number", "null"] },
+                    "amount":       { "type": "number" },
+                    "confidence":   { "type": "string", "enum": ["low", "medium", "high"] }
+                },
+                "required": ["description", "quantity", "unit_price", "amount", "confidence"],
+                "additionalProperties": false
+            }
+        },
+        "subtotal":         { "type": ["number", "null"] },
+        "tax":              { "type": ["number", "null"] },
+        "total":            { "type": ["number", "null"] },
+        "document_type":    { "type": "string", "enum": ["invoice", "receipt"] },
+        "confidence":       { "type": "string", "enum": ["low", "medium", "high"] }
+    },
+    "required": [
+        "supplier_name", "customer_name", "invoice_number", "invoice_date", "currency",
+        "rows", "subtotal", "tax", "total", "document_type", "confidence"
+    ],
+    "additionalProperties": false
+}

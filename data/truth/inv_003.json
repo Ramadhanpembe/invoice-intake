@@ -1,0 +1,50 @@
+{
+    "invoice_number": "INV_5748",
+    "invoice_date": "2026-09-17",
+    "supplier_name": "Lara Stationery Services",
+    "customer_name": "Lynda Microfinance Bank",
+    "currency": "USD",
+    "rows": [
+        {
+            "description": "Monthly cleaning service",
+            "quantity": 3,
+            "unit_price": 343.38,
+            "amount": 1030.14
+        },
+        {
+            "description": "Lunch catering, per person",
+            "quantity": 3,
+            "unit_price": 7.73,
+            "amount": 23.19
+        },
+        {
+            "description": "USB-C cable",
+            "quantity": 1,
+            "unit_price": 11.31,
+            "amount": 11.31
+        },
+        {
+            "description": "Printer toner cartridge",
+            "quantity": 8,
+            "unit_price": 104.96,
+            "amount": 839.68
+        },
+        {
+            "description": "Monthly cleaning service",
+            "quantity": 3,
+            "unit_price": 305.97,
+            "amount": 917.91
+        }
+    ],
+    "subtotal": 2822.23,
+    "tax": 0.0,
+    "total": 2822.23,
+    "document_type": "invoice",
+    "_meta": {
+        "file": "inv_003.pdf",
+        "tax_rate": 0.0,
+        "total_is_wrong": false,
+        "correct_total": 2822.23,
+        "date_format": "%d %B %Y"
+    }
+}

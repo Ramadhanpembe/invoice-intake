@@ -1,0 +1,50 @@
+{
+    "invoice_number": "INV_9505",
+    "invoice_date": "2026-06-08",
+    "supplier_name": "Lara Stationery Services",
+    "customer_name": "Maimuna Catering Services",
+    "currency": "KES",
+    "rows": [
+        {
+            "description": "Website hosting, 12 months",
+            "quantity": 8,
+            "unit_price": 9836.47,
+            "amount": 78691.76
+        },
+        {
+            "description": "Lunch catering, per person",
+            "quantity": 3,
+            "unit_price": 811.39,
+            "amount": 2434.17
+        },
+        {
+            "description": "Website hosting, 12 months",
+            "quantity": 1,
+            "unit_price": 8108.73,
+            "amount": 8108.73
+        },
+        {
+            "description": "Monthly cleaning service",
+            "quantity": 7,
+            "unit_price": 31674.79,
+            "amount": 221723.53
+        },
+        {
+            "description": "A4 paper, box of 5 reams",
+            "quantity": 2,
+            "unit_price": 2485.19,
+            "amount": 4970.38
+        }
+    ],
+    "subtotal": 315928.57,
+    "tax": 56867.14,
+    "total": 372795.71,
+    "document_type": "invoice",
+    "_meta": {
+        "file": "inv_026.pdf",
+        "tax_rate": 0.18,
+        "total_is_wrong": false,
+        "correct_total": 372795.71,
+        "date_format": "%b %d, %Y"
+    }
+}

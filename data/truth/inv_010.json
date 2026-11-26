@@ -1,0 +1,32 @@
+{
+    "invoice_number": "INV_4201",
+    "invoice_date": "2026-08-17",
+    "supplier_name": "Kilima Store Limited",
+    "customer_name": "Maimuna Catering Services",
+    "currency": "EUR",
+    "rows": [
+        {
+            "description": "Website hosting, 12 months",
+            "quantity": 1,
+            "unit_price": 155.53,
+            "amount": 155.53
+        },
+        {
+            "description": "A4 paper, box of 5 reams",
+            "quantity": 6,
+            "unit_price": 26.62,
+            "amount": 159.72
+        }
+    ],
+    "subtotal": 315.25,
+    "tax": 0.0,
+    "total": 315.25,
+    "document_type": "invoice",
+    "_meta": {
+        "file": "inv_010.pdf",
+        "tax_rate": 0.0,
+        "total_is_wrong": false,
+        "correct_total": 315.25,
+        "date_format": "%d %B %Y"
+    }
+}

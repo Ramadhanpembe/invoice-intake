@@ -1,0 +1,44 @@
+{
+    "invoice_number": "INV_5357",
+    "invoice_date": "2026-04-15",
+    "supplier_name": "Zaira Collections",
+    "customer_name": "Maimuna Catering Services",
+    "currency": "EUR",
+    "rows": [
+        {
+            "description": "Website hosting, 12 months",
+            "quantity": 10,
+            "unit_price": 178.21,
+            "amount": 1782.1
+        },
+        {
+            "description": "A4 paper, box of 5 reams",
+            "quantity": 9,
+            "unit_price": 25.51,
+            "amount": 229.59
+        },
+        {
+            "description": "Office chair",
+            "quantity": 1,
+            "unit_price": 94.13,
+            "amount": 94.13
+        },
+        {
+            "description": "A4 paper, box of 5 reams",
+            "quantity": 7,
+            "unit_price": 34.8,
+            "amount": 243.6
+        }
+    ],
+    "subtotal": 2349.42,
+    "tax": 0.0,
+    "total": 2354.42,
+    "document_type": "invoice",
+    "_meta": {
+        "file": "inv_017.pdf",
+        "tax_rate": 0.0,
+        "total_is_wrong": true,
+        "correct_total": 2349.42,
+        "date_format": "%d %B %Y"
+    }
+}

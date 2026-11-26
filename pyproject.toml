@@ -1,0 +1,26 @@
+[project]
+name = "invoice-intake"
+version = "0.1.0"
+description = "Reads invoice PDFs with Claude and turns them into JSON for accounting"
+readme = "README.md"
+authors = [
+    { name = "Ramadhan", email = "baraapembe@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "anthropic>=2.14.0",
+    "click>=8.5.1",
+    "python-dotenv>=1.2.4",
+]
+
+[project.scripts]
+invoice-intake = "invoice_intake.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "reportlab>=5.1.1",
+]

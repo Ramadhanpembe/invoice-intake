@@ -1,0 +1,56 @@
+{
+    "invoice_number": "INV_9592",
+    "invoice_date": "2026-06-01",
+    "supplier_name": "Nyota Tech Limited",
+    "customer_name": "Mning Furniture",
+    "currency": "KES",
+    "rows": [
+        {
+            "description": "Website hosting, 12 months",
+            "quantity": 9,
+            "unit_price": 23030.49,
+            "amount": 207274.41
+        },
+        {
+            "description": "Printer toner cartridge",
+            "quantity": 8,
+            "unit_price": 7166.77,
+            "amount": 57334.16
+        },
+        {
+            "description": "USB-C cable",
+            "quantity": 5,
+            "unit_price": 917.89,
+            "amount": 4589.45
+        },
+        {
+            "description": "A4 paper, box of 5 reams",
+            "quantity": 7,
+            "unit_price": 4268.47,
+            "amount": 29879.29
+        },
+        {
+            "description": "USB-C cable",
+            "quantity": 10,
+            "unit_price": 1504.03,
+            "amount": 15040.3
+        },
+        {
+            "description": "Printer toner cartridge",
+            "quantity": 4,
+            "unit_price": 13823.99,
+            "amount": 55295.96
+        }
+    ],
+    "subtotal": 369413.57,
+    "tax": 0.0,
+    "total": 369413.57,
+    "document_type": "invoice",
+    "_meta": {
+        "file": "inv_025.pdf",
+        "tax_rate": 0.0,
+        "total_is_wrong": false,
+        "correct_total": 369413.57,
+        "date_format": "%b %d, %Y"
+    }
+}

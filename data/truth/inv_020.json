@@ -1,0 +1,26 @@
+{
+    "invoice_number": "INV_6488",
+    "invoice_date": "2026-04-23",
+    "supplier_name": "Bahari Auto Agency",
+    "customer_name": "A&D Logistics",
+    "currency": "EUR",
+    "rows": [
+        {
+            "description": "Printer toner cartridge",
+            "quantity": 2,
+            "unit_price": 46.42,
+            "amount": 92.84
+        }
+    ],
+    "subtotal": 92.84,
+    "tax": 14.85,
+    "total": 107.69,
+    "document_type": "invoice",
+    "_meta": {
+        "file": "inv_020.pdf",
+        "tax_rate": 0.16,
+        "total_is_wrong": false,
+        "correct_total": 107.69,
+        "date_format": "%d %B %Y"
+    }
+}

@@ -1,0 +1,38 @@
+{
+    "invoice_number": "INV_7609",
+    "invoice_date": "2026-04-30",
+    "supplier_name": "Bahari Auto Agency",
+    "customer_name": "A&D Logistics",
+    "currency": "KES",
+    "rows": [
+        {
+            "description": "Website hosting, 12 months",
+            "quantity": 6,
+            "unit_price": 23828.95,
+            "amount": 142973.7
+        },
+        {
+            "description": "Website hosting, 12 months",
+            "quantity": 2,
+            "unit_price": 16934.68,
+            "amount": 33869.36
+        },
+        {
+            "description": "USB-C cable",
+            "quantity": 10,
+            "unit_price": 1285.93,
+            "amount": 12859.3
+        }
+    ],
+    "subtotal": 189702.36,
+    "tax": 30352.38,
+    "total": 220054.74,
+    "document_type": "invoice",
+    "_meta": {
+        "file": "inv_021.pdf",
+        "tax_rate": 0.16,
+        "total_is_wrong": false,
+        "correct_total": 220054.74,
+        "date_format": "%Y-%m-%d"
+    }
+}

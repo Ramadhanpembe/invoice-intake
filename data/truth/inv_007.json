@@ -1,0 +1,32 @@
+{
+    "invoice_number": "INV_4120",
+    "invoice_date": "2026-02-18",
+    "supplier_name": "Kilima Store Limited",
+    "customer_name": "A&D Logistics",
+    "currency": "KES",
+    "rows": [
+        {
+            "description": "USB-C cable",
+            "quantity": 4,
+            "unit_price": 1370.87,
+            "amount": 5483.48
+        },
+        {
+            "description": "A4 paper, box of 5 reams",
+            "quantity": 10,
+            "unit_price": 2911.89,
+            "amount": 29118.9
+        }
+    ],
+    "subtotal": 34602.38,
+    "tax": 5536.38,
+    "total": 40138.76,
+    "document_type": "invoice",
+    "_meta": {
+        "file": "inv_007.pdf",
+        "tax_rate": 0.16,
+        "total_is_wrong": false,
+        "correct_total": 40138.76,
+        "date_format": "%b %d, %Y"
+    }
+}

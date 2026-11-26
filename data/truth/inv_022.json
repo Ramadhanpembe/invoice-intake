@@ -1,0 +1,26 @@
+{
+    "invoice_number": "INV_9732",
+    "invoice_date": "2026-09-03",
+    "supplier_name": "Zaira Collections",
+    "customer_name": "A&D Logistics",
+    "currency": "TZS",
+    "rows": [
+        {
+            "description": "Lunch catering, per person",
+            "quantity": 2,
+            "unit_price": 35283.86,
+            "amount": 70567.72
+        }
+    ],
+    "subtotal": 70567.72,
+    "tax": 11290.84,
+    "total": 81858.56,
+    "document_type": "invoice",
+    "_meta": {
+        "file": "inv_022.pdf",
+        "tax_rate": 0.16,
+        "total_is_wrong": false,
+        "correct_total": 81858.56,
+        "date_format": "%b %d, %Y"
+    }
+}

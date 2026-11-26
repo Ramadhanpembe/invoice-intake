@@ -1,0 +1,44 @@
+{
+    "invoice_number": "INV_5709",
+    "invoice_date": "2026-11-04",
+    "supplier_name": "Nyota Tech Limited",
+    "customer_name": "Maimuna Catering Services",
+    "currency": "TZS",
+    "rows": [
+        {
+            "description": "Printer toner cartridge",
+            "quantity": 10,
+            "unit_price": 203945.45,
+            "amount": 2039454.5
+        },
+        {
+            "description": "Printer toner cartridge",
+            "quantity": 10,
+            "unit_price": 252774.21,
+            "amount": 2527742.1
+        },
+        {
+            "description": "Monthly cleaning service",
+            "quantity": 6,
+            "unit_price": 1029542.83,
+            "amount": 6177256.98
+        },
+        {
+            "description": "A4 paper, box of 5 reams",
+            "quantity": 5,
+            "unit_price": 66276.31,
+            "amount": 331381.55
+        }
+    ],
+    "subtotal": 11075835.13,
+    "tax": 1772133.62,
+    "total": 12847968.75,
+    "document_type": "invoice",
+    "_meta": {
+        "file": "inv_024.pdf",
+        "tax_rate": 0.16,
+        "total_is_wrong": false,
+        "correct_total": 12847968.75,
+        "date_format": "%b %d, %Y"
+    }
+}

@@ -1,0 +1,26 @@
+{
+    "invoice_number": "INV_5825",
+    "invoice_date": "2026-10-13",
+    "supplier_name": "Kilima Store Limited",
+    "customer_name": "Mning Furniture",
+    "currency": "TZS",
+    "rows": [
+        {
+            "description": "Office chair",
+            "quantity": 5,
+            "unit_price": 227276.48,
+            "amount": 1136382.4
+        }
+    ],
+    "subtotal": 1136382.4,
+    "tax": 0.0,
+    "total": 1136382.4,
+    "document_type": "invoice",
+    "_meta": {
+        "file": "inv_008.pdf",
+        "tax_rate": 0.0,
+        "total_is_wrong": false,
+        "correct_total": 1136382.4,
+        "date_format": "%Y-%m-%d"
+    }
+}

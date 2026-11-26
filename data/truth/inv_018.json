@@ -1,0 +1,44 @@
+{
+    "invoice_number": "INV_9489",
+    "invoice_date": "2026-04-20",
+    "supplier_name": "Kilima Store Limited",
+    "customer_name": "Mning Furniture",
+    "currency": "KES",
+    "rows": [
+        {
+            "description": "Office chair",
+            "quantity": 6,
+            "unit_price": 10923.59,
+            "amount": 65541.54
+        },
+        {
+            "description": "Office chair",
+            "quantity": 4,
+            "unit_price": 29104.77,
+            "amount": 116419.08
+        },
+        {
+            "description": "Printer toner cartridge",
+            "quantity": 1,
+            "unit_price": 12209.72,
+            "amount": 12209.72
+        },
+        {
+            "description": "A4 paper, box of 5 reams",
+            "quantity": 6,
+            "unit_price": 2584.5,
+            "amount": 15507.0
+        }
+    ],
+    "subtotal": 209677.34,
+    "tax": 37741.92,
+    "total": 247419.26,
+    "document_type": "invoice",
+    "_meta": {
+        "file": "inv_018.pdf",
+        "tax_rate": 0.18,
+        "total_is_wrong": false,
+        "correct_total": 247419.26,
+        "date_format": "%Y-%m-%d"
+    }
+}

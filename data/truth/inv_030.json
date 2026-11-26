@@ -1,0 +1,44 @@
+{
+    "invoice_number": "INV_6547",
+    "invoice_date": "2026-10-24",
+    "supplier_name": "Ramala Consulting",
+    "customer_name": "Mning Furniture",
+    "currency": "KES",
+    "rows": [
+        {
+            "description": "Printer toner cartridge",
+            "quantity": 7,
+            "unit_price": 9217.01,
+            "amount": 64519.07
+        },
+        {
+            "description": "Printer toner cartridge",
+            "quantity": 4,
+            "unit_price": 11804.84,
+            "amount": 47219.36
+        },
+        {
+            "description": "Printer toner cartridge",
+            "quantity": 5,
+            "unit_price": 8555.58,
+            "amount": 42777.9
+        },
+        {
+            "description": "Monthly cleaning service",
+            "quantity": 5,
+            "unit_price": 51115.99,
+            "amount": 255579.95
+        }
+    ],
+    "subtotal": 410096.28,
+    "tax": 73817.33,
+    "total": 483913.61,
+    "document_type": "invoice",
+    "_meta": {
+        "file": "inv_030.pdf",
+        "tax_rate": 0.18,
+        "total_is_wrong": false,
+        "correct_total": 483913.61,
+        "date_format": "%b %d, %Y"
+    }
+}

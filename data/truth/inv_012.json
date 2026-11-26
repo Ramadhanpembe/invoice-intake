@@ -1,0 +1,56 @@
+{
+    "invoice_number": "INV_8733",
+    "invoice_date": "2026-03-01",
+    "supplier_name": "Nyota Tech Limited",
+    "customer_name": "Lynda Microfinance Bank",
+    "currency": "USD",
+    "rows": [
+        {
+            "description": "A4 paper, box of 5 reams",
+            "quantity": 5,
+            "unit_price": 28.63,
+            "amount": 143.15
+        },
+        {
+            "description": "A4 paper, box of 5 reams",
+            "quantity": 9,
+            "unit_price": 27.63,
+            "amount": 248.67
+        },
+        {
+            "description": "Printer toner cartridge",
+            "quantity": 3,
+            "unit_price": 117.32,
+            "amount": 351.96
+        },
+        {
+            "description": "Lunch catering, per person",
+            "quantity": 10,
+            "unit_price": 7.32,
+            "amount": 73.2
+        },
+        {
+            "description": "Office chair",
+            "quantity": 10,
+            "unit_price": 144.5,
+            "amount": 1445.0
+        },
+        {
+            "description": "Website hosting, 12 months",
+            "quantity": 2,
+            "unit_price": 150.4,
+            "amount": 300.8
+        }
+    ],
+    "subtotal": 2562.78,
+    "tax": 410.04,
+    "total": 2972.82,
+    "document_type": "invoice",
+    "_meta": {
+        "file": "inv_012.pdf",
+        "tax_rate": 0.16,
+        "total_is_wrong": false,
+        "correct_total": 2972.82,
+        "date_format": "%d/%m/%Y"
+    }
+}

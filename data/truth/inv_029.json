@@ -1,0 +1,62 @@
+{
+    "invoice_number": "INV_4963",
+    "invoice_date": "2026-04-30",
+    "supplier_name": "Zaira Collections",
+    "customer_name": "Maimuna Catering Services",
+    "currency": "USD",
+    "rows": [
+        {
+            "description": "USB-C cable",
+            "quantity": 6,
+            "unit_price": 8.72,
+            "amount": 52.32
+        },
+        {
+            "description": "Website hosting, 12 months",
+            "quantity": 4,
+            "unit_price": 173.8,
+            "amount": 695.2
+        },
+        {
+            "description": "USB-C cable",
+            "quantity": 6,
+            "unit_price": 9.97,
+            "amount": 59.82
+        },
+        {
+            "description": "Lunch catering, per person",
+            "quantity": 5,
+            "unit_price": 10.66,
+            "amount": 53.3
+        },
+        {
+            "description": "USB-C cable",
+            "quantity": 5,
+            "unit_price": 6.52,
+            "amount": 32.6
+        },
+        {
+            "description": "Office chair",
+            "quantity": 6,
+            "unit_price": 125.14,
+            "amount": 750.84
+        },
+        {
+            "description": "Printer toner cartridge",
+            "quantity": 5,
+            "unit_price": 116.46,
+            "amount": 582.3
+        }
+    ],
+    "subtotal": 2226.38,
+    "tax": 400.75,
+    "total": 2627.13,
+    "document_type": "invoice",
+    "_meta": {
+        "file": "inv_029.pdf",
+        "tax_rate": 0.18,
+        "total_is_wrong": false,
+        "correct_total": 2627.13,
+        "date_format": "%b %d, %Y"
+    }
+}

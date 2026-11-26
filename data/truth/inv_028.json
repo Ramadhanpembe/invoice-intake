@@ -1,0 +1,26 @@
+{
+    "invoice_number": "INV_2517",
+    "invoice_date": "2026-01-21",
+    "supplier_name": "Savanna Cleaning Services",
+    "customer_name": "Mning Furniture",
+    "currency": "KES",
+    "rows": [
+        {
+            "description": "Lunch catering, per person",
+            "quantity": 7,
+            "unit_price": 1798.59,
+            "amount": 12590.13
+        }
+    ],
+    "subtotal": 12590.13,
+    "tax": 2266.22,
+    "total": 14861.35,
+    "document_type": "invoice",
+    "_meta": {
+        "file": "inv_028.pdf",
+        "tax_rate": 0.18,
+        "total_is_wrong": true,
+        "correct_total": 14856.35,
+        "date_format": "%d %B %Y"
+    }
+}

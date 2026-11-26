@@ -1,0 +1,62 @@
+{
+    "invoice_number": "INV_9177",
+    "invoice_date": "2026-05-07",
+    "supplier_name": "Lara Stationery Services",
+    "customer_name": "A&D Logistics",
+    "currency": "KES",
+    "rows": [
+        {
+            "description": "Office chair",
+            "quantity": 1,
+            "unit_price": 16126.02,
+            "amount": 16126.02
+        },
+        {
+            "description": "Lunch catering, per person",
+            "quantity": 1,
+            "unit_price": 1691.88,
+            "amount": 1691.88
+        },
+        {
+            "description": "Office chair",
+            "quantity": 1,
+            "unit_price": 30711.34,
+            "amount": 30711.34
+        },
+        {
+            "description": "Office chair",
+            "quantity": 10,
+            "unit_price": 20360.34,
+            "amount": 203603.4
+        },
+        {
+            "description": "Lunch catering, per person",
+            "quantity": 5,
+            "unit_price": 1393.76,
+            "amount": 6968.8
+        },
+        {
+            "description": "Office chair",
+            "quantity": 6,
+            "unit_price": 13770.46,
+            "amount": 82622.76
+        },
+        {
+            "description": "Printer toner cartridge",
+            "quantity": 3,
+            "unit_price": 9093.55,
+            "amount": 27280.65
+        }
+    ],
+    "subtotal": 369004.85,
+    "tax": 59040.78,
+    "total": 428045.63,
+    "document_type": "invoice",
+    "_meta": {
+        "file": "inv_019.pdf",
+        "tax_rate": 0.16,
+        "total_is_wrong": false,
+        "correct_total": 428045.63,
+        "date_format": "%d/%m/%Y"
+    }
+}

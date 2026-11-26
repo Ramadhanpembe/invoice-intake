@@ -1,0 +1,56 @@
+{
+    "invoice_number": "INV_6884",
+    "invoice_date": "2026-11-01",
+    "supplier_name": "Zaira Collections",
+    "customer_name": "A&D Logistics",
+    "currency": "TZS",
+    "rows": [
+        {
+            "description": "Office chair",
+            "quantity": 6,
+            "unit_price": 392697.95,
+            "amount": 2356187.7
+        },
+        {
+            "description": "A4 paper, box of 5 reams",
+            "quantity": 7,
+            "unit_price": 57722.58,
+            "amount": 404058.06
+        },
+        {
+            "description": "USB-C cable",
+            "quantity": 7,
+            "unit_price": 10528.64,
+            "amount": 73700.48
+        },
+        {
+            "description": "Lunch catering, per person",
+            "quantity": 1,
+            "unit_price": 30841.67,
+            "amount": 30841.67
+        },
+        {
+            "description": "USB-C cable",
+            "quantity": 8,
+            "unit_price": 19184.45,
+            "amount": 153475.6
+        },
+        {
+            "description": "Monthly cleaning service",
+            "quantity": 3,
+            "unit_price": 1039821.11,
+            "amount": 3119463.33
+        }
+    ],
+    "subtotal": 6137726.84,
+    "tax": 982036.29,
+    "total": 7119763.13,
+    "document_type": "invoice",
+    "_meta": {
+        "file": "inv_027.pdf",
+        "tax_rate": 0.16,
+        "total_is_wrong": false,
+        "correct_total": 7119763.13,
+        "date_format": "%Y-%m-%d"
+    }
+}

@@ -1,0 +1,32 @@
+{
+    "invoice_number": "INV_4019",
+    "invoice_date": "2026-01-18",
+    "supplier_name": "Ramala Consulting",
+    "customer_name": "A&D Logistics",
+    "currency": "USD",
+    "rows": [
+        {
+            "description": "Office chair",
+            "quantity": 1,
+            "unit_price": 225.07,
+            "amount": 225.07
+        },
+        {
+            "description": "USB-C cable",
+            "quantity": 10,
+            "unit_price": 6.82,
+            "amount": 68.2
+        }
+    ],
+    "subtotal": 293.27,
+    "tax": 52.79,
+    "total": 346.06,
+    "document_type": "invoice",
+    "_meta": {
+        "file": "inv_009.pdf",
+        "tax_rate": 0.18,
+        "total_is_wrong": false,
+        "correct_total": 346.06,
+        "date_format": "%d %B %Y"
+    }
+}

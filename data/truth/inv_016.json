@@ -1,0 +1,26 @@
+{
+    "invoice_number": "INV_8268",
+    "invoice_date": "2026-02-26",
+    "supplier_name": "Nyota Tech Limited",
+    "customer_name": "A&D Logistics",
+    "currency": "KES",
+    "rows": [
+        {
+            "description": "A4 paper, box of 5 reams",
+            "quantity": 6,
+            "unit_price": 3646.22,
+            "amount": 21877.32
+        }
+    ],
+    "subtotal": 21877.32,
+    "tax": 3500.37,
+    "total": 25377.69,
+    "document_type": "invoice",
+    "_meta": {
+        "file": "inv_016.pdf",
+        "tax_rate": 0.16,
+        "total_is_wrong": false,
+        "correct_total": 25377.69,
+        "date_format": "%d/%m/%Y"
+    }
+}
