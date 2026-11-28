@@ -1,0 +1,62 @@
+{
+    "model": "claude-sonnet-5-5",
+    "file": "inv_003.pdf",
+    "usage": {
+        "input_tokens": 4637,
+        "output_tokens": 531,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.01458,
+        "seconds": 3.98
+    },
+    "data": {
+        "invoice_number": "INV_5748",
+        "invoice_date": "2026-09-17",
+        "supplier_name": "Lara Stationery Services",
+        "customer_name": "Lynda Microfinance Bank",
+        "currency": "USD",
+        "rows": [
+            {
+                "description": "Monthly cleaning service",
+                "quantity": 3,
+                "unit_price": 343.38,
+                "amount": 1030.14,
+                "confidence": "high"
+            },
+            {
+                "description": "Lunch catering, per person",
+                "quantity": 3,
+                "unit_price": 7.73,
+                "amount": 23.19,
+                "confidence": "high"
+            },
+            {
+                "description": "USB-C cable",
+                "quantity": 1,
+                "unit_price": 11.31,
+                "amount": 11.31,
+                "confidence": "high"
+            },
+            {
+                "description": "Printer toner cartridge",
+                "quantity": 8,
+                "unit_price": 104.96,
+                "amount": 839.68,
+                "confidence": "high"
+            },
+            {
+                "description": "Monthly cleaning service",
+                "quantity": 3,
+                "unit_price": 305.97,
+                "amount": 917.91,
+                "confidence": "high"
+            }
+        ],
+        "subtotal": 2822.23,
+        "tax": 0,
+        "total": 2822.23,
+        "document_type": "invoice",
+        "confidence": "high"
+    },
+    "checks": []
+}

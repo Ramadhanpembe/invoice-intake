@@ -1,0 +1,34 @@
+{
+    "model": "claude-sonnet-5-5",
+    "file": "inv_022.pdf",
+    "usage": {
+        "input_tokens": 4560,
+        "output_tokens": 169,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.01081,
+        "seconds": 2.79
+    },
+    "data": {
+        "invoice_number": "INV_9732",
+        "invoice_date": "2026-09-03",
+        "supplier_name": "Zaira Collections",
+        "customer_name": "A&D Logistics",
+        "currency": "TZS",
+        "rows": [
+            {
+                "description": "Lunch catering, per person",
+                "quantity": 2,
+                "unit_price": 35283.86,
+                "amount": 70567.72,
+                "confidence": "high"
+            }
+        ],
+        "subtotal": 70567.72,
+        "tax": 11290.84,
+        "total": 81858.56,
+        "document_type": "invoice",
+        "confidence": "high"
+    },
+    "checks": []
+}

@@ -1,0 +1,41 @@
+{
+    "model": "claude-haiku-5-5",
+    "file": "inv_009.pdf",
+    "usage": {
+        "input_tokens": 4560,
+        "output_tokens": 348,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.00063,
+        "seconds": 2.54
+    },
+    "data": {
+        "invoice_number": "INV_4019",
+        "invoice_date": "2026-01-18",
+        "supplier_name": "Ramala Consulting",
+        "customer_name": "A&D Logistics",
+        "currency": "USD",
+        "rows": [
+            {
+                "description": "Office chair",
+                "quantity": 1,
+                "unit_price": 225.07,
+                "amount": 225.07,
+                "confidence": "high"
+            },
+            {
+                "description": "USB-C cable",
+                "quantity": 10,
+                "unit_price": 6.82,
+                "amount": 68.2,
+                "confidence": "high"
+            }
+        ],
+        "subtotal": 293.27,
+        "tax": 52.79,
+        "total": 346.06,
+        "document_type": "invoice",
+        "confidence": "high"
+    },
+    "checks": []
+}

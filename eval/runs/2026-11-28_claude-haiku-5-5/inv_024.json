@@ -1,0 +1,55 @@
+{
+    "model": "claude-haiku-5-5",
+    "file": "inv_024.pdf",
+    "usage": {
+        "input_tokens": 4656,
+        "output_tokens": 655,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.00079,
+        "seconds": 3.9
+    },
+    "data": {
+        "invoice_number": "INV_5709",
+        "invoice_date": "2026-11-04",
+        "supplier_name": "Nyota Tech Limited",
+        "customer_name": "Maimuna Catering Services",
+        "currency": "TZS",
+        "rows": [
+            {
+                "description": "Printer toner cartridge",
+                "quantity": 10,
+                "unit_price": 203945.45,
+                "amount": 2039454.5,
+                "confidence": "high"
+            },
+            {
+                "description": "Printer toner cartridge",
+                "quantity": 10,
+                "unit_price": 252774.21,
+                "amount": 2527742.1,
+                "confidence": "high"
+            },
+            {
+                "description": "Monthly cleaning service",
+                "quantity": 6,
+                "unit_price": 1029542.83,
+                "amount": 6177256.98,
+                "confidence": "high"
+            },
+            {
+                "description": "A4 paper, box of 5 reams",
+                "quantity": 5,
+                "unit_price": 66276.31,
+                "amount": 331381.55,
+                "confidence": "high"
+            }
+        ],
+        "subtotal": 11075835.13,
+        "tax": 1772133.62,
+        "total": 12847968.75,
+        "document_type": "invoice",
+        "confidence": "high"
+    },
+    "checks": []
+}

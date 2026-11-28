@@ -1,0 +1,69 @@
+{
+    "model": "claude-opus-5-5",
+    "file": "inv_012.pdf",
+    "usage": {
+        "input_tokens": 4665,
+        "output_tokens": 528,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.02922,
+        "seconds": 5.45
+    },
+    "data": {
+        "invoice_number": "INV_8733",
+        "invoice_date": "2026-03-01",
+        "supplier_name": "Nyota Tech Limited",
+        "customer_name": "Lynda Microfinance Bank",
+        "currency": "USD",
+        "rows": [
+            {
+                "description": "A4 paper, box of 5 reams",
+                "quantity": 5,
+                "unit_price": 28.63,
+                "amount": 143.15,
+                "confidence": "high"
+            },
+            {
+                "description": "A4 paper, box of 5 reams",
+                "quantity": 9,
+                "unit_price": 27.63,
+                "amount": 248.67,
+                "confidence": "high"
+            },
+            {
+                "description": "Printer toner cartridge",
+                "quantity": 3,
+                "unit_price": 117.32,
+                "amount": 351.96,
+                "confidence": "high"
+            },
+            {
+                "description": "Lunch catering, per person",
+                "quantity": 10,
+                "unit_price": 7.32,
+                "amount": 73.2,
+                "confidence": "high"
+            },
+            {
+                "description": "Office chair",
+                "quantity": 10,
+                "unit_price": 144.5,
+                "amount": 1445.0,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 2,
+                "unit_price": 150.4,
+                "amount": 300.8,
+                "confidence": "high"
+            }
+        ],
+        "subtotal": 2562.78,
+        "tax": 410.04,
+        "total": 2972.82,
+        "document_type": "invoice",
+        "confidence": "medium"
+    },
+    "checks": []
+}

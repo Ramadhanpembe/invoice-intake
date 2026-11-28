@@ -1,9 +1,15 @@
 import json
 from pathlib import Path
+from datetime import date
 
 import click
 
-from .extractor import extract, MODEL
+from .usage_tracker import PRICES
+from .evaluate import run, summarize
+from .extractor import extract, ROOT, MODEL
+
+
+MODELS = list(PRICES)
 
 
 @click.group()
@@ -13,8 +19,19 @@ def main():
 
 @main.command("extract")
 @click.argument("pdf", type=click.Path(exists=True, dir_okay=False, path_type=Path))
-@click.option("--model", type=str, default=MODEL, show_default=True, help="The model to use.")
+@click.option("--model", default=MODEL, type=click.Choice(MODELS), show_default=True, help=f"Model to use from: {MODELS}")
 def extract_cmd(pdf: Path, model: str):
-    """Extract one or the whole directory of invoices to json"""
+    """Extract one invoice to json"""
     result = extract(pdf, model)
     click.echo(json.dumps(result, indent=4))
+
+
+@main.command("eval")
+@click.option("--model", default=MODEL, type=click.Choice(MODELS), show_default=True, help=f"Model to use from: {MODELS}")
+@click.option("--limit", type=int, default=None, help="Only the first N documents")
+@click.option("--run-name", default=None, help="Reuse a run folder to resume it")
+def eval_cmd(model, limit, run_name):
+    """Run every test document, score it and print the results"""
+    run_dir = ROOT / "eval/runs" / (run_name or f"{date.today().isoformat()}_{model}")
+    docs = run(model, run_dir, limit)
+    click.echo("\n" + summarize(run_dir, docs))

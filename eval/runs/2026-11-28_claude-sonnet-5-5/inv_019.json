@@ -1,0 +1,76 @@
+{
+    "model": "claude-sonnet-5-5",
+    "file": "inv_019.pdf",
+    "usage": {
+        "input_tokens": 4683,
+        "output_tokens": 751,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.01688,
+        "seconds": 5.13
+    },
+    "data": {
+        "invoice_number": "INV_9177",
+        "invoice_date": "2026-05-07",
+        "supplier_name": "Lara Stationery Services",
+        "customer_name": "A&D Logistics",
+        "currency": "KES",
+        "rows": [
+            {
+                "description": "Office chair",
+                "quantity": 1,
+                "unit_price": 16126.02,
+                "amount": 16126.02,
+                "confidence": "high"
+            },
+            {
+                "description": "Lunch catering, per person",
+                "quantity": 1,
+                "unit_price": 1691.88,
+                "amount": 1691.88,
+                "confidence": "high"
+            },
+            {
+                "description": "Office chair",
+                "quantity": 1,
+                "unit_price": 30711.34,
+                "amount": 30711.34,
+                "confidence": "high"
+            },
+            {
+                "description": "Office chair",
+                "quantity": 10,
+                "unit_price": 20360.34,
+                "amount": 203603.4,
+                "confidence": "high"
+            },
+            {
+                "description": "Lunch catering, per person",
+                "quantity": 5,
+                "unit_price": 1393.76,
+                "amount": 6968.8,
+                "confidence": "high"
+            },
+            {
+                "description": "Office chair",
+                "quantity": 6,
+                "unit_price": 13770.46,
+                "amount": 82622.76,
+                "confidence": "high"
+            },
+            {
+                "description": "Printer toner cartridge",
+                "quantity": 3,
+                "unit_price": 9093.55,
+                "amount": 27280.65,
+                "confidence": "high"
+            }
+        ],
+        "subtotal": 369004.85,
+        "tax": 59040.78,
+        "total": 428045.63,
+        "document_type": "invoice",
+        "confidence": "medium"
+    },
+    "checks": []
+}

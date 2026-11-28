@@ -1,0 +1,36 @@
+{
+    "model": "claude-sonnet-5-5",
+    "file": "inv_028.pdf",
+    "usage": {
+        "input_tokens": 4561,
+        "output_tokens": 322,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.01234,
+        "seconds": 3.33
+    },
+    "data": {
+        "invoice_number": "INV_2517",
+        "invoice_date": "2026-01-21",
+        "supplier_name": "Savanna Cleaning Services",
+        "customer_name": "Mning Furniture",
+        "currency": "KES",
+        "rows": [
+            {
+                "description": "Lunch catering, per person",
+                "quantity": 7,
+                "unit_price": 1798.59,
+                "amount": 12590.13,
+                "confidence": "high"
+            }
+        ],
+        "subtotal": 12590.13,
+        "tax": 2266.22,
+        "total": 14861.35,
+        "document_type": "invoice",
+        "confidence": "medium"
+    },
+    "checks": [
+        "total_mismatch"
+    ]
+}

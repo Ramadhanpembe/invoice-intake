@@ -1,0 +1,55 @@
+{
+    "model": "claude-sonnet-5-5",
+    "file": "inv_030.pdf",
+    "usage": {
+        "input_tokens": 4632,
+        "output_tokens": 529,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.01455,
+        "seconds": 4.06
+    },
+    "data": {
+        "invoice_number": "INV_6547",
+        "invoice_date": "2026-10-24",
+        "supplier_name": "Ramala Consulting",
+        "customer_name": "Mning Furniture",
+        "currency": "KES",
+        "rows": [
+            {
+                "description": "Printer toner cartridge",
+                "quantity": 7,
+                "unit_price": 9217.01,
+                "amount": 64519.07,
+                "confidence": "high"
+            },
+            {
+                "description": "Printer toner cartridge",
+                "quantity": 4,
+                "unit_price": 11804.84,
+                "amount": 47219.36,
+                "confidence": "high"
+            },
+            {
+                "description": "Printer toner cartridge",
+                "quantity": 5,
+                "unit_price": 8555.58,
+                "amount": 42777.9,
+                "confidence": "high"
+            },
+            {
+                "description": "Monthly cleaning service",
+                "quantity": 5,
+                "unit_price": 51115.99,
+                "amount": 255579.95,
+                "confidence": "high"
+            }
+        ],
+        "subtotal": 410096.28,
+        "tax": 73817.33,
+        "total": 483913.61,
+        "document_type": "invoice",
+        "confidence": "high"
+    },
+    "checks": []
+}

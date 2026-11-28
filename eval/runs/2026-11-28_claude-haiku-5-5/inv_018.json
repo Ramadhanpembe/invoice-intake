@@ -1,0 +1,55 @@
+{
+    "model": "claude-haiku-5-5",
+    "file": "inv_018.pdf",
+    "usage": {
+        "input_tokens": 4625,
+        "output_tokens": 590,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.00076,
+        "seconds": 3.15
+    },
+    "data": {
+        "invoice_number": "INV_9489",
+        "invoice_date": "2026-04-20",
+        "supplier_name": "Kilima Store Limited",
+        "customer_name": "Mning Furniture",
+        "currency": "KES",
+        "rows": [
+            {
+                "description": "Office chair",
+                "quantity": 6,
+                "unit_price": 10923.59,
+                "amount": 65541.54,
+                "confidence": "high"
+            },
+            {
+                "description": "Office chair",
+                "quantity": 4,
+                "unit_price": 29104.77,
+                "amount": 116419.08,
+                "confidence": "high"
+            },
+            {
+                "description": "Printer toner cartridge",
+                "quantity": 1,
+                "unit_price": 12209.72,
+                "amount": 12209.72,
+                "confidence": "high"
+            },
+            {
+                "description": "A4 paper, box of 5 reams",
+                "quantity": 6,
+                "unit_price": 2584.5,
+                "amount": 15507.0,
+                "confidence": "high"
+            }
+        ],
+        "subtotal": 209677.34,
+        "tax": 37741.92,
+        "total": 247419.26,
+        "document_type": "invoice",
+        "confidence": "high"
+    },
+    "checks": []
+}
