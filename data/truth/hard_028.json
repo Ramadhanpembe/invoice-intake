@@ -1,0 +1,48 @@
+{
+    "invoice_number": "INV_7489",
+    "invoice_date": "2026-01-25",
+    "supplier_name": "Zaira Collections",
+    "customer_name": "A&D Logistics",
+    "currency": "USD",
+    "rows": [
+        {
+            "description": "Lunch catering, per person",
+            "quantity": 7,
+            "unit_price": 7.54,
+            "amount": 52.78
+        },
+        {
+            "description": "Printer toner cartridge",
+            "quantity": 7,
+            "unit_price": 84.53,
+            "amount": 591.71
+        },
+        {
+            "description": "USB-C cable",
+            "quantity": 4,
+            "unit_price": 5.25,
+            "amount": 21.0
+        },
+        {
+            "description": "Website hosting, 12 months",
+            "quantity": 7,
+            "unit_price": 110.58,
+            "amount": 774.06
+        }
+    ],
+    "subtotal": 1439.55,
+    "tax": 0.0,
+    "total": 1439.65,
+    "document_type": "invoice",
+    "_meta": {
+        "file": "hard_028.pdf",
+        "tax_rate": 0.0,
+        "total_is_wrong": true,
+        "correct_total": 1439.55,
+        "date_format": "%Y-%m-%d",
+        "variant": "small_wrong_total",
+        "expected_checks": [
+            "total_mismatch"
+        ]
+    }
+}

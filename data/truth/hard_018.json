@@ -1,0 +1,52 @@
+{
+    "invoice_number": "INV_6803",
+    "invoice_date": "2026-06-14",
+    "supplier_name": "Savanna Cleaning Services",
+    "customer_name": "Maimuna Catering Services",
+    "currency": "EUR",
+    "rows": [
+        {
+            "description": "A4 paper, box of 5 reams",
+            "quantity": 10,
+            "unit_price": 34.01,
+            "amount": 340.1
+        },
+        {
+            "description": "Printer toner cartridge",
+            "quantity": 9,
+            "unit_price": 85.03,
+            "amount": 765.27
+        },
+        {
+            "description": "Website hosting, 12 months",
+            "quantity": 10,
+            "unit_price": 165.46,
+            "amount": 1654.6
+        },
+        {
+            "description": "Office chair",
+            "quantity": 7,
+            "unit_price": 182.08,
+            "amount": 1274.56
+        },
+        {
+            "description": "Lunch catering, per person",
+            "quantity": 2,
+            "unit_price": 9.46,
+            "amount": 18.92
+        }
+    ],
+    "subtotal": 4053.45,
+    "tax": 0.0,
+    "total": 4053.45,
+    "document_type": "invoice",
+    "_meta": {
+        "file": "hard_018.pdf",
+        "tax_rate": 0.0,
+        "total_is_wrong": false,
+        "correct_total": 4053.45,
+        "date_format": "%b %d, %Y",
+        "variant": "eu_format",
+        "expected_checks": []
+    }
+}

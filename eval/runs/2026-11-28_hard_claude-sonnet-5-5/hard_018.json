@@ -1,0 +1,62 @@
+{
+    "model": "claude-sonnet-5-5",
+    "file": "hard_018.pdf",
+    "usage": {
+        "input_tokens": 4645,
+        "output_tokens": 543,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.01472,
+        "seconds": 4.43
+    },
+    "data": {
+        "invoice_number": "INV_6803",
+        "invoice_date": "2026-06-14",
+        "supplier_name": "Savanna Cleaning Services",
+        "customer_name": "Maimuna Catering Services",
+        "currency": "EUR",
+        "rows": [
+            {
+                "description": "A4 paper, box of 5 reams",
+                "quantity": 10,
+                "unit_price": 34.01,
+                "amount": 340.1,
+                "confidence": "high"
+            },
+            {
+                "description": "Printer toner cartridge",
+                "quantity": 9,
+                "unit_price": 85.03,
+                "amount": 765.27,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 10,
+                "unit_price": 165.46,
+                "amount": 1654.6,
+                "confidence": "high"
+            },
+            {
+                "description": "Office chair",
+                "quantity": 7,
+                "unit_price": 182.08,
+                "amount": 1274.56,
+                "confidence": "high"
+            },
+            {
+                "description": "Lunch catering, per person",
+                "quantity": 2,
+                "unit_price": 9.46,
+                "amount": 18.92,
+                "confidence": "high"
+            }
+        ],
+        "subtotal": 4053.45,
+        "tax": 0,
+        "total": 4053.45,
+        "document_type": "invoice",
+        "confidence": "high"
+    },
+    "checks": []
+}

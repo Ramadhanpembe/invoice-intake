@@ -8,11 +8,12 @@ from decimal import Decimal
 CENT = Decimal("0.01")
 CURRENCIES = {"USD", "EUR", "TZS", "KES"}
 
-# Ignoring the `document_type`
-REQUIRED = [
-    "invoice_number", "invoice_date", "supplier_name", 
-    "customer_name", "currency", "subtotal", "total",
-]
+REQUIRED_BY_TYPE = {
+    "invoice": ["invoice_number", "invoice_date", "supplier_name",
+                "customer_name", "currency", "subtotal", "total"],
+    "receipt": ["invoice_date", "supplier_name", "currency", "total"],
+}
+
 REQUIRED_ROW_ITEMS = ["quantity", "unit_price", "amount"]
 
 
@@ -38,7 +39,8 @@ def check_invoice(data: dict, today: date | None = None) -> list[str]:
     today = today or date.today()
 
     # Check for the missing fields
-    problems += missing(REQUIRED, data)
+    required = REQUIRED_BY_TYPE.get(data.get("document_type"), REQUIRED_BY_TYPE["invoice"])
+    problems += missing(required, data)
 
     rows = data.get("rows") or []
     for idx, row in enumerate(rows, start=1):

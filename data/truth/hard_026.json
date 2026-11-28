@@ -1,0 +1,40 @@
+{
+    "invoice_number": "INV_9295",
+    "invoice_date": "2026-03-08",
+    "supplier_name": "Lara Stationery Services",
+    "customer_name": "Mning Furniture",
+    "currency": "TZS",
+    "rows": [
+        {
+            "description": "Website hosting, 12 months",
+            "quantity": 9,
+            "unit_price": 368150.61,
+            "amount": 3313355.49
+        },
+        {
+            "description": "Office chair",
+            "quantity": 2,
+            "unit_price": 219846.55,
+            "amount": 439693.1
+        },
+        {
+            "description": "Website hosting, 12 months",
+            "quantity": 5,
+            "unit_price": 490179.42,
+            "amount": 2450897.1
+        }
+    ],
+    "subtotal": 6203945.69,
+    "tax": 0.0,
+    "total": 6203945.69,
+    "document_type": "invoice",
+    "_meta": {
+        "file": "hard_026.pdf",
+        "tax_rate": 0.0,
+        "total_is_wrong": false,
+        "correct_total": 6203945.69,
+        "date_format": "%d/%m/%Y",
+        "variant": "ambiguous_date",
+        "expected_checks": []
+    }
+}

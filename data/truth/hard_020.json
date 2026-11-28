@@ -1,0 +1,58 @@
+{
+    "invoice_number": "INV_7327",
+    "invoice_date": "2026-09-10",
+    "supplier_name": "Kilima Store Limited",
+    "customer_name": "Lynda Microfinance Bank",
+    "currency": "KES",
+    "rows": [
+        {
+            "description": "Website hosting, 12 months",
+            "quantity": 3,
+            "unit_price": 14041.93,
+            "amount": 42125.79
+        },
+        {
+            "description": "Office chair",
+            "quantity": 2,
+            "unit_price": 30903.15,
+            "amount": 61806.3
+        },
+        {
+            "description": "Lunch catering, per person",
+            "quantity": 1,
+            "unit_price": 1895.75,
+            "amount": 1895.75
+        },
+        {
+            "description": "USB-C cable",
+            "quantity": 1,
+            "unit_price": 982.02,
+            "amount": 982.02
+        },
+        {
+            "description": "Printer toner cartridge",
+            "quantity": 4,
+            "unit_price": 12912.16,
+            "amount": 51648.64
+        },
+        {
+            "description": "Discount 10%",
+            "quantity": 1,
+            "unit_price": -15845.85,
+            "amount": -15845.85
+        }
+    ],
+    "subtotal": 142612.65,
+    "tax": 22818.02,
+    "total": 165430.67,
+    "document_type": "invoice",
+    "_meta": {
+        "file": "hard_020.pdf",
+        "tax_rate": 0.16,
+        "total_is_wrong": false,
+        "correct_total": 165430.67,
+        "date_format": "%d/%m/%Y",
+        "variant": "discount",
+        "expected_checks": []
+    }
+}

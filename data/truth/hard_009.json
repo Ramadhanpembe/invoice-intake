@@ -1,0 +1,54 @@
+{
+    "invoice_number": null,
+    "invoice_date": "2026-06-16",
+    "supplier_name": "Kilima Store Limited",
+    "customer_name": "Maimuna Catering Services",
+    "currency": "EUR",
+    "rows": [
+        {
+            "description": "USB-C cable",
+            "quantity": 7,
+            "unit_price": 4.92,
+            "amount": 34.44
+        },
+        {
+            "description": "Monthly cleaning service",
+            "quantity": 10,
+            "unit_price": 268.02,
+            "amount": 2680.2
+        },
+        {
+            "description": "A4 paper, box of 5 reams",
+            "quantity": 6,
+            "unit_price": 32.8,
+            "amount": 196.8
+        },
+        {
+            "description": "Lunch catering, per person",
+            "quantity": 1,
+            "unit_price": 9.96,
+            "amount": 9.96
+        },
+        {
+            "description": "A4 paper, box of 5 reams",
+            "quantity": 10,
+            "unit_price": 22.94,
+            "amount": 229.4
+        }
+    ],
+    "subtotal": 3150.8,
+    "tax": 504.13,
+    "total": 3654.93,
+    "document_type": "invoice",
+    "_meta": {
+        "file": "hard_009.pdf",
+        "tax_rate": 0.16,
+        "total_is_wrong": false,
+        "correct_total": 3654.93,
+        "date_format": "%Y-%m-%d",
+        "variant": "missing_number",
+        "expected_checks": [
+            "missing_invoice_number"
+        ]
+    }
+}

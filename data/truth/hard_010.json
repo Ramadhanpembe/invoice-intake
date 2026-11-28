@@ -1,0 +1,46 @@
+{
+    "invoice_number": null,
+    "invoice_date": "2026-09-15",
+    "supplier_name": "Kilima Store Limited",
+    "customer_name": null,
+    "currency": "EUR",
+    "rows": [
+        {
+            "description": "USB-C cable",
+            "quantity": 3,
+            "unit_price": 4.75,
+            "amount": 14.25
+        },
+        {
+            "description": "Lunch catering, per person",
+            "quantity": 2,
+            "unit_price": 11.43,
+            "amount": 22.86
+        },
+        {
+            "description": "USB-C cable",
+            "quantity": 9,
+            "unit_price": 10.4,
+            "amount": 93.6
+        },
+        {
+            "description": "Website hosting, 12 months",
+            "quantity": 10,
+            "unit_price": 161.8,
+            "amount": 1618.0
+        }
+    ],
+    "subtotal": 1748.71,
+    "tax": 279.79,
+    "total": 2028.5,
+    "document_type": "receipt",
+    "_meta": {
+        "file": "hard_010.pdf",
+        "tax_rate": 0.16,
+        "total_is_wrong": false,
+        "correct_total": 2028.5,
+        "date_format": "%b %d, %Y",
+        "variant": "receipt",
+        "expected_checks": []
+    }
+}

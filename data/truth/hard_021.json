@@ -1,0 +1,36 @@
+{
+    "invoice_number": "INV_2192",
+    "invoice_date": "2026-07-12",
+    "supplier_name": "Zaira Collections",
+    "customer_name": "Maimuna Catering Services",
+    "currency": "EUR",
+    "rows": [
+        {
+            "description": "A4 paper, box of 5 reams",
+            "quantity": 8,
+            "unit_price": 32.91,
+            "amount": 263.28
+        },
+        {
+            "description": "Lunch catering, per person",
+            "quantity": 2,
+            "unit_price": 14.31,
+            "amount": 28.62
+        }
+    ],
+    "subtotal": 291.9,
+    "tax": 46.7,
+    "total": 338.7,
+    "document_type": "invoice",
+    "_meta": {
+        "file": "hard_021.pdf",
+        "tax_rate": 0.16,
+        "total_is_wrong": true,
+        "correct_total": 338.6,
+        "date_format": "%b %d, %Y",
+        "variant": "small_wrong_total",
+        "expected_checks": [
+            "total_mismatch"
+        ]
+    }
+}

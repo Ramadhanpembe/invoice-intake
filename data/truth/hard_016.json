@@ -1,0 +1,42 @@
+{
+    "invoice_number": null,
+    "invoice_date": "2026-07-24",
+    "supplier_name": "Ramala Consulting",
+    "customer_name": "Maimuna Catering Services",
+    "currency": "EUR",
+    "rows": [
+        {
+            "description": "A4 paper, box of 5 reams",
+            "quantity": 6,
+            "unit_price": 19.59,
+            "amount": 117.54
+        },
+        {
+            "description": "Printer toner cartridge",
+            "quantity": 10,
+            "unit_price": 72.06,
+            "amount": 720.6
+        },
+        {
+            "description": "Website hosting, 12 months",
+            "quantity": 3,
+            "unit_price": 84.38,
+            "amount": 253.14
+        }
+    ],
+    "subtotal": 1091.28,
+    "tax": 0.0,
+    "total": 1091.28,
+    "document_type": "invoice",
+    "_meta": {
+        "file": "hard_016.pdf",
+        "tax_rate": 0.0,
+        "total_is_wrong": false,
+        "correct_total": 1091.28,
+        "date_format": "%d %B %Y",
+        "variant": "missing_number",
+        "expected_checks": [
+            "missing_invoice_number"
+        ]
+    }
+}

@@ -1,0 +1,58 @@
+{
+    "invoice_number": "INV_3538",
+    "invoice_date": "2026-01-10",
+    "supplier_name": "Savanna Cleaning Services",
+    "customer_name": "Mning Furniture",
+    "currency": "EUR",
+    "rows": [
+        {
+            "description": "Website hosting, 12 months",
+            "quantity": 6,
+            "unit_price": 117.49,
+            "amount": 704.94
+        },
+        {
+            "description": "Monthly cleaning service",
+            "quantity": 9,
+            "unit_price": 154.46,
+            "amount": 1390.14
+        },
+        {
+            "description": "A4 paper, box of 5 reams",
+            "quantity": 9,
+            "unit_price": 25.59,
+            "amount": 230.31
+        },
+        {
+            "description": "USB-C cable",
+            "quantity": 1,
+            "unit_price": 11.77,
+            "amount": 11.77
+        },
+        {
+            "description": "Printer toner cartridge",
+            "quantity": 8,
+            "unit_price": 54.88,
+            "amount": 439.04
+        },
+        {
+            "description": "Website hosting, 12 months",
+            "quantity": 1,
+            "unit_price": 82.68,
+            "amount": 82.68
+        }
+    ],
+    "subtotal": 2858.88,
+    "tax": 0.0,
+    "total": 2858.88,
+    "document_type": "invoice",
+    "_meta": {
+        "file": "hard_004.pdf",
+        "tax_rate": 0.0,
+        "total_is_wrong": false,
+        "correct_total": 2858.88,
+        "date_format": "%d %B %Y",
+        "variant": "eu_format",
+        "expected_checks": []
+    }
+}

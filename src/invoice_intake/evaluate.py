@@ -39,7 +39,8 @@ def run(model: str, run_dir: Path, limit: int | None) -> list[Path]:
 
 def summarize(run_dir: Path, docs: list[Path]) -> str:
     field_hits = defaultdict(list)
-    n = fully = wrong = caught = good = false_alarms = 0
+    by_variant = defaultdict(lambda: [0, 0])
+    n = fully = should_flag = caught = false_alarms = 0
     cost = seconds = 0.0
 
     for pdf in docs:
@@ -48,19 +49,29 @@ def summarize(run_dir: Path, docs: list[Path]) -> str:
             continue
         result = json.loads(out.read_text())
         truth = json.loads((TRUTH / f"{pdf.stem}.json").read_text())
+        meta = truth["_meta"]
 
         scores = score_document(result["data"], truth)
         for field, ok in scores.items():
             field_hits[field].append(ok)
-        fully += fully_correct(scores)
+        correct = fully_correct(scores)
+        fully += correct
 
-        if truth["_meta"]["total_is_wrong"]:
-            wrong += 1
-            caught += "total_mismatch" in result["checks"]
-        else:
-            good += 1
-            false_alarms += bool(result["checks"])
+        variant = meta.get("variant", "clean")
+        by_variant[variant][0] += correct
+        by_variant[variant][1] += 1
+        
+        expected = set(meta.get(
+            "expected_checks", 
+            ["total_mismatch"] if meta["total_is_wrong"] else [],
+        ))
+        got = set(result["checks"])
 
+        if expected:
+            should_flag += 1
+            caught += expected <= got
+        false_alarms += bool(got - expected)
+        
         cost += result["usage"]["cost_usd"]
         seconds += result["usage"]["seconds"]
         n += 1
@@ -71,12 +82,17 @@ def summarize(run_dir: Path, docs: list[Path]) -> str:
     lines = [f"# {run_dir.name}", "", "| Field | Accuracy |", "|---|---|"]
     for field, hits in field_hits.items():
         lines.append(f"| {field} | {sum(hits) / len(hits):.0%} |")
+
+    lines += ["", "| Variant | Fully correct |", "|---|---|"]
+    for variant, (ok, total) in sorted(by_variant.items()):
+        lines.append(f"| {variant} | {ok}/{total} |")
+    
     lines += [
         "",
         f"- Documents: {n}",
         f"- Fully correct: {fully}/{n}",
-        f"- Wrong totals caught: {caught}/{wrong}",
-        f"- False alarms on good invoices: {false_alarms}/{good}",
+        f"- Expected flags raised: {caught}/{should_flag}",
+        f"- False alarms: {false_alarms}/{n}",
         f"- Average cost per document: ${cost / n:.4f}",
         f"- Average seconds per document: {seconds / n:.1f}",
     ]

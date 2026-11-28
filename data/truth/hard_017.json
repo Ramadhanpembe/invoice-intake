@@ -1,0 +1,40 @@
+{
+    "invoice_number": null,
+    "invoice_date": "2026-08-23",
+    "supplier_name": "Ramala Consulting",
+    "customer_name": null,
+    "currency": "TZS",
+    "rows": [
+        {
+            "description": "Office chair",
+            "quantity": 2,
+            "unit_price": 546825.95,
+            "amount": 1093651.9
+        },
+        {
+            "description": "Office chair",
+            "quantity": 10,
+            "unit_price": 306097.63,
+            "amount": 3060976.3
+        },
+        {
+            "description": "USB-C cable",
+            "quantity": 1,
+            "unit_price": 14556.05,
+            "amount": 14556.05
+        }
+    ],
+    "subtotal": 4169184.25,
+    "tax": 667069.48,
+    "total": 4836253.73,
+    "document_type": "receipt",
+    "_meta": {
+        "file": "hard_017.pdf",
+        "tax_rate": 0.16,
+        "total_is_wrong": false,
+        "correct_total": 4836253.73,
+        "date_format": "%d/%m/%Y",
+        "variant": "receipt",
+        "expected_checks": []
+    }
+}

@@ -1,0 +1,28 @@
+{
+    "invoice_number": "INV_6606",
+    "invoice_date": "2026-03-16",
+    "supplier_name": "Savanna Cleaning Services",
+    "customer_name": "A&D Logistics",
+    "currency": "EUR",
+    "rows": [
+        {
+            "description": "Printer toner cartridge",
+            "quantity": 5,
+            "unit_price": 103.02,
+            "amount": 515.1
+        }
+    ],
+    "subtotal": 515.1,
+    "tax": 92.72,
+    "total": 607.82,
+    "document_type": "invoice",
+    "_meta": {
+        "file": "hard_025.pdf",
+        "tax_rate": 0.18,
+        "total_is_wrong": false,
+        "correct_total": 607.82,
+        "date_format": "%Y-%m-%d",
+        "variant": "eu_format",
+        "expected_checks": []
+    }
+}

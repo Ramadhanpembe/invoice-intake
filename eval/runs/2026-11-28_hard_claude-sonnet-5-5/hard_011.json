@@ -1,0 +1,55 @@
+{
+    "model": "claude-sonnet-5-5",
+    "file": "hard_011.pdf",
+    "usage": {
+        "input_tokens": 4616,
+        "output_tokens": 459,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.01382,
+        "seconds": 3.75
+    },
+    "data": {
+        "invoice_number": "INV_6686",
+        "invoice_date": "2026-09-05",
+        "supplier_name": "Nyota Tech Limited",
+        "customer_name": "Lynda Microfinance Bank",
+        "currency": "EUR",
+        "rows": [
+            {
+                "description": "Monthly cleaning service",
+                "quantity": 9,
+                "unit_price": 262.78,
+                "amount": 2365.02,
+                "confidence": "high"
+            },
+            {
+                "description": "Office chair",
+                "quantity": 4,
+                "unit_price": 244.48,
+                "amount": 977.92,
+                "confidence": "high"
+            },
+            {
+                "description": "Office chair",
+                "quantity": 5,
+                "unit_price": 203.01,
+                "amount": 1015.05,
+                "confidence": "high"
+            },
+            {
+                "description": "Monthly cleaning service",
+                "quantity": 8,
+                "unit_price": 251.88,
+                "amount": 2015.04,
+                "confidence": "high"
+            }
+        ],
+        "subtotal": 6373.03,
+        "tax": 0,
+        "total": 6373.03,
+        "document_type": "invoice",
+        "confidence": "high"
+    },
+    "checks": []
+}

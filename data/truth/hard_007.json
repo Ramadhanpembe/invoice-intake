@@ -1,0 +1,30 @@
+{
+    "invoice_number": "INV_3206",
+    "invoice_date": "2026-07-06",
+    "supplier_name": "Nyota Tech Limited",
+    "customer_name": "Lynda Microfinance Bank",
+    "currency": "USD",
+    "rows": [
+        {
+            "description": "Office chair",
+            "quantity": 10,
+            "unit_price": 203.06,
+            "amount": 2030.6
+        }
+    ],
+    "subtotal": 2030.6,
+    "tax": 365.51,
+    "total": 2396.21,
+    "document_type": "invoice",
+    "_meta": {
+        "file": "hard_007.pdf",
+        "tax_rate": 0.18,
+        "total_is_wrong": true,
+        "correct_total": 2396.11,
+        "date_format": "%b %d, %Y",
+        "variant": "small_wrong_total",
+        "expected_checks": [
+            "total_mismatch"
+        ]
+    }
+}

@@ -1,0 +1,66 @@
+{
+    "invoice_number": "INV_7749",
+    "invoice_date": "2026-07-02",
+    "supplier_name": "Zaira Collections",
+    "customer_name": "A&D Logistics",
+    "currency": "USD",
+    "rows": [
+        {
+            "description": "Monthly cleaning service",
+            "quantity": 4,
+            "unit_price": 318.15,
+            "amount": 1272.6
+        },
+        {
+            "description": "USB-C cable",
+            "quantity": 8,
+            "unit_price": 10.65,
+            "amount": 85.2
+        },
+        {
+            "description": "Office chair",
+            "quantity": 10,
+            "unit_price": 140.26,
+            "amount": 1402.6
+        },
+        {
+            "description": "Website hosting, 12 months",
+            "quantity": 5,
+            "unit_price": 155.02,
+            "amount": 775.1
+        },
+        {
+            "description": "USB-C cable",
+            "quantity": 3,
+            "unit_price": 7.82,
+            "amount": 23.46
+        },
+        {
+            "description": "Website hosting, 12 months",
+            "quantity": 3,
+            "unit_price": 165.08,
+            "amount": 495.24
+        },
+        {
+            "description": "A4 paper, box of 5 reams",
+            "quantity": 8,
+            "unit_price": 20.44,
+            "amount": 163.52
+        }
+    ],
+    "subtotal": 4217.72,
+    "tax": 759.19,
+    "total": 4977.01,
+    "document_type": "invoice",
+    "_meta": {
+        "file": "hard_014.pdf",
+        "tax_rate": 0.18,
+        "total_is_wrong": true,
+        "correct_total": 4976.91,
+        "date_format": "%d %B %Y",
+        "variant": "small_wrong_total",
+        "expected_checks": [
+            "total_mismatch"
+        ]
+    }
+}

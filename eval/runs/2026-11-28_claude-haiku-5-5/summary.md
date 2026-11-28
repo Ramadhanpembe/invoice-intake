@@ -15,9 +15,15 @@
 | rows_count | 100% |
 | rows_amount | 100% |
 
-- Documents: 30
-- Fully correct: 30/30
-- Wrong totals caught: 4/4
-- False alarms on good invoices: 0/26
-- Average cost per document: $0.0007
-- Average seconds per document: 3.3
+| Variant | Fully correct |
+|---|---|
+| long | 1/1 |
+| missing_number | 1/1 |
+| receipt | 1/1 |
+
+- Documents: 3
+- Fully correct: 3/3
+- Expected flags raised: 1/1
+- False alarms: 0/3
+- Average cost per document: $0.0013
+- Average seconds per document: 6.1

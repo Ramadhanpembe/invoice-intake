@@ -1,0 +1,34 @@
+{
+    "invoice_number": "INV_3803",
+    "invoice_date": "2026-08-09",
+    "supplier_name": "Lara Stationery Services",
+    "customer_name": "A&D Logistics",
+    "currency": "USD",
+    "rows": [
+        {
+            "description": "Printer toner cartridge",
+            "quantity": 5,
+            "unit_price": 110.68,
+            "amount": 553.4
+        },
+        {
+            "description": "Discount 10%",
+            "quantity": 1,
+            "unit_price": -55.34,
+            "amount": -55.34
+        }
+    ],
+    "subtotal": 498.06,
+    "tax": 79.69,
+    "total": 577.75,
+    "document_type": "invoice",
+    "_meta": {
+        "file": "hard_027.pdf",
+        "tax_rate": 0.16,
+        "total_is_wrong": false,
+        "correct_total": 577.75,
+        "date_format": "%d %B %Y",
+        "variant": "discount",
+        "expected_checks": []
+    }
+}

@@ -48,6 +48,17 @@ def test_null_tax_counts_as_zero(good):
     assert check_invoice(broken(good, tax=None, total=25.50), TODAY) == []
 
 
+def test_receipt_with_null_customer_and_number(good):
+    receipt = broken(good, document_type="receipt", invoice_number=None, customer_name=None)
+    assert check_invoice(receipt, TODAY) == []
+
+
+def test_invoice_with_null_customer_and_number(good):
+    problems = check_invoice(broken(good, invoice_number=None, customer_name=None), TODAY)
+    assert "missing_invoice_number" in problems
+    assert "missing_customer_name" in problems
+    
+
 def test_missing_amount(good):
     assert (
         "missing_amount_row_1" in 

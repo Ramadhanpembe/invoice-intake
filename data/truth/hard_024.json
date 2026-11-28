@@ -1,0 +1,28 @@
+{
+    "invoice_number": null,
+    "invoice_date": "2026-02-18",
+    "supplier_name": "Ramala Consulting",
+    "customer_name": null,
+    "currency": "TZS",
+    "rows": [
+        {
+            "description": "A4 paper, box of 5 reams",
+            "quantity": 9,
+            "unit_price": 47670.52,
+            "amount": 429034.68
+        }
+    ],
+    "subtotal": 429034.68,
+    "tax": 68645.55,
+    "total": 497680.23,
+    "document_type": "receipt",
+    "_meta": {
+        "file": "hard_024.pdf",
+        "tax_rate": 0.16,
+        "total_is_wrong": false,
+        "correct_total": 497680.23,
+        "date_format": "%d %B %Y",
+        "variant": "receipt",
+        "expected_checks": []
+    }
+}

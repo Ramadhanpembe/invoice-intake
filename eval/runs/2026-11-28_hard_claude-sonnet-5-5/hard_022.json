@@ -1,0 +1,272 @@
+{
+    "model": "claude-sonnet-5-5",
+    "file": "hard_022.pdf",
+    "usage": {
+        "input_tokens": 6935,
+        "output_tokens": 2568,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.03955,
+        "seconds": 12.64
+    },
+    "data": {
+        "invoice_number": "INV_8407",
+        "invoice_date": "2026-07-19",
+        "supplier_name": "Ramala Consulting",
+        "customer_name": "A&D Logistics",
+        "currency": "KES",
+        "rows": [
+            {
+                "description": "Printer toner cartridge",
+                "quantity": 4,
+                "unit_price": 9154.57,
+                "amount": 36618.28,
+                "confidence": "high"
+            },
+            {
+                "description": "Lunch catering, per person",
+                "quantity": 8,
+                "unit_price": 1608.35,
+                "amount": 12866.8,
+                "confidence": "high"
+            },
+            {
+                "description": "Monthly cleaning service",
+                "quantity": 7,
+                "unit_price": 41090.24,
+                "amount": 287631.68,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 8,
+                "unit_price": 23702.17,
+                "amount": 189617.36,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 10,
+                "unit_price": 19342.7,
+                "amount": 193427.0,
+                "confidence": "high"
+            },
+            {
+                "description": "Office chair",
+                "quantity": 6,
+                "unit_price": 15292.56,
+                "amount": 91755.36,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 2,
+                "unit_price": 19841.56,
+                "amount": 39683.12,
+                "confidence": "high"
+            },
+            {
+                "description": "USB-C cable",
+                "quantity": 1,
+                "unit_price": 1108.01,
+                "amount": 1108.01,
+                "confidence": "high"
+            },
+            {
+                "description": "Monthly cleaning service",
+                "quantity": 4,
+                "unit_price": 41109.83,
+                "amount": 164439.32,
+                "confidence": "high"
+            },
+            {
+                "description": "Lunch catering, per person",
+                "quantity": 2,
+                "unit_price": 1338.85,
+                "amount": 2677.7,
+                "confidence": "high"
+            },
+            {
+                "description": "USB-C cable",
+                "quantity": 4,
+                "unit_price": 1501.32,
+                "amount": 6005.28,
+                "confidence": "high"
+            },
+            {
+                "description": "Monthly cleaning service",
+                "quantity": 5,
+                "unit_price": 31826.38,
+                "amount": 159131.9,
+                "confidence": "high"
+            },
+            {
+                "description": "USB-C cable",
+                "quantity": 1,
+                "unit_price": 661.82,
+                "amount": 661.82,
+                "confidence": "high"
+            },
+            {
+                "description": "Lunch catering, per person",
+                "quantity": 2,
+                "unit_price": 1198.51,
+                "amount": 2397.02,
+                "confidence": "high"
+            },
+            {
+                "description": "Lunch catering, per person",
+                "quantity": 3,
+                "unit_price": 1015.73,
+                "amount": 3047.19,
+                "confidence": "high"
+            },
+            {
+                "description": "USB-C cable",
+                "quantity": 7,
+                "unit_price": 1490.66,
+                "amount": 10434.62,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 9,
+                "unit_price": 23706.3,
+                "amount": 213356.7,
+                "confidence": "high"
+            },
+            {
+                "description": "Monthly cleaning service",
+                "quantity": 6,
+                "unit_price": 32517.75,
+                "amount": 195106.5,
+                "confidence": "high"
+            },
+            {
+                "description": "Printer toner cartridge",
+                "quantity": 5,
+                "unit_price": 10595.92,
+                "amount": 52979.6,
+                "confidence": "high"
+            },
+            {
+                "description": "Printer toner cartridge",
+                "quantity": 1,
+                "unit_price": 6247.18,
+                "amount": 6247.18,
+                "confidence": "high"
+            },
+            {
+                "description": "USB-C cable",
+                "quantity": 5,
+                "unit_price": 1468.18,
+                "amount": 7340.9,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 8,
+                "unit_price": 10621.2,
+                "amount": 84969.6,
+                "confidence": "high"
+            },
+            {
+                "description": "Lunch catering, per person",
+                "quantity": 1,
+                "unit_price": 1309.09,
+                "amount": 1309.09,
+                "confidence": "high"
+            },
+            {
+                "description": "USB-C cable",
+                "quantity": 3,
+                "unit_price": 574.48,
+                "amount": 1723.44,
+                "confidence": "high"
+            },
+            {
+                "description": "Monthly cleaning service",
+                "quantity": 2,
+                "unit_price": 48105.89,
+                "amount": 96211.78,
+                "confidence": "high"
+            },
+            {
+                "description": "Lunch catering, per person",
+                "quantity": 10,
+                "unit_price": 1777.75,
+                "amount": 17777.5,
+                "confidence": "high"
+            },
+            {
+                "description": "USB-C cable",
+                "quantity": 10,
+                "unit_price": 1316.9,
+                "amount": 13169.0,
+                "confidence": "high"
+            },
+            {
+                "description": "Printer toner cartridge",
+                "quantity": 1,
+                "unit_price": 8805.59,
+                "amount": 8805.59,
+                "confidence": "high"
+            },
+            {
+                "description": "Office chair",
+                "quantity": 4,
+                "unit_price": 19432.25,
+                "amount": 77729.0,
+                "confidence": "high"
+            },
+            {
+                "description": "Office chair",
+                "quantity": 9,
+                "unit_price": 15998.33,
+                "amount": 143984.97,
+                "confidence": "high"
+            },
+            {
+                "description": "A4 paper, box of 5 reams",
+                "quantity": 6,
+                "unit_price": 3239.82,
+                "amount": 19438.92,
+                "confidence": "high"
+            },
+            {
+                "description": "Lunch catering, per person",
+                "quantity": 6,
+                "unit_price": 1841.78,
+                "amount": 11050.68,
+                "confidence": "high"
+            },
+            {
+                "description": "A4 paper, box of 5 reams",
+                "quantity": 4,
+                "unit_price": 3381.4,
+                "amount": 13525.6,
+                "confidence": "high"
+            },
+            {
+                "description": "Lunch catering, per person",
+                "quantity": 3,
+                "unit_price": 1624.03,
+                "amount": 4872.09,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 10,
+                "unit_price": 25332.09,
+                "amount": 253320.9,
+                "confidence": "high"
+            }
+        ],
+        "subtotal": 2424421.5,
+        "tax": 387907.44,
+        "total": 2812328.94,
+        "document_type": "invoice",
+        "confidence": "high"
+    },
+    "checks": []
+}

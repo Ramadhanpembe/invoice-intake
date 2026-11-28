@@ -1,0 +1,64 @@
+{
+    "invoice_number": "INV_4018",
+    "invoice_date": "2026-06-16",
+    "supplier_name": "Lara Stationery Services",
+    "customer_name": "Lynda Microfinance Bank",
+    "currency": "TZS",
+    "rows": [
+        {
+            "description": "Office chair",
+            "quantity": 1,
+            "unit_price": 243447.71,
+            "amount": 243447.71
+        },
+        {
+            "description": "Lunch catering, per person",
+            "quantity": 2,
+            "unit_price": 27659.79,
+            "amount": 55319.58
+        },
+        {
+            "description": "A4 paper, box of 5 reams",
+            "quantity": 2,
+            "unit_price": 60105.35,
+            "amount": 120210.7
+        },
+        {
+            "description": "Office chair",
+            "quantity": 3,
+            "unit_price": 656938.12,
+            "amount": 1970814.36
+        },
+        {
+            "description": "Printer toner cartridge",
+            "quantity": 10,
+            "unit_price": 194282.53,
+            "amount": 1942825.3
+        },
+        {
+            "description": "Lunch catering, per person",
+            "quantity": 7,
+            "unit_price": 26791.34,
+            "amount": 187539.38
+        },
+        {
+            "description": "Discount 10%",
+            "quantity": 1,
+            "unit_price": -452015.7,
+            "amount": -452015.7
+        }
+    ],
+    "subtotal": 4068141.33,
+    "tax": 0.0,
+    "total": 4068141.33,
+    "document_type": "invoice",
+    "_meta": {
+        "file": "hard_013.pdf",
+        "tax_rate": 0.0,
+        "total_is_wrong": false,
+        "correct_total": 4068141.33,
+        "date_format": "%b %d, %Y",
+        "variant": "discount",
+        "expected_checks": []
+    }
+}

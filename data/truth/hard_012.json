@@ -1,0 +1,58 @@
+{
+    "invoice_number": "INV_8484",
+    "invoice_date": "2026-08-04",
+    "supplier_name": "Ramala Consulting",
+    "customer_name": "A&D Logistics",
+    "currency": "EUR",
+    "rows": [
+        {
+            "description": "Lunch catering, per person",
+            "quantity": 7,
+            "unit_price": 13.42,
+            "amount": 93.94
+        },
+        {
+            "description": "USB-C cable",
+            "quantity": 4,
+            "unit_price": 10.5,
+            "amount": 42.0
+        },
+        {
+            "description": "Office chair",
+            "quantity": 9,
+            "unit_price": 91.0,
+            "amount": 819.0
+        },
+        {
+            "description": "A4 paper, box of 5 reams",
+            "quantity": 8,
+            "unit_price": 31.94,
+            "amount": 255.52
+        },
+        {
+            "description": "Monthly cleaning service",
+            "quantity": 1,
+            "unit_price": 306.83,
+            "amount": 306.83
+        },
+        {
+            "description": "Printer toner cartridge",
+            "quantity": 2,
+            "unit_price": 111.34,
+            "amount": 222.68
+        }
+    ],
+    "subtotal": 1739.97,
+    "tax": 278.4,
+    "total": 2018.37,
+    "document_type": "invoice",
+    "_meta": {
+        "file": "hard_012.pdf",
+        "tax_rate": 0.16,
+        "total_is_wrong": false,
+        "correct_total": 2018.37,
+        "date_format": "%d/%m/%Y",
+        "variant": "ambiguous_date",
+        "expected_checks": []
+    }
+}
