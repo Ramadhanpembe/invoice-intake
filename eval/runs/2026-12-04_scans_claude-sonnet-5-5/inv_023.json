@@ -1,0 +1,41 @@
+{
+    "model": "claude-sonnet-5-5",
+    "file": "inv_023.pdf",
+    "usage": {
+        "input_tokens": 4592,
+        "output_tokens": 371,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.01289,
+        "seconds": 3.06
+    },
+    "data": {
+        "invoice_number": "INV_7652",
+        "invoice_date": "2026-03-21",
+        "supplier_name": "Savanna Cleaning Services",
+        "customer_name": "A&D Logistics",
+        "currency": "TZS",
+        "rows": [
+            {
+                "description": "A4 paper, box of 5 reams",
+                "quantity": 2,
+                "unit_price": 81516.01,
+                "amount": 163032.02,
+                "confidence": "high"
+            },
+            {
+                "description": "Lunch catering, per person",
+                "quantity": 4,
+                "unit_price": 28317.07,
+                "amount": 113268.28,
+                "confidence": "high"
+            }
+        ],
+        "subtotal": 276300.3,
+        "tax": 44208.05,
+        "total": 320508.35,
+        "document_type": "invoice",
+        "confidence": "high"
+    },
+    "checks": []
+}

@@ -1,0 +1,30 @@
+{
+    "invoice_number": "INV_3375",
+    "invoice_date": "2026-07-01",
+    "supplier_name": "Nyota Tech Limited",
+    "customer_name": "Mning Furniture",
+    "currency": "KES",
+    "rows": [
+        {
+            "description": "Printer toner cartridge",
+            "quantity": 8,
+            "unit_price": 7244.0,
+            "amount": 57952.0
+        }
+    ],
+    "subtotal": 57952.0,
+    "tax": 0.0,
+    "total": 57952.0,
+    "document_type": "invoice",
+    "_meta": {
+        "file": "scan_028.jpg",
+        "tax_rate": 0.0,
+        "total_is_wrong": false,
+        "correct_total": 57952.0,
+        "date_format": "%d/%m/%Y",
+        "variant": "scan_heavy",
+        "expected_checks": [],
+        "source_variant": "ambiguous_date",
+        "source": "hard_005.pdf"
+    }
+}

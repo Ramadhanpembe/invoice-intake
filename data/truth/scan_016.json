@@ -1,0 +1,30 @@
+{
+    "invoice_number": null,
+    "invoice_date": "2026-05-05",
+    "supplier_name": "Bahari Auto Agency",
+    "customer_name": null,
+    "currency": "KES",
+    "rows": [
+        {
+            "description": "A4 paper, box of 5 reams",
+            "quantity": 4,
+            "unit_price": 4489.59,
+            "amount": 17958.36
+        }
+    ],
+    "subtotal": 17958.36,
+    "tax": 3232.5,
+    "total": 21190.86,
+    "document_type": "receipt",
+    "_meta": {
+        "file": "scan_016.jpg",
+        "tax_rate": 0.18,
+        "total_is_wrong": false,
+        "correct_total": 21190.86,
+        "date_format": "%b %d, %Y",
+        "variant": "scan_medium",
+        "expected_checks": [],
+        "source_variant": "receipt",
+        "source": "hard_003.pdf"
+    }
+}

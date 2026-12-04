@@ -1,0 +1,41 @@
+{
+    "model": "claude-haiku-5-5",
+    "file": "scan_002.jpg",
+    "usage": {
+        "input_tokens": 5039,
+        "output_tokens": 453,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.00073,
+        "seconds": 2.71
+    },
+    "data": {
+        "invoice_number": "INV_3628",
+        "invoice_date": "2026-07-12",
+        "supplier_name": "Nyota Tech Limited",
+        "customer_name": "A&D Logistics",
+        "currency": "EUR",
+        "rows": [
+            {
+                "description": "Printer toner cartridge",
+                "quantity": 6,
+                "unit_price": 72.75,
+                "amount": 436.5,
+                "confidence": "high"
+            },
+            {
+                "description": "Monthly cleaning service",
+                "quantity": 4,
+                "unit_price": 250.77,
+                "amount": 1003.08,
+                "confidence": "high"
+            }
+        ],
+        "subtotal": 1439.58,
+        "tax": 230.33,
+        "total": 1669.91,
+        "document_type": "invoice",
+        "confidence": "medium"
+    },
+    "checks": []
+}

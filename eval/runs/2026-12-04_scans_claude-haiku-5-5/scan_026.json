@@ -1,0 +1,34 @@
+{
+    "model": "claude-haiku-5-5",
+    "file": "scan_026.jpg",
+    "usage": {
+        "input_tokens": 5135,
+        "output_tokens": 606,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.00082,
+        "seconds": 3.75
+    },
+    "data": {
+        "invoice_number": null,
+        "invoice_date": "2026-05-05",
+        "supplier_name": "Bahari Auto Agency",
+        "customer_name": null,
+        "currency": "KES",
+        "rows": [
+            {
+                "description": "A4 paper, box of 5 reams",
+                "quantity": 4,
+                "unit_price": 4489.59,
+                "amount": 17958.36,
+                "confidence": "medium"
+            }
+        ],
+        "subtotal": 17958.36,
+        "tax": 3232.5,
+        "total": 21190.86,
+        "document_type": "receipt",
+        "confidence": "medium"
+    },
+    "checks": []
+}

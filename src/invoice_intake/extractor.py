@@ -5,6 +5,7 @@ from pathlib import Path
 import anthropic
 from dotenv import load_dotenv
 
+from .documents import content_block
 from .usage_tracker import track_usage
 
 
@@ -21,9 +22,7 @@ client = anthropic.Anthropic()
 
 
 @track_usage
-def extract(pdf: Path, model: str = MODEL) -> dict:
-    pdf_b64 = base64.standard_b64encode(pdf.read_bytes()).decode("utf-8")
-
+def extract(path: Path, model: str = MODEL) -> dict:
     response = client.messages.create(
         model=model,
         max_tokens=16000,
@@ -34,36 +33,27 @@ def extract(pdf: Path, model: str = MODEL) -> dict:
         },
         messages=[
             {
-                "role": "user", "content": [
-                    {
-                        "type": "document", 
-                        "source": {
-                            "type": "base64", 
-                            "media_type": "application/pdf", 
-                            "data": pdf_b64,
-                        },
-                    },
-                    {
-                        "type": "text", 
-                        "text": USER_PROMPT,
-                    },
+                "role": "user", 
+                "content": [
+                    content_block(path),
+                    {"type": "text", "text": USER_PROMPT},
                 ]
             }
         ]
     )
 
     if response.stop_reason == "refusal":
-        raise RuntimeError(f"{pdf.name}: Claude declined ({response.stop_details})")
+        raise RuntimeError(f"{path.name}: Claude declined ({response.stop_details})")
     if response.stop_reason == "max_tokens":
-        raise RuntimeError(f"{pdf.name}: reply cut off, raise max tokens")
+        raise RuntimeError(f"{path.name}: reply cut off, raise max tokens")
 
     text = next((block.text for block in response.content if block.type == "text"), None)
     if not text:
-        raise RuntimeError(f"{pdf.name}: no text block in the reply")
+        raise RuntimeError(f"{path.name}: no text block in the reply")
 
     return {
         "model": model,
-        "file": pdf.name,
+        "file": path.name,
         "usage": response.usage,
         "data": json.loads(text),
     }  

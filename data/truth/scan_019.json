@@ -1,0 +1,66 @@
+{
+    "invoice_number": "INV_7437",
+    "invoice_date": "2026-07-16",
+    "supplier_name": "Kilima Store Limited",
+    "customer_name": "Maimuna Catering Services",
+    "currency": "KES",
+    "rows": [
+        {
+            "description": "Monthly cleaning service",
+            "quantity": 3,
+            "unit_price": 47275.25,
+            "amount": 141825.75
+        },
+        {
+            "description": "Office chair",
+            "quantity": 7,
+            "unit_price": 28721.43,
+            "amount": 201050.01
+        },
+        {
+            "description": "Lunch catering, per person",
+            "quantity": 10,
+            "unit_price": 1318.07,
+            "amount": 13180.7
+        },
+        {
+            "description": "USB-C cable",
+            "quantity": 8,
+            "unit_price": 1017.82,
+            "amount": 8142.56
+        },
+        {
+            "description": "USB-C cable",
+            "quantity": 9,
+            "unit_price": 884.7,
+            "amount": 7962.3
+        },
+        {
+            "description": "Office chair",
+            "quantity": 7,
+            "unit_price": 17653.47,
+            "amount": 123574.29
+        },
+        {
+            "description": "Discount 10%",
+            "quantity": 1,
+            "unit_price": -49573.56,
+            "amount": -49573.56
+        }
+    ],
+    "subtotal": 446162.05,
+    "tax": 0.0,
+    "total": 446162.05,
+    "document_type": "invoice",
+    "_meta": {
+        "file": "scan_019.jpg",
+        "tax_rate": 0.0,
+        "total_is_wrong": false,
+        "correct_total": 446162.05,
+        "date_format": "%Y-%m-%d",
+        "variant": "scan_medium",
+        "expected_checks": [],
+        "source_variant": "discount",
+        "source": "hard_006.pdf"
+    }
+}

@@ -1,0 +1,57 @@
+{
+    "model": "claude-haiku-5-5",
+    "file": "hard_023.pdf",
+    "usage": {
+        "input_tokens": 4630,
+        "output_tokens": 779,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.00085,
+        "seconds": 3.93
+    },
+    "data": {
+        "invoice_number": null,
+        "invoice_date": "2026-11-07",
+        "supplier_name": "Nyota Tech Limited",
+        "customer_name": "Mning Furniture",
+        "currency": "TZS",
+        "rows": [
+            {
+                "description": "USB-C cable",
+                "quantity": 10,
+                "unit_price": 30672.63,
+                "amount": 306726.3,
+                "confidence": "high"
+            },
+            {
+                "description": "Printer toner cartridge",
+                "quantity": 10,
+                "unit_price": 143274.44,
+                "amount": 1432744.4,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 10,
+                "unit_price": 230902.46,
+                "amount": 2309024.6,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 5,
+                "unit_price": 352181.56,
+                "amount": 1760907.8,
+                "confidence": "high"
+            }
+        ],
+        "subtotal": 5809403.1,
+        "tax": 929504.5,
+        "total": 6738907.6,
+        "document_type": "invoice",
+        "confidence": "medium"
+    },
+    "checks": [
+        "missing_invoice_number"
+    ]
+}

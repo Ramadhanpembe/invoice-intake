@@ -7,6 +7,7 @@ import click
 from .checks import check_invoice
 from .extractor import ROOT, extract
 from .score import fully_correct, score_document
+from .documents import MEDIA_TYPES
 
 DOCS = ROOT / "data/docs"
 TRUTH = ROOT / "data/truth"
@@ -14,7 +15,7 @@ TRUTH = ROOT / "data/truth"
 
 def run(model: str, run_dir: Path, limit: int | None) -> list[Path]:
     run_dir.mkdir(parents=True, exist_ok=True)
-    docs = sorted(DOCS.glob("*.pdf"))[:limit]
+    docs = sorted(p for p in DOCS.iterdir() if p.suffix.lower() in MEDIA_TYPES)[:limit]
 
     for pdf in docs:
         out = run_dir / f"{pdf.stem}.json"

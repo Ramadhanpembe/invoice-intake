@@ -1,0 +1,36 @@
+{
+    "model": "claude-sonnet-5-5",
+    "file": "scan_020.jpg",
+    "usage": {
+        "input_tokens": 5079,
+        "output_tokens": 169,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.01185,
+        "seconds": 3.43
+    },
+    "data": {
+        "invoice_number": "INV_3206",
+        "invoice_date": "2026-07-06",
+        "supplier_name": "Nyota Tech Limited",
+        "customer_name": "Lynda Microfinance Bank",
+        "currency": "USD",
+        "rows": [
+            {
+                "description": "Office chair",
+                "quantity": 10,
+                "unit_price": 203.06,
+                "amount": 2030.6,
+                "confidence": "high"
+            }
+        ],
+        "subtotal": 2030.6,
+        "tax": 365.51,
+        "total": 2396.21,
+        "document_type": "invoice",
+        "confidence": "high"
+    },
+    "checks": [
+        "total_mismatch"
+    ]
+}

@@ -18,11 +18,11 @@ def main():
 
 
 @main.command("extract")
-@click.argument("pdf", type=click.Path(exists=True, dir_okay=False, path_type=Path))
+@click.argument("path", type=click.Path(exists=True, dir_okay=False, path_type=Path))
 @click.option("--model", default=MODEL, type=click.Choice(MODELS), show_default=True, help=f"Model to use from: {MODELS}")
-def extract_cmd(pdf: Path, model: str):
+def extract_cmd(path: Path, model: str):
     """Extract one invoice to json"""
-    result = extract(pdf, model)
+    result = extract(path, model)
     click.echo(json.dumps(result, indent=4))
 
 

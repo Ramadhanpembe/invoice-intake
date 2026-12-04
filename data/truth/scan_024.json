@@ -1,0 +1,62 @@
+{
+    "invoice_number": "INV_1327",
+    "invoice_date": "2026-08-02",
+    "supplier_name": "Savanna Cleaning Services",
+    "customer_name": "Maimuna Catering Services",
+    "currency": "USD",
+    "rows": [
+        {
+            "description": "Monthly cleaning service",
+            "quantity": 3,
+            "unit_price": 259.36,
+            "amount": 778.08
+        },
+        {
+            "description": "USB-C cable",
+            "quantity": 10,
+            "unit_price": 8.04,
+            "amount": 80.4
+        },
+        {
+            "description": "Website hosting, 12 months",
+            "quantity": 5,
+            "unit_price": 77.6,
+            "amount": 388.0
+        },
+        {
+            "description": "A4 paper, box of 5 reams",
+            "quantity": 10,
+            "unit_price": 28.47,
+            "amount": 284.7
+        },
+        {
+            "description": "A4 paper, box of 5 reams",
+            "quantity": 7,
+            "unit_price": 31.66,
+            "amount": 221.62
+        },
+        {
+            "description": "Monthly cleaning service",
+            "quantity": 6,
+            "unit_price": 365.19,
+            "amount": 2191.14
+        }
+    ],
+    "subtotal": 3943.94,
+    "tax": 0.0,
+    "total": 3953.94,
+    "document_type": "invoice",
+    "_meta": {
+        "file": "scan_024.jpg",
+        "tax_rate": 0.0,
+        "total_is_wrong": true,
+        "correct_total": 3943.94,
+        "date_format": "%b %d, %Y",
+        "expected_checks": [
+            "total_mismatch"
+        ],
+        "source_variant": "clean",
+        "source": "inv_011.pdf",
+        "variant": "scan_heavy"
+    }
+}

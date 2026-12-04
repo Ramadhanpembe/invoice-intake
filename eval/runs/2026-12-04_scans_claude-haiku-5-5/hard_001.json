@@ -1,0 +1,293 @@
+{
+    "model": "claude-haiku-5-5",
+    "file": "hard_001.pdf",
+    "usage": {
+        "input_tokens": 6881,
+        "output_tokens": 3482,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.00243,
+        "seconds": 11.43
+    },
+    "data": {
+        "invoice_number": "INV_4060",
+        "invoice_date": "2026-08-21",
+        "supplier_name": "Ramala Consulting",
+        "customer_name": "Mning Furniture",
+        "currency": "USD",
+        "rows": [
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 1,
+                "unit_price": 80.0,
+                "amount": 80.0,
+                "confidence": "high"
+            },
+            {
+                "description": "USB-C cable",
+                "quantity": 5,
+                "unit_price": 11.33,
+                "amount": 56.65,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 8,
+                "unit_price": 159.38,
+                "amount": 1275.04,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 1,
+                "unit_price": 121.4,
+                "amount": 121.4,
+                "confidence": "high"
+            },
+            {
+                "description": "Monthly cleaning service",
+                "quantity": 8,
+                "unit_price": 207.97,
+                "amount": 1663.76,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 2,
+                "unit_price": 102.0,
+                "amount": 204.0,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 7,
+                "unit_price": 109.13,
+                "amount": 763.91,
+                "confidence": "high"
+            },
+            {
+                "description": "A4 paper, box of 5 reams",
+                "quantity": 8,
+                "unit_price": 25.39,
+                "amount": 203.12,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 8,
+                "unit_price": 101.22,
+                "amount": 809.76,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 2,
+                "unit_price": 163.0,
+                "amount": 326.0,
+                "confidence": "high"
+            },
+            {
+                "description": "USB-C cable",
+                "quantity": 3,
+                "unit_price": 7.86,
+                "amount": 23.58,
+                "confidence": "high"
+            },
+            {
+                "description": "Printer toner cartridge",
+                "quantity": 4,
+                "unit_price": 73.74,
+                "amount": 294.96,
+                "confidence": "high"
+            },
+            {
+                "description": "USB-C cable",
+                "quantity": 2,
+                "unit_price": 8.54,
+                "amount": 17.08,
+                "confidence": "high"
+            },
+            {
+                "description": "Lunch catering, per person",
+                "quantity": 6,
+                "unit_price": 13.14,
+                "amount": 78.84,
+                "confidence": "high"
+            },
+            {
+                "description": "Printer toner cartridge",
+                "quantity": 9,
+                "unit_price": 93.81,
+                "amount": 844.29,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 1,
+                "unit_price": 141.21,
+                "amount": 141.21,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 6,
+                "unit_price": 169.72,
+                "amount": 1018.32,
+                "confidence": "high"
+            },
+            {
+                "description": "Monthly cleaning service",
+                "quantity": 8,
+                "unit_price": 296.23,
+                "amount": 2369.84,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 5,
+                "unit_price": 99.45,
+                "amount": 497.25,
+                "confidence": "high"
+            },
+            {
+                "description": "Printer toner cartridge",
+                "quantity": 2,
+                "unit_price": 59.82,
+                "amount": 119.64,
+                "confidence": "high"
+            },
+            {
+                "description": "Office chair",
+                "quantity": 5,
+                "unit_price": 174.36,
+                "amount": 871.8,
+                "confidence": "high"
+            },
+            {
+                "description": "Office chair",
+                "quantity": 2,
+                "unit_price": 220.36,
+                "amount": 440.72,
+                "confidence": "high"
+            },
+            {
+                "description": "USB-C cable",
+                "quantity": 5,
+                "unit_price": 9.72,
+                "amount": 48.6,
+                "confidence": "high"
+            },
+            {
+                "description": "Office chair",
+                "quantity": 9,
+                "unit_price": 246.97,
+                "amount": 2222.73,
+                "confidence": "high"
+            },
+            {
+                "description": "Printer toner cartridge",
+                "quantity": 9,
+                "unit_price": 60.29,
+                "amount": 542.61,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 2,
+                "unit_price": 62.75,
+                "amount": 125.5,
+                "confidence": "high"
+            },
+            {
+                "description": "Monthly cleaning service",
+                "quantity": 6,
+                "unit_price": 179.45,
+                "amount": 1076.7,
+                "confidence": "high"
+            },
+            {
+                "description": "Office chair",
+                "quantity": 1,
+                "unit_price": 209.07,
+                "amount": 209.07,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 6,
+                "unit_price": 98.57,
+                "amount": 591.42,
+                "confidence": "high"
+            },
+            {
+                "description": "Printer toner cartridge",
+                "quantity": 1,
+                "unit_price": 84.17,
+                "amount": 84.17,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 7,
+                "unit_price": 89.68,
+                "amount": 627.76,
+                "confidence": "high"
+            },
+            {
+                "description": "Monthly cleaning service",
+                "quantity": 4,
+                "unit_price": 374.3,
+                "amount": 1497.2,
+                "confidence": "high"
+            },
+            {
+                "description": "Printer toner cartridge",
+                "quantity": 9,
+                "unit_price": 112.77,
+                "amount": 1014.93,
+                "confidence": "high"
+            },
+            {
+                "description": "USB-C cable",
+                "quantity": 2,
+                "unit_price": 10.21,
+                "amount": 20.42,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 5,
+                "unit_price": 162.29,
+                "amount": 811.45,
+                "confidence": "high"
+            },
+            {
+                "description": "A4 paper, box of 5 reams",
+                "quantity": 1,
+                "unit_price": 18.23,
+                "amount": 18.23,
+                "confidence": "high"
+            },
+            {
+                "description": "USB-C cable",
+                "quantity": 5,
+                "unit_price": 8.98,
+                "amount": 44.9,
+                "confidence": "high"
+            },
+            {
+                "description": "A4 paper, box of 5 reams",
+                "quantity": 5,
+                "unit_price": 20.44,
+                "amount": 102.2,
+                "confidence": "high"
+            }
+        ],
+        "subtotal": 21259.06,
+        "tax": 0,
+        "total": 21259.06,
+        "document_type": "invoice",
+        "confidence": "high"
+    },
+    "checks": []
+}

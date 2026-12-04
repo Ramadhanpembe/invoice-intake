@@ -1,0 +1,57 @@
+{
+    "model": "claude-haiku-5-5",
+    "file": "scan_015.jpg",
+    "usage": {
+        "input_tokens": 5079,
+        "output_tokens": 807,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.00091,
+        "seconds": 4.98
+    },
+    "data": {
+        "invoice_number": null,
+        "invoice_date": "2026-04-09",
+        "supplier_name": "Lara Stationery Services",
+        "customer_name": "A&D Logistics",
+        "currency": "EUR",
+        "rows": [
+            {
+                "description": "Lunch catering, per person",
+                "quantity": 9,
+                "unit_price": 11.36,
+                "amount": 102.24,
+                "confidence": "high"
+            },
+            {
+                "description": "Printer toner cartridge",
+                "quantity": 3,
+                "unit_price": 115.43,
+                "amount": 346.29,
+                "confidence": "high"
+            },
+            {
+                "description": "A4 paper, box of 5 reams",
+                "quantity": 2,
+                "unit_price": 25.49,
+                "amount": 50.98,
+                "confidence": "high"
+            },
+            {
+                "description": "A4 paper, box of 5 reams",
+                "quantity": 2,
+                "unit_price": 30.62,
+                "amount": 61.24,
+                "confidence": "high"
+            }
+        ],
+        "subtotal": 560.75,
+        "tax": 100.94,
+        "total": 661.69,
+        "document_type": "invoice",
+        "confidence": "high"
+    },
+    "checks": [
+        "missing_invoice_number"
+    ]
+}

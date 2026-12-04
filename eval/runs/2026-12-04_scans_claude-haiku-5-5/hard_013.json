@@ -1,0 +1,76 @@
+{
+    "model": "claude-haiku-5-5",
+    "file": "hard_013.pdf",
+    "usage": {
+        "input_tokens": 4710,
+        "output_tokens": 910,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.00093,
+        "seconds": 5.34
+    },
+    "data": {
+        "invoice_number": "INV_4018",
+        "invoice_date": "2026-06-16",
+        "supplier_name": "Lara Stationery Services",
+        "customer_name": "Lynda Microfinance Bank",
+        "currency": "TZS",
+        "rows": [
+            {
+                "description": "Office chair",
+                "quantity": 1,
+                "unit_price": 243447.71,
+                "amount": 243447.71,
+                "confidence": "high"
+            },
+            {
+                "description": "Lunch catering, per person",
+                "quantity": 2,
+                "unit_price": 27659.79,
+                "amount": 55319.58,
+                "confidence": "high"
+            },
+            {
+                "description": "A4 paper, box of 5 reams",
+                "quantity": 2,
+                "unit_price": 60105.35,
+                "amount": 120210.7,
+                "confidence": "high"
+            },
+            {
+                "description": "Office chair",
+                "quantity": 3,
+                "unit_price": 656938.12,
+                "amount": 1970814.36,
+                "confidence": "high"
+            },
+            {
+                "description": "Printer toner cartridge",
+                "quantity": 10,
+                "unit_price": 194282.53,
+                "amount": 1942825.3,
+                "confidence": "high"
+            },
+            {
+                "description": "Lunch catering, per person",
+                "quantity": 7,
+                "unit_price": 26791.34,
+                "amount": 187539.38,
+                "confidence": "high"
+            },
+            {
+                "description": "Discount 10%",
+                "quantity": 1,
+                "unit_price": -452015.7,
+                "amount": -452015.7,
+                "confidence": "high"
+            }
+        ],
+        "subtotal": 4068141.33,
+        "tax": 0,
+        "total": 4068141.33,
+        "document_type": "invoice",
+        "confidence": "high"
+    },
+    "checks": []
+}

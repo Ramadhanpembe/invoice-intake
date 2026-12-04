@@ -1,0 +1,59 @@
+{
+    "model": "claude-haiku-5-5",
+    "file": "scan_023.jpg",
+    "usage": {
+        "input_tokens": 5135,
+        "output_tokens": 1270,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.00115,
+        "seconds": 6.58
+    },
+    "data": {
+        "invoice_number": "INV-6353",
+        "invoice_date": "2026-10-27",
+        "supplier_name": "Kilima Store Limited",
+        "customer_name": "A&D Logistics",
+        "currency": "TZS",
+        "rows": [
+            {
+                "description": "Monthly cleaning service",
+                "quantity": 1,
+                "unit_price": 929585.66,
+                "amount": 929585.66,
+                "confidence": "medium"
+            },
+            {
+                "description": "Office chair",
+                "quantity": 7,
+                "unit_price": 323907.47,
+                "amount": 2263152.29,
+                "confidence": "low"
+            },
+            {
+                "description": "USB-C cable",
+                "quantity": 7,
+                "unit_price": 26456.79,
+                "amount": 185197.53,
+                "confidence": "medium"
+            },
+            {
+                "description": "Lunch catering, per person",
+                "quantity": 8,
+                "unit_price": 37122.76,
+                "amount": 296982.08,
+                "confidence": "medium"
+            }
+        ],
+        "subtotal": 3676317.56,
+        "tax": 586210.81,
+        "total": 4264578.37,
+        "document_type": "invoice",
+        "confidence": "low"
+    },
+    "checks": [
+        "row_2_amount_mismatch",
+        "total_mismatch",
+        "subtotal_mismatch"
+    ]
+}
