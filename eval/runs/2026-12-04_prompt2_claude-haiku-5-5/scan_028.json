@@ -1,0 +1,34 @@
+{
+    "model": "claude-haiku-5-5",
+    "file": "scan_028.jpg",
+    "usage": {
+        "input_tokens": 5246,
+        "output_tokens": 627,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.00084,
+        "seconds": 4.02
+    },
+    "data": {
+        "invoice_number": "INV_3375",
+        "invoice_date": "2026-07-01",
+        "supplier_name": "Nyota Tech Limited",
+        "customer_name": "Mining Furniture",
+        "currency": "KES",
+        "rows": [
+            {
+                "description": "Printer toner cartridge",
+                "quantity": 8,
+                "unit_price": 7244.0,
+                "amount": 57952.0,
+                "confidence": "medium"
+            }
+        ],
+        "subtotal": 57952.0,
+        "tax": 0,
+        "total": 57952.0,
+        "document_type": "invoice",
+        "confidence": "low"
+    },
+    "checks": []
+}

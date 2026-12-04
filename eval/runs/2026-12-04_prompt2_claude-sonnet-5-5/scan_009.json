@@ -1,0 +1,76 @@
+{
+    "model": "claude-sonnet-5-5",
+    "file": "scan_009.jpg",
+    "usage": {
+        "input_tokens": 5150,
+        "output_tokens": 610,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.0164,
+        "seconds": 4.57
+    },
+    "data": {
+        "invoice_number": "INV_7437",
+        "invoice_date": "2026-07-16",
+        "supplier_name": "Kilima Store Limited",
+        "customer_name": "Maimuna Catering Services",
+        "currency": "KES",
+        "rows": [
+            {
+                "description": "Monthly cleaning service",
+                "quantity": 3,
+                "unit_price": 47275.25,
+                "amount": 141825.75,
+                "confidence": "high"
+            },
+            {
+                "description": "Office chair",
+                "quantity": 7,
+                "unit_price": 28721.43,
+                "amount": 201050.01,
+                "confidence": "high"
+            },
+            {
+                "description": "Lunch catering, per person",
+                "quantity": 10,
+                "unit_price": 1318.07,
+                "amount": 13180.7,
+                "confidence": "high"
+            },
+            {
+                "description": "USB-C cable",
+                "quantity": 8,
+                "unit_price": 1017.82,
+                "amount": 8142.56,
+                "confidence": "high"
+            },
+            {
+                "description": "USB-C cable",
+                "quantity": 9,
+                "unit_price": 884.7,
+                "amount": 7962.3,
+                "confidence": "high"
+            },
+            {
+                "description": "Office chair",
+                "quantity": 7,
+                "unit_price": 17653.47,
+                "amount": 123574.29,
+                "confidence": "high"
+            },
+            {
+                "description": "Discount 10%",
+                "quantity": 1,
+                "unit_price": -49573.56,
+                "amount": -49573.56,
+                "confidence": "high"
+            }
+        ],
+        "subtotal": 446162.05,
+        "tax": 0,
+        "total": 446162.05,
+        "document_type": "invoice",
+        "confidence": "high"
+    },
+    "checks": []
+}

@@ -1,0 +1,48 @@
+{
+    "model": "claude-haiku-5-5",
+    "file": "hard_026.pdf",
+    "usage": {
+        "input_tokens": 4722,
+        "output_tokens": 558,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.00075,
+        "seconds": 3.48
+    },
+    "data": {
+        "invoice_number": "INV_9295",
+        "invoice_date": "2026-03-08",
+        "supplier_name": "Lara Stationery Services",
+        "customer_name": "Mning Furniture",
+        "currency": "TZS",
+        "rows": [
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 9,
+                "unit_price": 368150.61,
+                "amount": 3313355.49,
+                "confidence": "high"
+            },
+            {
+                "description": "Office chair",
+                "quantity": 2,
+                "unit_price": 219846.55,
+                "amount": 439693.1,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 5,
+                "unit_price": 490179.42,
+                "amount": 2450897.1,
+                "confidence": "high"
+            }
+        ],
+        "subtotal": 6203945.69,
+        "tax": 0,
+        "total": 6203945.69,
+        "document_type": "invoice",
+        "confidence": "medium"
+    },
+    "checks": []
+}

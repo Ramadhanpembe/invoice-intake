@@ -1,0 +1,48 @@
+{
+    "model": "claude-sonnet-5-5",
+    "file": "hard_017.pdf",
+    "usage": {
+        "input_tokens": 4689,
+        "output_tokens": 489,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.01427,
+        "seconds": 4.04
+    },
+    "data": {
+        "invoice_number": null,
+        "invoice_date": "2026-08-23",
+        "supplier_name": "Ramala Consulting",
+        "customer_name": null,
+        "currency": "TZS",
+        "rows": [
+            {
+                "description": "Office chair",
+                "quantity": 2,
+                "unit_price": 546825.95,
+                "amount": 1093651.9,
+                "confidence": "high"
+            },
+            {
+                "description": "Office chair",
+                "quantity": 10,
+                "unit_price": 306097.63,
+                "amount": 3060976.3,
+                "confidence": "high"
+            },
+            {
+                "description": "USB-C cable",
+                "quantity": 1,
+                "unit_price": 14556.05,
+                "amount": 14556.05,
+                "confidence": "high"
+            }
+        ],
+        "subtotal": 4169184.25,
+        "tax": 667069.48,
+        "total": 4836253.73,
+        "document_type": "receipt",
+        "confidence": "high"
+    },
+    "checks": []
+}

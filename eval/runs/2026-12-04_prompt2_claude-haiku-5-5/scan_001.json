@@ -1,0 +1,55 @@
+{
+    "model": "claude-haiku-5-5",
+    "file": "scan_001.jpg",
+    "usage": {
+        "input_tokens": 5150,
+        "output_tokens": 628,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.00083,
+        "seconds": 3.09
+    },
+    "data": {
+        "invoice_number": "INV_6494",
+        "invoice_date": "2026-04-15",
+        "supplier_name": "Kilima Store Limited",
+        "customer_name": "Lynda Microfinance Bank",
+        "currency": "EUR",
+        "rows": [
+            {
+                "description": "Monthly cleaning service",
+                "quantity": 3,
+                "unit_price": 326.38,
+                "amount": 979.14,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 6,
+                "unit_price": 120.69,
+                "amount": 724.14,
+                "confidence": "high"
+            },
+            {
+                "description": "USB-C cable",
+                "quantity": 2,
+                "unit_price": 8.26,
+                "amount": 16.52,
+                "confidence": "high"
+            },
+            {
+                "description": "A4 paper, box of 5 reams",
+                "quantity": 8,
+                "unit_price": 22.48,
+                "amount": 179.84,
+                "confidence": "high"
+            }
+        ],
+        "subtotal": 1899.64,
+        "tax": 341.94,
+        "total": 2241.58,
+        "document_type": "invoice",
+        "confidence": "high"
+    },
+    "checks": []
+}

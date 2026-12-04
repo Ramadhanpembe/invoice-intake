@@ -8,6 +8,10 @@ Faithful means the same value, not the same characters. Dates, numbers and curre
 
 When figures don't reconcile, read them again before you answer. Most mismatches come from misreading a digit, a decimal point, or a thousands separator. If the second reading confirms what's printed, keep the printed value and lower the document `confidence`.
 
+When a value is hard to read, give your best reading of the characters you can see and set confidence to low. Never replace it with a value calculated from other fields, even if the calculation looks right. A total that doesn't add up is something the checks need to see.
+
+Copy names exactly as printed, even if they look misspelled. Don't swap an unusual word for a more common one.
+
 ## Header fields
 
 - `supplier_name`: the business that issued the document, usually the name in the letterhead or at the top. Copy it as printed, including legal suffixes such as "Limited" or "Ltd".

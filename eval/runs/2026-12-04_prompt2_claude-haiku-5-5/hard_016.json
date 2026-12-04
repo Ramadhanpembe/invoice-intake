@@ -1,0 +1,50 @@
+{
+    "model": "claude-haiku-5-5",
+    "file": "hard_016.pdf",
+    "usage": {
+        "input_tokens": 4700,
+        "output_tokens": 462,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.0007,
+        "seconds": 2.34
+    },
+    "data": {
+        "invoice_number": null,
+        "invoice_date": "2026-07-24",
+        "supplier_name": "Ramala Consulting",
+        "customer_name": "Maimuna Catering Services",
+        "currency": "EUR",
+        "rows": [
+            {
+                "description": "A4 paper, box of 5 reams",
+                "quantity": 6,
+                "unit_price": 19.59,
+                "amount": 117.54,
+                "confidence": "high"
+            },
+            {
+                "description": "Printer toner cartridge",
+                "quantity": 10,
+                "unit_price": 72.06,
+                "amount": 720.6,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 3,
+                "unit_price": 84.38,
+                "amount": 253.14,
+                "confidence": "high"
+            }
+        ],
+        "subtotal": 1091.28,
+        "tax": 0,
+        "total": 1091.28,
+        "document_type": "invoice",
+        "confidence": "high"
+    },
+    "checks": [
+        "missing_invoice_number"
+    ]
+}

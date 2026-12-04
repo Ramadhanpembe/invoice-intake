@@ -1,0 +1,55 @@
+{
+    "model": "claude-sonnet-5-5",
+    "file": "hard_010.pdf",
+    "usage": {
+        "input_tokens": 4700,
+        "output_tokens": 484,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.01424,
+        "seconds": 4.04
+    },
+    "data": {
+        "invoice_number": null,
+        "invoice_date": "2026-09-15",
+        "supplier_name": "Kilima Store Limited",
+        "customer_name": null,
+        "currency": "EUR",
+        "rows": [
+            {
+                "description": "USB-C cable",
+                "quantity": 3,
+                "unit_price": 4.75,
+                "amount": 14.25,
+                "confidence": "high"
+            },
+            {
+                "description": "Lunch catering, per person",
+                "quantity": 2,
+                "unit_price": 11.43,
+                "amount": 22.86,
+                "confidence": "high"
+            },
+            {
+                "description": "USB-C cable",
+                "quantity": 9,
+                "unit_price": 10.4,
+                "amount": 93.6,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 10,
+                "unit_price": 161.8,
+                "amount": 1618,
+                "confidence": "high"
+            }
+        ],
+        "subtotal": 1748.71,
+        "tax": 279.79,
+        "total": 2028.5,
+        "document_type": "receipt",
+        "confidence": "high"
+    },
+    "checks": []
+}

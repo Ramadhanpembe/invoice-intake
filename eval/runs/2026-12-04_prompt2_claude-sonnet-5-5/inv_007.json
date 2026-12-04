@@ -1,0 +1,41 @@
+{
+    "model": "claude-sonnet-5-5",
+    "file": "inv_007.pdf",
+    "usage": {
+        "input_tokens": 4697,
+        "output_tokens": 221,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.0116,
+        "seconds": 2.6
+    },
+    "data": {
+        "invoice_number": "INV_4120",
+        "invoice_date": "2026-02-18",
+        "supplier_name": "Kilima Store Limited",
+        "customer_name": "A&D Logistics",
+        "currency": "KES",
+        "rows": [
+            {
+                "description": "USB-C cable",
+                "quantity": 4,
+                "unit_price": 1370.87,
+                "amount": 5483.48,
+                "confidence": "high"
+            },
+            {
+                "description": "A4 paper, box of 5 reams",
+                "quantity": 10,
+                "unit_price": 2911.89,
+                "amount": 29118.9,
+                "confidence": "high"
+            }
+        ],
+        "subtotal": 34602.38,
+        "tax": 5536.38,
+        "total": 40138.76,
+        "document_type": "invoice",
+        "confidence": "high"
+    },
+    "checks": []
+}

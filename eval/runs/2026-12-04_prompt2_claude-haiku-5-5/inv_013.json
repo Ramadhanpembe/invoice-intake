@@ -1,0 +1,41 @@
+{
+    "model": "claude-haiku-5-5",
+    "file": "inv_013.pdf",
+    "usage": {
+        "input_tokens": 4701,
+        "output_tokens": 545,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.00074,
+        "seconds": 2.89
+    },
+    "data": {
+        "invoice_number": "INV_8832",
+        "invoice_date": "2026-01-27",
+        "supplier_name": "Zaira Collections",
+        "customer_name": "Mning Furniture",
+        "currency": "TZS",
+        "rows": [
+            {
+                "description": "A4 paper, box of 5 reams",
+                "quantity": 1,
+                "unit_price": 57392.13,
+                "amount": 57392.13,
+                "confidence": "high"
+            },
+            {
+                "description": "A4 paper, box of 5 reams",
+                "quantity": 9,
+                "unit_price": 51315.94,
+                "amount": 461843.46,
+                "confidence": "high"
+            }
+        ],
+        "subtotal": 519235.59,
+        "tax": 83077.69,
+        "total": 602313.28,
+        "document_type": "invoice",
+        "confidence": "high"
+    },
+    "checks": []
+}

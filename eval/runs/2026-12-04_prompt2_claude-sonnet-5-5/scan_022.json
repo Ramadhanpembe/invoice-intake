@@ -1,0 +1,41 @@
+{
+    "model": "claude-sonnet-5-5",
+    "file": "scan_022.jpg",
+    "usage": {
+        "input_tokens": 5287,
+        "output_tokens": 221,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.01278,
+        "seconds": 3.0
+    },
+    "data": {
+        "invoice_number": "INV_3629",
+        "invoice_date": "2026-07-12",
+        "supplier_name": "Nyota Tech Limited",
+        "customer_name": "A&D Logistics",
+        "currency": "EUR",
+        "rows": [
+            {
+                "description": "Printer toner cartridge",
+                "quantity": 6,
+                "unit_price": 72.75,
+                "amount": 436.5,
+                "confidence": "medium"
+            },
+            {
+                "description": "Monthly cleaning service",
+                "quantity": 4,
+                "unit_price": 250.77,
+                "amount": 1003.08,
+                "confidence": "medium"
+            }
+        ],
+        "subtotal": 1439.58,
+        "tax": 230.33,
+        "total": 1669.91,
+        "document_type": "invoice",
+        "confidence": "medium"
+    },
+    "checks": []
+}

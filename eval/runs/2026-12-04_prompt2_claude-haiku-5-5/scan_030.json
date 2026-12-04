@@ -1,0 +1,34 @@
+{
+    "model": "claude-haiku-5-5",
+    "file": "scan_030.jpg",
+    "usage": {
+        "input_tokens": 5344,
+        "output_tokens": 883,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.00098,
+        "seconds": 5.14
+    },
+    "data": {
+        "invoice_number": "INV-3206",
+        "invoice_date": "2026-07-06",
+        "supplier_name": "Nyota Tech Limited",
+        "customer_name": "Lynda Microfinance Bank",
+        "currency": "USD",
+        "rows": [
+            {
+                "description": "Office chair",
+                "quantity": 10,
+                "unit_price": 203.06,
+                "amount": 2030.6,
+                "confidence": "low"
+            }
+        ],
+        "subtotal": 2030.6,
+        "tax": 365.51,
+        "total": 2396.11,
+        "document_type": "invoice",
+        "confidence": "low"
+    },
+    "checks": []
+}

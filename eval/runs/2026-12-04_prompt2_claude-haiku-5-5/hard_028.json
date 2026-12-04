@@ -1,0 +1,57 @@
+{
+    "model": "claude-haiku-5-5",
+    "file": "hard_028.pdf",
+    "usage": {
+        "input_tokens": 4720,
+        "output_tokens": 520,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.00073,
+        "seconds": 2.63
+    },
+    "data": {
+        "invoice_number": "INV_7489",
+        "invoice_date": "2026-01-25",
+        "supplier_name": "Zaira Collections",
+        "customer_name": "A&D Logistics",
+        "currency": "USD",
+        "rows": [
+            {
+                "description": "Lunch catering, per person",
+                "quantity": 7,
+                "unit_price": 7.54,
+                "amount": 52.78,
+                "confidence": "high"
+            },
+            {
+                "description": "Printer toner cartridge",
+                "quantity": 7,
+                "unit_price": 84.53,
+                "amount": 591.71,
+                "confidence": "high"
+            },
+            {
+                "description": "USB-C cable",
+                "quantity": 4,
+                "unit_price": 5.25,
+                "amount": 21.0,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 7,
+                "unit_price": 110.58,
+                "amount": 774.06,
+                "confidence": "high"
+            }
+        ],
+        "subtotal": 1439.55,
+        "tax": 0,
+        "total": 1439.65,
+        "document_type": "invoice",
+        "confidence": "medium"
+    },
+    "checks": [
+        "total_mismatch"
+    ]
+}

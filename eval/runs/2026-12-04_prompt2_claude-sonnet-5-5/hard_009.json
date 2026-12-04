@@ -1,0 +1,64 @@
+{
+    "model": "claude-sonnet-5-5",
+    "file": "hard_009.pdf",
+    "usage": {
+        "input_tokens": 4743,
+        "output_tokens": 706,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.01655,
+        "seconds": 5.69
+    },
+    "data": {
+        "invoice_number": null,
+        "invoice_date": "2026-06-16",
+        "supplier_name": "Kilima Store Limited",
+        "customer_name": "Maimuna Catering Services",
+        "currency": "EUR",
+        "rows": [
+            {
+                "description": "USB-C cable",
+                "quantity": 7,
+                "unit_price": 4.92,
+                "amount": 34.44,
+                "confidence": "high"
+            },
+            {
+                "description": "Monthly cleaning service",
+                "quantity": 10,
+                "unit_price": 268.02,
+                "amount": 2680.2,
+                "confidence": "high"
+            },
+            {
+                "description": "A4 paper, box of 5 reams",
+                "quantity": 6,
+                "unit_price": 32.8,
+                "amount": 196.8,
+                "confidence": "high"
+            },
+            {
+                "description": "Lunch catering, per person",
+                "quantity": 1,
+                "unit_price": 9.96,
+                "amount": 9.96,
+                "confidence": "high"
+            },
+            {
+                "description": "A4 paper, box of 5 reams",
+                "quantity": 10,
+                "unit_price": 22.94,
+                "amount": 229.4,
+                "confidence": "high"
+            }
+        ],
+        "subtotal": 3150.8,
+        "tax": 504.13,
+        "total": 3654.93,
+        "document_type": "invoice",
+        "confidence": "high"
+    },
+    "checks": [
+        "missing_invoice_number"
+    ]
+}

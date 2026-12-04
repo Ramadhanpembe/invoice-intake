@@ -1,0 +1,69 @@
+{
+    "model": "claude-haiku-5-5",
+    "file": "inv_025.pdf",
+    "usage": {
+        "input_tokens": 4788,
+        "output_tokens": 714,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.00084,
+        "seconds": 3.17
+    },
+    "data": {
+        "invoice_number": "INV_9592",
+        "invoice_date": "2026-06-01",
+        "supplier_name": "Nyota Tech Limited",
+        "customer_name": "Mning Furniture",
+        "currency": "KES",
+        "rows": [
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 9,
+                "unit_price": 23030.49,
+                "amount": 207274.41,
+                "confidence": "high"
+            },
+            {
+                "description": "Printer toner cartridge",
+                "quantity": 8,
+                "unit_price": 7166.77,
+                "amount": 57334.16,
+                "confidence": "high"
+            },
+            {
+                "description": "USB-C cable",
+                "quantity": 5,
+                "unit_price": 917.89,
+                "amount": 4589.45,
+                "confidence": "high"
+            },
+            {
+                "description": "A4 paper, box of 5 reams",
+                "quantity": 7,
+                "unit_price": 4268.47,
+                "amount": 29879.29,
+                "confidence": "high"
+            },
+            {
+                "description": "USB-C cable",
+                "quantity": 10,
+                "unit_price": 1504.03,
+                "amount": 15040.3,
+                "confidence": "high"
+            },
+            {
+                "description": "Printer toner cartridge",
+                "quantity": 4,
+                "unit_price": 13823.99,
+                "amount": 55295.96,
+                "confidence": "high"
+            }
+        ],
+        "subtotal": 369413.57,
+        "tax": 0,
+        "total": 369413.57,
+        "document_type": "invoice",
+        "confidence": "high"
+    },
+    "checks": []
+}

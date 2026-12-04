@@ -1,0 +1,41 @@
+{
+    "model": "claude-sonnet-5-5",
+    "file": "hard_027.pdf",
+    "usage": {
+        "input_tokens": 4679,
+        "output_tokens": 378,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.01314,
+        "seconds": 3.52
+    },
+    "data": {
+        "invoice_number": "INV_3803",
+        "invoice_date": "2026-08-09",
+        "supplier_name": "Lara Stationery Services",
+        "customer_name": "A&D Logistics",
+        "currency": "USD",
+        "rows": [
+            {
+                "description": "Printer toner cartridge",
+                "quantity": 5,
+                "unit_price": 110.68,
+                "amount": 553.4,
+                "confidence": "high"
+            },
+            {
+                "description": "Discount 10%",
+                "quantity": 1,
+                "unit_price": -55.34,
+                "amount": -55.34,
+                "confidence": "high"
+            }
+        ],
+        "subtotal": 498.06,
+        "tax": 79.69,
+        "total": 577.75,
+        "document_type": "invoice",
+        "confidence": "high"
+    },
+    "checks": []
+}

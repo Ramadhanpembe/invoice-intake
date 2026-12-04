@@ -1,0 +1,314 @@
+{
+    "model": "claude-sonnet-5-5",
+    "file": "hard_008.pdf",
+    "usage": {
+        "input_tokens": 7215,
+        "output_tokens": 3070,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.04513,
+        "seconds": 15.21
+    },
+    "data": {
+        "invoice_number": "INV_4300",
+        "invoice_date": "2026-04-21",
+        "supplier_name": "Savanna Cleaning Services",
+        "customer_name": "Maimuna Catering Services",
+        "currency": "TZS",
+        "rows": [
+            {
+                "description": "Printer toner cartridge",
+                "quantity": 10,
+                "unit_price": 191818.25,
+                "amount": 1918182.5,
+                "confidence": "high"
+            },
+            {
+                "description": "A4 paper, box of 5 reams",
+                "quantity": 4,
+                "unit_price": 91548.69,
+                "amount": 366194.76,
+                "confidence": "high"
+            },
+            {
+                "description": "Monthly cleaning service",
+                "quantity": 6,
+                "unit_price": 423028.97,
+                "amount": 2538173.82,
+                "confidence": "high"
+            },
+            {
+                "description": "Office chair",
+                "quantity": 9,
+                "unit_price": 576266.21,
+                "amount": 5186395.89,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 9,
+                "unit_price": 473548.84,
+                "amount": 4261939.56,
+                "confidence": "high"
+            },
+            {
+                "description": "USB-C cable",
+                "quantity": 6,
+                "unit_price": 23650.93,
+                "amount": 141905.58,
+                "confidence": "high"
+            },
+            {
+                "description": "Office chair",
+                "quantity": 2,
+                "unit_price": 437994.49,
+                "amount": 875988.98,
+                "confidence": "high"
+            },
+            {
+                "description": "Office chair",
+                "quantity": 8,
+                "unit_price": 597653.97,
+                "amount": 4781231.76,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 10,
+                "unit_price": 289734.61,
+                "amount": 2897346.1,
+                "confidence": "high"
+            },
+            {
+                "description": "Office chair",
+                "quantity": 10,
+                "unit_price": 510497.42,
+                "amount": 5104974.2,
+                "confidence": "high"
+            },
+            {
+                "description": "Monthly cleaning service",
+                "quantity": 3,
+                "unit_price": 817893.39,
+                "amount": 2453680.17,
+                "confidence": "high"
+            },
+            {
+                "description": "Office chair",
+                "quantity": 4,
+                "unit_price": 401898.15,
+                "amount": 1607592.6,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 9,
+                "unit_price": 483149.53,
+                "amount": 4348345.77,
+                "confidence": "high"
+            },
+            {
+                "description": "A4 paper, box of 5 reams",
+                "quantity": 2,
+                "unit_price": 88625.52,
+                "amount": 177251.04,
+                "confidence": "high"
+            },
+            {
+                "description": "Lunch catering, per person",
+                "quantity": 5,
+                "unit_price": 19102.22,
+                "amount": 95511.1,
+                "confidence": "high"
+            },
+            {
+                "description": "Printer toner cartridge",
+                "quantity": 4,
+                "unit_price": 236834.14,
+                "amount": 947336.56,
+                "confidence": "high"
+            },
+            {
+                "description": "Printer toner cartridge",
+                "quantity": 8,
+                "unit_price": 270983.86,
+                "amount": 2167870.88,
+                "confidence": "high"
+            },
+            {
+                "description": "Office chair",
+                "quantity": 1,
+                "unit_price": 432998.3,
+                "amount": 432998.3,
+                "confidence": "high"
+            },
+            {
+                "description": "USB-C cable",
+                "quantity": 1,
+                "unit_price": 24350.77,
+                "amount": 24350.77,
+                "confidence": "high"
+            },
+            {
+                "description": "USB-C cable",
+                "quantity": 4,
+                "unit_price": 24433.28,
+                "amount": 97733.12,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 3,
+                "unit_price": 277959.26,
+                "amount": 833877.78,
+                "confidence": "high"
+            },
+            {
+                "description": "Monthly cleaning service",
+                "quantity": 3,
+                "unit_price": 687249.0,
+                "amount": 2061747.0,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 2,
+                "unit_price": 291530.31,
+                "amount": 583060.62,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 4,
+                "unit_price": 213223.81,
+                "amount": 852895.24,
+                "confidence": "high"
+            },
+            {
+                "description": "Lunch catering, per person",
+                "quantity": 8,
+                "unit_price": 17886.98,
+                "amount": 143095.84,
+                "confidence": "high"
+            },
+            {
+                "description": "A4 paper, box of 5 reams",
+                "quantity": 3,
+                "unit_price": 55474.01,
+                "amount": 166422.03,
+                "confidence": "high"
+            },
+            {
+                "description": "Printer toner cartridge",
+                "quantity": 7,
+                "unit_price": 241123.14,
+                "amount": 1687861.98,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 10,
+                "unit_price": 280097.43,
+                "amount": 2800974.3,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 3,
+                "unit_price": 480772.23,
+                "amount": 1442316.69,
+                "confidence": "high"
+            },
+            {
+                "description": "Printer toner cartridge",
+                "quantity": 3,
+                "unit_price": 263661.66,
+                "amount": 790984.98,
+                "confidence": "high"
+            },
+            {
+                "description": "Monthly cleaning service",
+                "quantity": 9,
+                "unit_price": 509378.35,
+                "amount": 4584405.15,
+                "confidence": "high"
+            },
+            {
+                "description": "Lunch catering, per person",
+                "quantity": 9,
+                "unit_price": 34362.17,
+                "amount": 309259.53,
+                "confidence": "high"
+            },
+            {
+                "description": "USB-C cable",
+                "quantity": 7,
+                "unit_price": 20122.8,
+                "amount": 140859.6,
+                "confidence": "high"
+            },
+            {
+                "description": "Office chair",
+                "quantity": 3,
+                "unit_price": 258708.14,
+                "amount": 776124.42,
+                "confidence": "high"
+            },
+            {
+                "description": "Office chair",
+                "quantity": 4,
+                "unit_price": 631097.35,
+                "amount": 2524389.4,
+                "confidence": "high"
+            },
+            {
+                "description": "Office chair",
+                "quantity": 3,
+                "unit_price": 300047.78,
+                "amount": 900143.34,
+                "confidence": "high"
+            },
+            {
+                "description": "Printer toner cartridge",
+                "quantity": 8,
+                "unit_price": 256310.5,
+                "amount": 2050484.0,
+                "confidence": "high"
+            },
+            {
+                "description": "USB-C cable",
+                "quantity": 4,
+                "unit_price": 31481.44,
+                "amount": 125925.76,
+                "confidence": "high"
+            },
+            {
+                "description": "Office chair",
+                "quantity": 2,
+                "unit_price": 404788.3,
+                "amount": 809576.6,
+                "confidence": "high"
+            },
+            {
+                "description": "Lunch catering, per person",
+                "quantity": 3,
+                "unit_price": 32649.18,
+                "amount": 97947.54,
+                "confidence": "high"
+            },
+            {
+                "description": "USB-C cable",
+                "quantity": 2,
+                "unit_price": 21714.17,
+                "amount": 43428.34,
+                "confidence": "high"
+            }
+        ],
+        "subtotal": 64150783.6,
+        "tax": 10264125.38,
+        "total": 74414908.98,
+        "document_type": "invoice",
+        "confidence": "high"
+    },
+    "checks": []
+}

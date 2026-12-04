@@ -1,6 +1,6 @@
 # invoice-intake
 
-Reads invoice and receipt PDFs with Claude and turns them into JSON that matches `schema/invoice.schema.json`. Each run also reports token usage, cost in USD and how long the call took.
+Reads invoices and receipts (PDF, JPEG or PNG) with Claude and turns them into JSON that matches `schema/invoice.schema.json`. Each run also reports token usage, cost in USD and how long the call took.
 
 ## Setup
 
@@ -13,10 +13,11 @@ cp .env.example .env   # then add your ANTHROPIC_API_KEY
 
 ## Usage
 
-Extract one invoice:
+Extract one document:
 
 ```bash
 uv run invoice-intake extract data/docs/inv_001.pdf
+uv run invoice-intake extract data/docs/scan_001.jpg
 ```
 
 Use `--model` to try a different Claude model. The prompts live in `prompts/` and the output schema in `schema/`.
@@ -51,7 +52,9 @@ Each run writes one JSON file per document and a `summary.md` to `eval/runs/<dat
 - accuracy per field
 - how many documents were fully correct, overall and per test variant
 - expected flags raised: each truth file lists the checks that should fire (a wrong total, a missing invoice number), and this counts how many documents got all of theirs
-- false alarms: documents where a check fired that shouldn't have
+- misreads caught: documents the model got wrong where a check fired, so the error was stopped
+- false alarms: documents the model got right where a check fired anyway
+- auto-post and review: how many documents had high confidence and no flags (and how many of those were wrong), and how many would go to a person
 - average cost and time per document
 
 Use `--limit 5` to try only the first few documents. If a run stops partway, pass the same folder name to `--run-name` and it will skip the documents it already did.
@@ -84,7 +87,27 @@ A few things from reading the raw outputs:
 - Wrong totals were copied as printed, not corrected, so the checks could catch them.
 - A two-page invoice with 38 rows cost about $0.0024 on Haiku.
 
-On these documents Haiku is about 17 times cheaper than Sonnet for the same accuracy. All of them are digital PDFs from one template, though, so the model reads real text rather than pixels. Scanned images and real-world layouts are the next tests, and the models may separate there.
+On these documents Haiku is about 17 times cheaper than Sonnet for the same accuracy. All of them are digital PDFs from one template, though, so the model reads real text rather than pixels. The scans below are where the models start to differ.
+
+### Degraded scans (88 documents, 2026-12-04)
+
+The scan set adds 30 JPEGs made from 10 of the PDFs, each at three levels of damage: tilt, blur, lost resolution, low contrast, grain and heavy JPEG compression (see [data/README.md](data/README.md)). These numbers use the current prompt.
+
+| Model | Fully correct | Light scans | Medium scans | Heavy scans | Auto-posted | Auto-posted and wrong | Sent to review | Cost per document |
+|---|---|---|---|---|---|---|---|---|
+| claude-haiku-5-5 | 80/88 | 10/10 | 10/10 | 2/10 | 46 | 0 | 42 | $0.0009 |
+| claude-sonnet-5-5 | 83/88 | 10/10 | 10/10 | 5/10 | 46 | 0 | 42 | $0.0151 |
+
+What I found reading the failures:
+
+- Light and medium scans caused no errors on either model. Every error was on the heavy scans.
+- Haiku misreads more digits on heavy scans than Sonnet: 8 as 6, 2026 as 2025, INV_6494 as INV-0494. Heavy-scan results also move by a document or two between runs (one invoice number was read right in one run and wrong in the next), so treat the gap between the models as rough.
+- When a printed total was too blurry to read, the models sometimes returned the total calculated from subtotal and tax instead. Sonnet did it on an invoice whose total was wrong on purpose, and Haiku on one that was off by 0.10. The answer adds up, so no check can catch it, and a supplier's billing mistake would pass through.
+- One customer in the test data has an unusual spelling, "Mning Furniture". On heavy scans both models usually returned "Mining Furniture". Wrong names don't break any arithmetic, so the checks can't see them either. Matching names against the customer and vendor list in the accounting system is the planned fix.
+
+What the prompt change did: I added two rules, "give your best reading and set confidence low, never a calculated value" and "copy names exactly, even if they look misspelled". Accuracy on heavy scans didn't improve, and both calculated totals still happened. But the models got more honest about it. Haiku marked all 8 of its wrong documents low confidence (5 of 7 before), and Sonnet marked 2 of its 5 low (0 of 4 before). Nothing on the clean or hard sets got worse.
+
+Confidence is the safety net: across every run, no document marked high confidence was wrong. Posting only high-confidence documents with no flags, and sending the rest to a person, would have posted 46 of 88 with no errors. The cost is that the other 42 need a look, which is the next thing to bring down.
 
 ## Tests
 

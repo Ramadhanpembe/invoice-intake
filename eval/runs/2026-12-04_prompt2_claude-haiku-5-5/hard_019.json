@@ -1,0 +1,69 @@
+{
+    "model": "claude-haiku-5-5",
+    "file": "hard_019.pdf",
+    "usage": {
+        "input_tokens": 4768,
+        "output_tokens": 752,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.00085,
+        "seconds": 3.36
+    },
+    "data": {
+        "invoice_number": "INV_5513",
+        "invoice_date": "2026-10-11",
+        "supplier_name": "Nyota Tech Limited",
+        "customer_name": "A&D Logistics",
+        "currency": "USD",
+        "rows": [
+            {
+                "description": "Monthly cleaning service",
+                "quantity": 9,
+                "unit_price": 340.68,
+                "amount": 3066.12,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 2,
+                "unit_price": 109.13,
+                "amount": 218.26,
+                "confidence": "high"
+            },
+            {
+                "description": "Office chair",
+                "quantity": 8,
+                "unit_price": 153.81,
+                "amount": 1230.48,
+                "confidence": "high"
+            },
+            {
+                "description": "Office chair",
+                "quantity": 10,
+                "unit_price": 248.61,
+                "amount": 2486.1,
+                "confidence": "high"
+            },
+            {
+                "description": "Lunch catering, per person",
+                "quantity": 8,
+                "unit_price": 13.9,
+                "amount": 111.2,
+                "confidence": "high"
+            },
+            {
+                "description": "A4 paper, box of 5 reams",
+                "quantity": 1,
+                "unit_price": 27.01,
+                "amount": 27.01,
+                "confidence": "high"
+            }
+        ],
+        "subtotal": 7139.17,
+        "tax": 1142.27,
+        "total": 8281.44,
+        "document_type": "invoice",
+        "confidence": "medium"
+    },
+    "checks": []
+}

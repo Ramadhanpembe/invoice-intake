@@ -1,0 +1,78 @@
+{
+    "model": "claude-haiku-5-5",
+    "file": "hard_014.pdf",
+    "usage": {
+        "input_tokens": 4781,
+        "output_tokens": 830,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "cost_usd": 0.00089,
+        "seconds": 3.69
+    },
+    "data": {
+        "invoice_number": "INV_7749",
+        "invoice_date": "2026-07-02",
+        "supplier_name": "Zaira Collections",
+        "customer_name": "A&D Logistics",
+        "currency": "USD",
+        "rows": [
+            {
+                "description": "Monthly cleaning service",
+                "quantity": 4,
+                "unit_price": 318.15,
+                "amount": 1272.6,
+                "confidence": "high"
+            },
+            {
+                "description": "USB-C cable",
+                "quantity": 8,
+                "unit_price": 10.65,
+                "amount": 85.2,
+                "confidence": "high"
+            },
+            {
+                "description": "Office chair",
+                "quantity": 10,
+                "unit_price": 140.26,
+                "amount": 1402.6,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 5,
+                "unit_price": 155.02,
+                "amount": 775.1,
+                "confidence": "high"
+            },
+            {
+                "description": "USB-C cable",
+                "quantity": 3,
+                "unit_price": 7.82,
+                "amount": 23.46,
+                "confidence": "high"
+            },
+            {
+                "description": "Website hosting, 12 months",
+                "quantity": 3,
+                "unit_price": 165.08,
+                "amount": 495.24,
+                "confidence": "high"
+            },
+            {
+                "description": "A4 paper, box of 5 reams",
+                "quantity": 8,
+                "unit_price": 20.44,
+                "amount": 163.52,
+                "confidence": "high"
+            }
+        ],
+        "subtotal": 4217.72,
+        "tax": 759.19,
+        "total": 4977.01,
+        "document_type": "invoice",
+        "confidence": "medium"
+    },
+    "checks": [
+        "total_mismatch"
+    ]
+}
