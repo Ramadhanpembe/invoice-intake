@@ -24,6 +24,10 @@ Use `--model` to try a different Claude model. The prompts live in `prompts/` an
 
 To make test invoices, see [data/README.md](data/README.md).
 
+## n8n workflow
+
+The same pipeline also runs as an n8n workflow, in Docker with Postgres. It uses the same prompt and schema files, runs the checks, skips files it has already processed, sends a document to a review queue when it needs a person, and logs every document with its status, cost and time. Setup and results are in [n8n/README.md](n8n/README.md).
+
 ## Checks
 
 After extraction, [checks.py](src/invoice_intake/checks.py) runs the result through some basic rules and returns a list of problem codes. An empty list means the document passed.
@@ -108,6 +112,10 @@ What I found reading the failures:
 What the prompt change did: I added two rules, "give your best reading and set confidence low, never a calculated value" and "copy names exactly, even if they look misspelled". Accuracy on heavy scans didn't improve, and both calculated totals still happened. But the models got more honest about it. Haiku marked all 8 of its wrong documents low confidence (5 of 7 before), and Sonnet marked 2 of its 5 low (0 of 4 before). Nothing on the clean or hard sets got worse.
 
 Confidence is the safety net: across every run, no document marked high confidence was wrong. Posting only high-confidence documents with no flags, and sending the rest to a person, would have posted 46 of 88 with no errors. The cost is that the other 42 need a look, which is the next thing to bring down.
+
+### n8n workflow (88 documents, 2026-12-05)
+
+Run through the n8n workflow with Haiku, the same 88 documents were routed the same way as in the eval: 46 auto-posted and 42 sent to review. Running `checks.py` on the data the workflow stored gave the same flags as its JavaScript checks on all 88. Details in [n8n/README.md](n8n/README.md).
 
 ## Tests
 
