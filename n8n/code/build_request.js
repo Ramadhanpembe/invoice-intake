@@ -31,8 +31,9 @@ for (const [i, item] of $input.all().entries()) {
                 output_config: {effort: 'low', format: { type: 'json_schema', schema: SCHEMA }},
                 messages: [{ role: 'user', content: [fileBlock, { type: 'text', text: USER }] }],
             },
+            sender: item.json.sender ?? null,
         },
         binary: item.binary,
     });
 }
-return out
+return out;

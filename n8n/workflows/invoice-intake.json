@@ -1,599 +1,752 @@
-{
-  "updatedAt": "2026-12-05T13:16:12.366Z",
-  "createdAt": "2026-12-04T20:30:12.032Z",
-  "id": "rDi0DbDAWsgTYgJV",
-  "name": "invoice-intake",
-  "description": null,
-  "active": false,
-  "isArchived": false,
-  "nodes": [
-    {
-      "parameters": {
-        "jsCode": "const fs = require('fs');\nconst crypto = require('crypto');\n\nconst MODEL = 'claude-haiku-5-5';\nconst SYSTEM = fs.readFileSync('/files/prompts/system.md', 'utf8');\nconst USER = fs.readFileSync('/files/prompts/extract.md', 'utf8');\nconst SCHEMA = JSON.parse(fs.readFileSync('/files/schema/invoice.schema.json', 'utf8'));\nconst MEDIA_TYPES = { pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png' };\n\nconst out = [];\nfor (const [i, item] of $input.all().entries()) {\n  const bin = item.binary.data;\n  const ext = bin.fileName.split('.').pop().toLowerCase();\n  const mediaType = MEDIA_TYPES[ext];\n  if (!mediaType) continue;   // step 2.2 of the plan: log and skip, logging comes with email\n\n  const buffer = await this.helpers.getBinaryDataBuffer(i, 'data');\n  const source = { type: 'base64', media_type: mediaType, data: buffer.toString('base64') };\n  const fileBlock = mediaType === 'application/pdf'\n    ? { type: 'document', source }\n    : { type: 'image', source };\n\n  out.push({\n    json: {\n      file_name: bin.fileName,\n      sha256: crypto.createHash('sha256').update(buffer).digest('hex'),\n      started_at: Date.now(),\n      body: {\n        model: MODEL,\n        max_tokens: 16000,\n        system: SYSTEM,\n        output_config: { effort: 'low', format: { type: 'json_schema', schema: SCHEMA } },\n        messages: [{ role: 'user', content: [fileBlock, { type: 'text', text: USER }] }],\n      },\n    },\n    binary: item.binary,   // keep the file for the review page and Slack later\n  });\n}\nreturn out;"
+[
+  {
+    "updatedAt": "2026-12-09T05:12:28.659Z",
+    "createdAt": "2026-12-04T20:30:12.032Z",
+    "id": "rDi0DbDAWsgTYgJV",
+    "name": "invoice-intake",
+    "description": null,
+    "active": true,
+    "isArchived": false,
+    "nodes": [
+      {
+        "parameters": {
+          "jsCode": "const fs = require('fs'); \nconst crypto = require('crypto');\n\nconst MODEL = 'claude-haiku-5-5';\nconst SYSTEM = fs.readFileSync('/files/prompts/system.md', 'utf-8');\nconst USER = fs.readFileSync('/files/prompts/extract.md', 'utf-8');\nconst SCHEMA = JSON.parse(fs.readFileSync('/files/schema/invoice.schema.json', 'utf-8'));\nconst MEDIA_TYPES = { pdf: 'application/pdf', jpg: 'image/jpeg',  jpeg: 'image/jpeg', png: 'image/png' };\n\nconst out = [];\n\nfor (const [i, item] of $input.all().entries()) {\n    const bin = item.binary.data;\n    const ext = bin.fileName.split('.').pop().toLowerCase();\n    const mediaType = MEDIA_TYPES[ext]\n    if (!mediaType) continue;\n\n    const buffer = await this.helpers.getBinaryDataBuffer(i, 'data');\n    const source = { type: 'base64', media_type: mediaType, data: buffer.toString('base64') };\n    const fileBlock = mediaType === 'application/pdf' ? { type: 'document', source } : { type: 'image', source };\n\n    out.push({\n        json: {\n            file_name: bin.fileName,\n            sha256: crypto.createHash('sha256').update(buffer).digest('hex'),\n            started_at: Date.now(),\n            body: {\n                model: MODEL,\n                max_tokens: 16000,\n                system: SYSTEM,\n                output_config: {effort: 'low', format: { type: 'json_schema', schema: SCHEMA }},\n                messages: [{ role: 'user', content: [fileBlock, { type: 'text', text: USER }] }],\n            },\n            sender: item.json.sender ?? null,\n        },\n        binary: item.binary,\n    });\n}\nreturn out;\n"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          -352,
+          -848
+        ],
+        "id": "d0ed7808-7985-42e5-88a1-eb0f641e57d7",
+        "name": "BuildRequest"
       },
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        -352,
-        -272
-      ],
-      "id": "d0ed7808-7985-42e5-88a1-eb0f641e57d7",
-      "name": "BuildRequest"
-    },
-    {
-      "parameters": {
-        "fileSelector": "=/files/docs/inv_00{1,2,3}.pdf",
-        "options": {}
+      {
+        "parameters": {
+          "fileSelector": "=/files/docs/hard_007.pdf",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.readWriteFile",
+        "typeVersion": 1.1,
+        "position": [
+          -800,
+          -608
+        ],
+        "id": "c743ddcd-5ca5-4e73-b44f-174985040ace",
+        "name": "ReadFilesFromDisk"
       },
-      "type": "n8n-nodes-base.readWriteFile",
-      "typeVersion": 1.1,
-      "position": [
-        -800,
-        -176
-      ],
-      "id": "c743ddcd-5ca5-4e73-b44f-174985040ace",
-      "name": "ReadFilesFromDisk"
-    },
-    {
-      "parameters": {},
-      "type": "n8n-nodes-base.manualTrigger",
-      "typeVersion": 1,
-      "position": [
-        -1024,
-        -176
-      ],
-      "id": "725455ca-6b20-46d7-8bde-09da2cc82631",
-      "name": "ManualTrigger"
-    },
-    {
-      "parameters": {
-        "operation": "executeQuery",
-        "query": "SELECT (\n  SELECT id \n  FROM documents \n  WHERE sha256 = $1 AND status IN ('clean', 'review')\n  LIMIT 1\n)::INT AS duplicate_of;",
-        "options": {
-          "queryBatching": "independently",
-          "queryReplacement": "={{ $json.sha256 }}"
-        }
+      {
+        "parameters": {},
+        "type": "n8n-nodes-base.manualTrigger",
+        "typeVersion": 1,
+        "position": [
+          -1024,
+          -608
+        ],
+        "id": "725455ca-6b20-46d7-8bde-09da2cc82631",
+        "name": "ManualTrigger"
       },
-      "type": "n8n-nodes-base.postgres",
-      "typeVersion": 2.9,
-      "position": [
-        -128,
-        -272
-      ],
-      "id": "e4af839e-6f5a-475e-ba13-f978f501f7b2",
-      "name": "FindDuplicates",
-      "credentials": {
-        "postgres": {
-          "id": "YNYECYC97kiFwaqv",
-          "name": "intake_db"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "conditions": {
+      {
+        "parameters": {
+          "operation": "executeQuery",
+          "query": "SELECT (\n  SELECT id \n  FROM documents \n  WHERE sha256 = $1 AND status IN ('clean', 'review')\n  LIMIT 1\n)::INT AS duplicate_of;",
           "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict",
-            "version": 4
-          },
-          "conditions": [
-            {
-              "id": "691b16ca-b3f4-4d21-8a47-5bf363358d83",
-              "leftValue": "={{ $json.duplicate_of }}",
-              "rightValue": "",
-              "operator": {
-                "type": "number",
-                "operation": "notEmpty",
-                "singleValue": true
+            "queryBatching": "independently",
+            "queryReplacement": "={{ $json.sha256 }}"
+          }
+        },
+        "type": "n8n-nodes-base.postgres",
+        "typeVersion": 2.9,
+        "position": [
+          -128,
+          -848
+        ],
+        "id": "e4af839e-6f5a-475e-ba13-f978f501f7b2",
+        "name": "FindDuplicates",
+        "credentials": {
+          "postgres": {
+            "id": "YNYECYC97kiFwaqv",
+            "name": "intake_db"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict",
+              "version": 4
+            },
+            "conditions": [
+              {
+                "id": "691b16ca-b3f4-4d21-8a47-5bf363358d83",
+                "leftValue": "={{ $json.duplicate_of }}",
+                "rightValue": "",
+                "operator": {
+                  "type": "number",
+                  "operation": "notEmpty",
+                  "singleValue": true
+                }
               }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.4,
+        "position": [
+          96,
+          -848
+        ],
+        "id": "8b026d5e-7d0e-45ba-a687-b6e59642a65e",
+        "name": "IFDuplicate"
+      },
+      {
+        "parameters": {
+          "jsCode": "const PRICES = {\n    'claude-opus-5-5': { input: 4.000, output: 20.000, cache_read: 0.200, cache_write: 5.000 },\n    'claude-sonnet-5-5': { input: 2.000, output: 10.000, cache_read: 0.100, cache_write: 2.500 },\n    'claude-haiku-5-5': { input: 0.100, output: 0.500, cache_read: 0.010, cache_write: 0.125 },\n};\n\nconst CURRENCIES = new Set(['USD', 'EUR', 'TZS', 'KES']);\n\nconst REQUIRED_BY_TYPE = {\n    invoice: ['invoice_number', 'invoice_date', 'supplier_name',\n                'customer_name', 'currency', 'subtotal', 'total'],\n    receipt: ['invoice_date', 'supplier_name', 'currency', 'total'],\n};\n\nconst ROW_FIELDS = ['quantity', 'unit_price', 'amount'];\n\nconst close = (a, b) => Math.abs(a - b) <= 0.01 + 1e-9;\n\nfunction checkInvoice(data, today) {\n    const problems = [];\n    const required = REQUIRED_BY_TYPE[data.document_type] ?? REQUIRED_BY_TYPE.invoice\n\n    for (const f of required) if (data[f] == null) problems.push(`missing_${f}`);\n\n    const rows = data.rows ?? [];\n    rows.forEach((row, i) => {\n        const idx = i + 1;\n        const gaps = ROW_FIELDS.filter(f => row[f] == null);\n        if (gaps.length) {\n            gaps.forEach(f => problems.push(`missing_${f}_row_${idx}`));\n            return;\n        }\n        if (!close(row.quantity * row.unit_price, row.amount)) problems.push(`row_${idx}_amount_mismatch`);\n    });\n\n    const {subtotal, tax, total} = data;\n    if (subtotal != null && total != null && !close(subtotal + (tax ?? 0), total)) {\n        problems.push('total_mismatch');\n    }\n\n    if (rows.length && subtotal != null && rows.every(r => r.amount != null)) {\n        const sum = rows.reduce((s, r) => s + r.amount, 0);\n        if (!close(sum, subtotal)) problems.push('subtotal_mismatch');\n    }\n\n    const dt = data.invoice_date;\n    if (dt) {\n        const valid = /^\\d{4}-\\d{2}-\\d{2}$/.test(dt) && DateTime.fromISO(dt).isValid;\n        if (!valid || dt > today || dt < '2000-01-01') problems.push('bad_date'); \n    }\n\n    if (data.currency && !CURRENCIES.has(data.currency)) problems.push('unknown_currency');\n    return problems;\n}\n\nconst today = $now.toISODate();\n\nreturn $input.all().map((item, i) => {\n    const req = $('BuildRequest').itemMatching(i).json;\n    const res = item.json;\n\n    const u = res.usage ?? {};\n    const p = PRICES[req.body.model];\n\n    const base = {\n        sha256: req.sha256, file_name: req.file_name, model: req.body.model, \n        input_tokens: u.input_tokens ?? null, output_tokens: u.output_tokens ?? null,\n        cost_usd: (\n            (u.input_tokens ?? 0) * p.input\n            + (u.output_tokens ?? 0) * p.output\n            + (u.cache_read_input_tokens ?? 0) * p.cache_read\n            + (u.cache_creation_input_tokens ?? 0) * p.cache_write\n        ) / 1e6,\n        seconds: (Date.now() - req.started_at) / 1000,\n    };\n    const fail = reason => ({ json: { ...base, status: 'failed', reasons: [reason], data: null } });\n\n    if (res.stop_reason === 'refusal') return fail('claude_refused');\n    if (res.stop_reason === 'max_tokens') return fail('reply_cut_off');\n\n    const text = (res.content ?? []).find(b => b.type == 'text')?.text;\n    if (!text) return fail('no_text_block');\n\n    let data;\n    try {\n        data = JSON.parse(text);\n    } catch {\n        return fail('bad_json');\n    }\n\n    const flags = checkInvoice(data, today);\n    const reasons = data.confidence === 'high' ? flags : [...flags, `confidence_${data.confidence}`];\n    const status = flags.length === 0 && data.confidence == 'high' ? 'clean' : 'review';\n    return { json: { ...base, status, reasons, data } };\n});\n"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          544,
+          -848
+        ],
+        "id": "6a05176d-c3dd-46b7-a03c-cc00b346c711",
+        "name": "RunChecks"
+      },
+      {
+        "parameters": {
+          "jsCode": "return $input.all().map((item, i) => {\n    const req = $('BuildRequest').itemMatching(i).json;\n    return {json: {\n        sha256: req.sha256, file_name: req.file_name, model: req.body.model,\n        status: 'failed', reasons: [\n            String(item.json.error?.description || item.json.error?.message || 'http_error').slice(0, 300)],\n        data: null, input_tokens: null, output_tokens: null, cost_usd: 0, \n        seconds: (Date.now() - req.started_at) / 1000,\n    }};\n});"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          544,
+          -608
+        ],
+        "id": "580e8b0c-f573-49ae-ae37-fa2d116c7cab",
+        "name": "MarkFailed"
+      },
+      {
+        "parameters": {
+          "operation": "executeQuery",
+          "query": "INSERT INTO documents (\n    sha256, file_name, status, reasons, data, model,\n    input_tokens, output_tokens, cost_usd, seconds, sender)\nVALUES ($1, $2, $3, $4::jsonb, $5::jsonb, $6, $7, $8, $9, $10, $11)\nRETURNING id, status, data, reasons;\n",
+          "options": {
+            "queryReplacement": "={{ [\n$json.sha256,\n$json.file_name,\n$json.status,\nJSON.stringify($json.reasons),\n$json.data ? JSON.stringify($json.data) : null,\n$json.model,\n$json.input_tokens,\n$json.output_tokens,\n$json.cost_usd,\n$json.seconds,\n$('BuildRequest').item.json.sender\n] }}"
+          }
+        },
+        "type": "n8n-nodes-base.postgres",
+        "typeVersion": 2.9,
+        "position": [
+          768,
+          -848
+        ],
+        "id": "ec944c37-2b66-4e0c-ab9f-b41b6c8d0b48",
+        "name": "LogDocument",
+        "credentials": {
+          "postgres": {
+            "id": "YNYECYC97kiFwaqv",
+            "name": "intake_db"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "rules": {
+            "values": [
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 4
+                  },
+                  "conditions": [
+                    {
+                      "id": "2bb5a1a4-dccf-44f2-9074-87c57ce0668d",
+                      "leftValue": "={{ $json.status }}",
+                      "rightValue": "review",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "review"
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 4
+                  },
+                  "conditions": [
+                    {
+                      "leftValue": "={{ $json.status }}",
+                      "rightValue": "clean",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      },
+                      "id": "34bb73c1-f9ab-49b3-8e24-216c36a061b1"
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "clean"
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 4
+                  },
+                  "conditions": [
+                    {
+                      "id": "5423a6ad-e195-42e0-b905-b7a79cf94f1a",
+                      "leftValue": "={{ $json.status }}",
+                      "rightValue": "duplicate",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "duplicate"
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 4
+                  },
+                  "conditions": [
+                    {
+                      "id": "20bc455c-19c5-4bd4-895a-3458fe84e115",
+                      "leftValue": "={{ $json.status }}",
+                      "rightValue": "failed",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "failed"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.switch",
+        "typeVersion": 3.5,
+        "position": [
+          992,
+          -880
+        ],
+        "id": "861cea4e-405c-467c-b94b-cbea455a599f",
+        "name": "RouteStatus"
+      },
+      {
+        "parameters": {
+          "operation": "executeQuery",
+          "query": "INSERT INTO review_queue (document_id, data, reasons) \nVALUES ($1, $2::jsonb, $3::jsonb)\nRETURNING id;",
+          "options": {
+            "queryReplacement": "={{ [$json.id, JSON.stringify($json.data), JSON.stringify($json.reasons)] }}"
+          }
+        },
+        "type": "n8n-nodes-base.postgres",
+        "typeVersion": 2.9,
+        "position": [
+          1216,
+          -992
+        ],
+        "id": "67d4ec79-9612-414b-ae6d-7146a60b3a2e",
+        "name": "AddToReviewQueue",
+        "credentials": {
+          "postgres": {
+            "id": "YNYECYC97kiFwaqv",
+            "name": "intake_db"
+          }
+        }
+      },
+      {
+        "parameters": {},
+        "type": "n8n-nodes-base.noOp",
+        "typeVersion": 1,
+        "position": [
+          1664,
+          -768
+        ],
+        "id": "6f4b0e6c-b022-4da9-a2ee-bc00563424f6",
+        "name": "NextDocument"
+      },
+      {
+        "parameters": {
+          "pollTimes": {
+            "item": [
+              {
+                "mode": "everyMinute"
+              }
+            ]
+          },
+          "simple": false,
+          "filters": {
+            "q": "to:ramadhanpembe9+invoices@gmail.com has:attachment"
+          },
+          "options": {
+            "downloadAttachments": true
+          }
+        },
+        "type": "n8n-nodes-base.gmailTrigger",
+        "typeVersion": 1.4,
+        "position": [
+          -1024,
+          -800
+        ],
+        "id": "33ce2069-edb1-48fb-ab32-e8bbd8537231",
+        "name": "GmailTrigger",
+        "credentials": {
+          "gmailOAuth2": {
+            "id": "lTrJxqDMbrc3RVnr",
+            "name": "GmailOAuth"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "jsCode": "const out = []\nfor (const [idx, item] of $input.all().entries()) {\n    const sender = item.json.from?.value?.[0]?.address ?? null;\n    for (const bin of Object.values(item.binary ?? {})) {\n        out.push({\n            json: { sender, subject: item.json.subject ?? null, message_id: item.json.id },\n            binary: { data: bin },\n            pairedItem: { item: idx },\n        });\n    }\n}\nreturn out;"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          -800,
+          -800
+        ],
+        "id": "765589af-c28f-4953-bf1c-413459215b3e",
+        "name": "SplitAttachment"
+      },
+      {
+        "parameters": {
+          "options": {}
+        },
+        "type": "n8n-nodes-base.splitInBatches",
+        "typeVersion": 3,
+        "position": [
+          -576,
+          -704
+        ],
+        "id": "e19a4a0a-62c1-4e23-9611-ab26be6b4c9e",
+        "name": "LoopOverItems"
+      },
+      {
+        "parameters": {
+          "jsCode": "return $input.all().map((item, i) => {\n    const req = $('BuildRequest').itemMatching(i).json;\n    return {\n        json: {\n            sha256: req.sha256, file_name: req.file_name, model: null,\n            status: 'duplicate', reasons: [`duplicate_of_${item.json.duplicate_of}`],\n            data: null, input_tokens: null, output_tokens: null, cost_usd: 0, seconds: 0,\n        }\n    };\n});"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          544,
+          -1040
+        ],
+        "id": "973e7f87-8d9e-444f-af7c-ad632e395967",
+        "name": "MarkDuplicate"
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "https://api.anthropic.com/v1/messages",
+          "authentication": "predefinedCredentialType",
+          "nodeCredentialType": "anthropicApi",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "anthropic-version",
+                "value": "2026-10-21"
+              }
+            ]
+          },
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify($('BuildRequest').item.json.body) }}",
+          "options": {
+            "timeout": 120000
+          }
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.5,
+        "position": [
+          320,
+          -752
+        ],
+        "id": "dc13cecc-d08e-4790-942a-124697f5e53a",
+        "name": "Claude",
+        "retryOnFail": true,
+        "waitBetweenTries": 5000,
+        "credentials": {
+          "anthropicApi": {
+            "id": "kLa3GnjF3BA24Dzi",
+            "name": "n8n-self-hosted-projects"
+          }
+        },
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "select": "channel",
+          "channelId": {
+            "__rl": true,
+            "value": "C0CQWSHMJPN",
+            "mode": "id"
+          },
+          "text": "=:mag: *Invoice needs review* (document {{ $('LogDocument').item.json.id }})\n*File:* {{ $('BuildRequest').item.json.file_name }} from {{ $('BuildRequest').item.json.sender ?? 'the test folder' }}\n*Supplier:* {{ $('LogDocument').item.json.data.supplier_name ?? 'not read' }}\n*Total:* {{ $('LogDocument').item.json.data.total != null ? Number($('LogDocument').item.json.data.total).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : 'not read' }} {{ $('LogDocument').item.json.data.currency ?? '' }}\n*Why:* {{ $('LogDocument').item.json.reasons.join(', ') }}",
+          "otherOptions": {
+            "includeLinkToWorkflow": false
+          }
+        },
+        "type": "n8n-nodes-base.slack",
+        "typeVersion": 2.7,
+        "position": [
+          1440,
+          -992
+        ],
+        "id": "1847687f-fe47-4cd9-8e79-ad964f2f6d96",
+        "name": "SlackReview",
+        "webhookId": "4a6f555d-448b-4320-a0af-a314bbef57c3",
+        "credentials": {
+          "slackApi": {
+            "id": "0C9wzKKN0oAbQV0C",
+            "name": "SlackAPI"
+          }
+        },
+        "onError": "continueRegularOutput"
+      },
+      {
+        "parameters": {
+          "select": "channel",
+          "channelId": {
+            "__rl": true,
+            "value": "=C0CQWSHMJPN",
+            "mode": "id"
+          },
+          "text": "=:x: *Invoice failed* (document {{ $json.id }})\n*File:* {{ $('BuildRequest').item.json.file_name }} from {{ $('BuildRequest').item.json.sender ?? 'the test folder' }}\n*Error:* {{ $json.reasons.join(', ') }}",
+          "otherOptions": {
+            "includeLinkToWorkflow": false
+          }
+        },
+        "type": "n8n-nodes-base.slack",
+        "typeVersion": 2.7,
+        "position": [
+          1440,
+          -608
+        ],
+        "id": "5d587bd9-9c44-4f0b-a4c1-df629007f812",
+        "name": "SlackFailed",
+        "webhookId": "8fe775b2-ec59-450c-a232-89f67271bd99",
+        "credentials": {
+          "slackApi": {
+            "id": "0C9wzKKN0oAbQV0C",
+            "name": "SlackAPI"
+          }
+        },
+        "onError": "continueRegularOutput"
+      }
+    ],
+    "connections": {
+      "BuildRequest": {
+        "main": [
+          [
+            {
+              "node": "FindDuplicates",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "ReadFilesFromDisk": {
+        "main": [
+          [
+            {
+              "node": "LoopOverItems",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "ManualTrigger": {
+        "main": [
+          [
+            {
+              "node": "ReadFilesFromDisk",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "FindDuplicates": {
+        "main": [
+          [
+            {
+              "node": "IFDuplicate",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "IFDuplicate": {
+        "main": [
+          [
+            {
+              "node": "MarkDuplicate",
+              "type": "main",
+              "index": 0
             }
           ],
-          "combinator": "and"
-        },
-        "options": {}
-      },
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.4,
-      "position": [
-        96,
-        -272
-      ],
-      "id": "8b026d5e-7d0e-45ba-a687-b6e59642a65e",
-      "name": "IFDuplicate"
-    },
-    {
-      "parameters": {
-        "jsCode": "return $input.all().map((item, i) => {\n    const req = $('BuildRequest').itemMatching(i).json;\n    return {\n        json: {\n            sha256: req.sha256, file_name: req.file_name, model: null,\n            status: 'duplicate', reasons: [`duplicate_of_${item.json.duplicate_of}`],\n            data: null, input_tokens: null, output_tokens: null, cost_usd: 0, seconds: 0,\n        }\n    };\n});"
-      },
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        544,
-        -448
-      ],
-      "id": "b17d2138-c09a-4e13-a378-bb352a415a3b",
-      "name": "MarkDuplicate"
-    },
-    {
-      "parameters": {
-        "method": "POST",
-        "url": "https://api.anthropic.com/v1/messages",
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "anthropicApi",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
+          [
             {
-              "name": "anthropic-version",
-              "value": "2026-10-21"
+              "node": "Claude",
+              "type": "main",
+              "index": 0
             }
           ]
-        },
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify($('BuildRequest').item.json.body) }}",
-        "options": {
-          "batching": {
-            "batch": {
-              "batchSize": 1,
-              "batchInterval": 500
-            }
-          },
-          "timeout": 120000
-        }
+        ]
       },
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.5,
-      "position": [
-        320,
-        -176
-      ],
-      "id": "dc13cecc-d08e-4790-942a-124697f5e53a",
-      "name": "Claude",
-      "retryOnFail": true,
-      "waitBetweenTries": 5000,
-      "credentials": {
-        "anthropicApi": {
-          "id": "kLa3GnjF3BA24Dzi",
-          "name": "n8n-self-hosted-projects"
-        }
-      },
-      "onError": "continueErrorOutput"
-    },
-    {
-      "parameters": {
-        "jsCode": "const PRICES = {\n    'claude-opus-5-5': { input: 4.000, output: 20.000, cache_read: 0.200, cache_write: 5.000 },\n    'claude-sonnet-5-5': { input: 2.000, output: 10.000, cache_read: 0.100, cache_write: 2.500 },\n    'claude-haiku-5-5': { input: 0.100, output: 0.500, cache_read: 0.010, cache_write: 0.125 },\n};\n\nconst CURRENCIES = new Set(['USD', 'EUR', 'TZS', 'KES']);\n\nconst REQUIRED_BY_TYPE = {\n    invoice: ['invoice_number', 'invoice_date', 'supplier_name',\n                'customer_name', 'currency', 'subtotal', 'total'],\n    receipt: ['invoice_date', 'supplier_name', 'currency', 'total'],\n};\n\nconst ROW_FIELDS = ['quantity', 'unit_price', 'amount'];\n\nconst close = (a, b) => Math.abs(a - b) <= 0.01 + 1e-9;\n\nfunction checkInvoice(data, today) {\n    const problems = [];\n    const required = REQUIRED_BY_TYPE[data.document_type] ?? REQUIRED_BY_TYPE.invoice\n\n    for (const f of required) if (data[f] == null) problems.push(`missing_${f}`);\n\n    const rows = data.rows ?? [];\n    rows.forEach((row, i) => {\n        const idx = i + 1;\n        const gaps = ROW_FIELDS.filter(f => row[f] == null);\n        if (gaps.length) {\n            gaps.forEach(f => problems.push(`missing_${f}_row_${idx}`));\n            return;\n        }\n        if (!close(row.quantity * row.unit_price, row.amount)) problems.push(`row_${idx}_amount_mismatch`);\n    });\n\n    const {subtotal, tax, total} = data;\n    if (subtotal != null && total != null && !close(subtotal + (tax ?? 0), total)) {\n        problems.push('total_mismatch');\n    }\n\n    if (rows.length && subtotal != null && rows.every(r => r.amount != null)) {\n        const sum = rows.reduce((s, r) => s + r.amount, 0);\n        if (!close(sum, subtotal)) problems.push('subtotal_mismatch');\n    }\n\n    const dt = data.invoice_date;\n    if (dt) {\n        const valid = /^\\d{4}-\\d{2}-\\d{2}$/.test(dt) && DateTime.fromISO(dt).isValid;\n        if (!valid || dt > today || dt < '2000-01-01') problems.push('bad_date'); \n    }\n\n    if (data.currency && !CURRENCIES.has(data.currency)) problems.push('unknown_currency');\n    return problems;\n}\n\nconst today = $now.toISODate();\n\nreturn $input.all().map((item, i) => {\n    const req = $('BuildRequest').itemMatching(i).json;\n    const res = item.json;\n\n    const u = res.usage ?? {};\n    const p = PRICES[req.body.model];\n\n    const base = {\n        sha256: req.sha256, file_name: req.file_name, model: req.body.model, \n        input_tokens: u.input_tokens ?? null, output_tokens: u.output_tokens ?? null,\n        cost_usd: (\n            (u.input_tokens ?? 0) * p.input\n            + (u.output_tokens ?? 0) * p.output\n            + (u.cache_read_input_tokens ?? 0) * p.cache_read\n            + (u.cache_creation_input_tokens ?? 0) * p.cache_write\n        ) / 1e6,\n        seconds: (Date.now() - req.started_at) / 1000,\n    };\n    const fail = reason => ({ json: { ...base, status: 'failed', reasons: [reason], data: null } });\n\n    if (res.stop_reason === 'refusal') return fail('claude_refused');\n    if (res.stop_reason === 'max_tokens') return fail('reply_cut_off');\n\n    const text = (res.content ?? []).find(b => b.type == 'text')?.text;\n    if (!text) return fail('no_text_block');\n\n    let data;\n    try {\n        data = JSON.parse(text);\n    } catch {\n        return fail('bad_json');\n    }\n\n    const flags = checkInvoice(data, today);\n    const reasons = data.confidence === 'high' ? flags : [...flags, `confidence_${data.confidence}`];\n    const status = flags.length === 0 && data.confidence == 'high' ? 'clean' : 'review';\n    return { json: { ...base, status, reasons, data } };\n});\n"
-      },
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        544,
-        -256
-      ],
-      "id": "6a05176d-c3dd-46b7-a03c-cc00b346c711",
-      "name": "RunChecks"
-    },
-    {
-      "parameters": {
-        "jsCode": "return $input.all().map((item, i) => {\n    const req = $('BuildRequest').itemMatching(i).json;\n    return {json: {\n        sha256: req.sha256, file_name: req.file_name, model: req.body.model,\n        status: 'failed', reasons: [\n            String(item.json.error?.description || item.json.error?.message || 'http_error').slice(0, 300)],\n        data: null, input_tokens: null, output_tokens: null, cost_usd: 0, \n        seconds: (Date.now() - req.started_at) / 1000,\n    }};\n});"
-      },
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        544,
-        -64
-      ],
-      "id": "580e8b0c-f573-49ae-ae37-fa2d116c7cab",
-      "name": "MarkFailed"
-    },
-    {
-      "parameters": {
-        "operation": "executeQuery",
-        "query": "INSERT INTO documents (\n    sha256, file_name, status, reasons, data, model,\n    input_tokens, output_tokens, cost_usd, seconds)\nVALUES ($1, $2, $3, $4::jsonb, $5::jsonb, $6, $7, $8, $9, $10)\nRETURNING id, status, data, reasons;\n",
-        "options": {
-          "queryReplacement": "={{ [\n$json.sha256,\n$json.file_name,\n$json.status,\nJSON.stringify($json.reasons),\n$json.data ? JSON.stringify($json.data) : null,\n$json.model,\n$json.input_tokens,\n$json.output_tokens,\n$json.cost_usd,\n$json.seconds\n] }}"
-        }
-      },
-      "type": "n8n-nodes-base.postgres",
-      "typeVersion": 2.9,
-      "position": [
-        768,
-        -256
-      ],
-      "id": "ec944c37-2b66-4e0c-ab9f-b41b6c8d0b48",
-      "name": "LogDocument",
-      "credentials": {
-        "postgres": {
-          "id": "YNYECYC97kiFwaqv",
-          "name": "intake_db"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "rules": {
-          "values": [
+      "RunChecks": {
+        "main": [
+          [
             {
-              "conditions": {
-                "options": {
-                  "caseSensitive": true,
-                  "leftValue": "",
-                  "typeValidation": "strict",
-                  "version": 4
-                },
-                "conditions": [
-                  {
-                    "leftValue": "={{ $json.status }}",
-                    "rightValue": "clean",
-                    "operator": {
-                      "type": "string",
-                      "operation": "equals"
-                    },
-                    "id": "34bb73c1-f9ab-49b3-8e24-216c36a061b1"
-                  }
-                ],
-                "combinator": "and"
-              }
-            },
-            {
-              "conditions": {
-                "options": {
-                  "caseSensitive": true,
-                  "leftValue": "",
-                  "typeValidation": "strict",
-                  "version": 4
-                },
-                "conditions": [
-                  {
-                    "id": "20bc455c-19c5-4bd4-895a-3458fe84e115",
-                    "leftValue": "={{ $json.status }}",
-                    "rightValue": "failed",
-                    "operator": {
-                      "type": "string",
-                      "operation": "equals"
-                    }
-                  }
-                ],
-                "combinator": "and"
-              }
-            },
-            {
-              "conditions": {
-                "options": {
-                  "caseSensitive": true,
-                  "leftValue": "",
-                  "typeValidation": "strict",
-                  "version": 4
-                },
-                "conditions": [
-                  {
-                    "id": "5423a6ad-e195-42e0-b905-b7a79cf94f1a",
-                    "leftValue": "={{ $json.status }}",
-                    "rightValue": "duplicate",
-                    "operator": {
-                      "type": "string",
-                      "operation": "equals"
-                    }
-                  }
-                ],
-                "combinator": "and"
-              }
-            },
-            {
-              "conditions": {
-                "options": {
-                  "caseSensitive": true,
-                  "leftValue": "",
-                  "typeValidation": "strict",
-                  "version": 4
-                },
-                "conditions": [
-                  {
-                    "id": "2bb5a1a4-dccf-44f2-9074-87c57ce0668d",
-                    "leftValue": "={{ $json.status }}",
-                    "rightValue": "review",
-                    "operator": {
-                      "type": "string",
-                      "operation": "equals"
-                    }
-                  }
-                ],
-                "combinator": "and"
-              }
+              "node": "LogDocument",
+              "type": "main",
+              "index": 0
             }
           ]
-        },
-        "options": {}
+        ]
       },
-      "type": "n8n-nodes-base.switch",
-      "typeVersion": 3.5,
-      "position": [
-        992,
-        -288
-      ],
-      "id": "861cea4e-405c-467c-b94b-cbea455a599f",
-      "name": "RouteStatus"
-    },
-    {
-      "parameters": {
-        "operation": "executeQuery",
-        "query": "INSERT INTO review_queue (document_id, data, reasons) \nVALUES ($1, $2::jsonb, $3::jsonb)\nRETURNING id;",
-        "options": {
-          "queryReplacement": "={{ [$json.id, JSON.stringify($json.data), JSON.stringify($json.reasons)] }}"
-        }
+      "MarkFailed": {
+        "main": [
+          [
+            {
+              "node": "LogDocument",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
       },
-      "type": "n8n-nodes-base.postgres",
-      "typeVersion": 2.9,
-      "position": [
-        1216,
-        -80
-      ],
-      "id": "67d4ec79-9612-414b-ae6d-7146a60b3a2e",
-      "name": "AddToReviewQueue",
-      "credentials": {
-        "postgres": {
-          "id": "YNYECYC97kiFwaqv",
-          "name": "intake_db"
-        }
+      "LogDocument": {
+        "main": [
+          [
+            {
+              "node": "RouteStatus",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "RouteStatus": {
+        "main": [
+          [
+            {
+              "node": "AddToReviewQueue",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "NextDocument",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "NextDocument",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "SlackFailed",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "AddToReviewQueue": {
+        "main": [
+          [
+            {
+              "node": "SlackReview",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "NextDocument": {
+        "main": [
+          [
+            {
+              "node": "LoopOverItems",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "GmailTrigger": {
+        "main": [
+          [
+            {
+              "node": "SplitAttachment",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "LoopOverItems": {
+        "main": [
+          [],
+          [
+            {
+              "node": "BuildRequest",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "SplitAttachment": {
+        "main": [
+          [
+            {
+              "node": "LoopOverItems",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Claude": {
+        "main": [
+          [
+            {
+              "node": "RunChecks",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "MarkFailed",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "MarkDuplicate": {
+        "main": [
+          [
+            {
+              "node": "LogDocument",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "SlackReview": {
+        "main": [
+          [
+            {
+              "node": "NextDocument",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "SlackFailed": {
+        "main": [
+          [
+            {
+              "node": "NextDocument",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
       }
     },
-    {
-      "parameters": {
-        "options": {}
-      },
-      "type": "n8n-nodes-base.splitInBatches",
-      "typeVersion": 3,
-      "position": [
-        -576,
-        -176
-      ],
-      "id": "e19a4a0a-62c1-4e23-9611-ab26be6b4c9e",
-      "name": "Loop Over Items"
+    "settings": {
+      "executionOrder": "v1",
+      "binaryMode": "separate"
     },
-    {
-      "parameters": {},
-      "type": "n8n-nodes-base.noOp",
-      "typeVersion": 1,
-      "position": [
-        1440,
-        -160
-      ],
-      "id": "6f4b0e6c-b022-4da9-a2ee-bc00563424f6",
-      "name": "NextDocument"
-    }
-  ],
-  "connections": {
-    "BuildRequest": {
-      "main": [
-        [
-          {
-            "node": "FindDuplicates",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
+    "staticData": null,
+    "meta": {
+      "templateCredsSetupCompleted": true
     },
-    "ReadFilesFromDisk": {
-      "main": [
-        [
-          {
-            "node": "Loop Over Items",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "ManualTrigger": {
-      "main": [
-        [
-          {
-            "node": "ReadFilesFromDisk",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "FindDuplicates": {
-      "main": [
-        [
-          {
-            "node": "IFDuplicate",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "IFDuplicate": {
-      "main": [
-        [
-          {
-            "node": "MarkDuplicate",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Claude",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Claude": {
-      "main": [
-        [
-          {
-            "node": "RunChecks",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "MarkFailed",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "RunChecks": {
-      "main": [
-        [
-          {
-            "node": "LogDocument",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "MarkFailed": {
-      "main": [
-        [
-          {
-            "node": "LogDocument",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "MarkDuplicate": {
-      "main": [
-        [
-          {
-            "node": "LogDocument",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "LogDocument": {
-      "main": [
-        [
-          {
-            "node": "RouteStatus",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "RouteStatus": {
-      "main": [
-        [
-          {
-            "node": "NextDocument",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "NextDocument",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "NextDocument",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "AddToReviewQueue",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Loop Over Items": {
-      "main": [
-        [],
-        [
-          {
-            "node": "BuildRequest",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "AddToReviewQueue": {
-      "main": [
-        [
-          {
-            "node": "NextDocument",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "NextDocument": {
-      "main": [
-        [
-          {
-            "node": "Loop Over Items",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    }
-  },
-  "settings": {
-    "executionOrder": "v1",
-    "binaryMode": "separate"
-  },
-  "staticData": null,
-  "meta": {
-    "templateCredsSetupCompleted": true
-  },
-  "nodeGroups": [],
-  "pinData": {},
-  "versionId": "ac9cde85-88c9-47a1-9412-ced4e1b89689",
-  "activeVersionId": null,
-  "versionCounter": 301,
-  "triggerCount": 0,
-  "sourceWorkflowId": null,
-  "tags": [],
-  "shared": [
-    {
-      "updatedAt": "2026-12-04T20:30:12.032Z",
-      "createdAt": "2026-12-04T20:30:12.032Z",
-      "role": "workflow:owner",
-      "workflowId": "rDi0DbDAWsgTYgJV",
-      "projectId": "QZDlr2V1VigVXr7U",
-      "project": {
-        "updatedAt": "2026-12-04T20:23:09.451Z",
-        "createdAt": "2026-12-04T20:19:24.704Z",
-        "id": "QZDlr2V1VigVXr7U",
-        "name": "Ramadhan Pembe <owner@viniralabs.com>",
-        "type": "personal",
-        "icon": null,
-        "description": null,
-        "customTelemetryTags": [],
-        "creatorId": "d7a87f0c-6f50-42bc-8348-9af9d8d98bd2"
+    "nodeGroups": [],
+    "pinData": {},
+    "versionId": "02635a38-473b-4429-88f0-aea05e7f959d",
+    "activeVersionId": "f13767c2-c39b-43ab-bd49-8c941957aaae",
+    "versionCounter": 432,
+    "triggerCount": 1,
+    "sourceWorkflowId": null,
+    "tags": [],
+    "shared": [
+      {
+        "updatedAt": "2026-12-04T20:30:12.032Z",
+        "createdAt": "2026-12-04T20:30:12.032Z",
+        "role": "workflow:owner",
+        "workflowId": "rDi0DbDAWsgTYgJV",
+        "projectId": "QZDlr2V1VigVXr7U",
+        "project": {
+          "updatedAt": "2026-12-04T20:23:09.451Z",
+          "createdAt": "2026-12-04T20:19:24.704Z",
+          "id": "QZDlr2V1VigVXr7U",
+          "name": "Ramadhan Pembe <owner@viniralabs.com>",
+          "type": "personal",
+          "icon": null,
+          "description": null,
+          "customTelemetryTags": [],
+          "creatorId": "d7a87f0c-6f50-42bc-8348-9af9d8d98bd2"
+        }
       }
+    ],
+    "versionMetadata": {
+      "name": null,
+      "description": null
     }
-  ],
-  "versionMetadata": {
-    "name": null,
-    "description": null
   }
-}
+]
