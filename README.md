@@ -26,7 +26,7 @@ To make test invoices, see [data/README.md](data/README.md).
 
 ## n8n workflow
 
-The same pipeline also runs as an n8n workflow, in Docker with Postgres. It reads invoices sent as email attachments to a Gmail address, uses the same prompt and schema files, runs the checks and skips files it has already processed. Documents that need a person go to a review queue with a Slack message, failures post a Slack alert, and every document is logged with its status, cost and time. Setup and results are in [n8n/README.md](n8n/README.md).
+The same pipeline also runs as an n8n workflow, in Docker with Postgres. It reads invoices sent as email attachments to a Gmail address, uses the same prompt and schema files, runs the checks and skips files it has already processed. Clean invoices are posted to QuickBooks Online as bills, in the invoice's currency. Documents that need a person go to a review queue with a Slack message, failures post a Slack alert, and every document is logged with its status, cost and time. Setup and results are in [n8n/README.md](n8n/README.md).
 
 ## Checks
 

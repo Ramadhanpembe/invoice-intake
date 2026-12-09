@@ -1,0 +1,1 @@
+UPDATE documents SET qbo_bill_id = $1 WHERE id = $2 RETURNING id;

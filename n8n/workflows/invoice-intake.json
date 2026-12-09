@@ -1,6 +1,6 @@
 [
   {
-    "updatedAt": "2026-12-09T05:12:28.659Z",
+    "updatedAt": "2026-12-09T20:48:16.459Z",
     "createdAt": "2026-12-04T20:30:12.032Z",
     "id": "rDi0DbDAWsgTYgJV",
     "name": "invoice-intake",
@@ -16,21 +16,21 @@
         "typeVersion": 2,
         "position": [
           -352,
-          -848
+          -464
         ],
         "id": "d0ed7808-7985-42e5-88a1-eb0f641e57d7",
         "name": "BuildRequest"
       },
       {
         "parameters": {
-          "fileSelector": "=/files/docs/hard_007.pdf",
+          "fileSelector": "=/files/docs/hard_027.pdf",
           "options": {}
         },
         "type": "n8n-nodes-base.readWriteFile",
         "typeVersion": 1.1,
         "position": [
           -800,
-          -608
+          -224
         ],
         "id": "c743ddcd-5ca5-4e73-b44f-174985040ace",
         "name": "ReadFilesFromDisk"
@@ -41,7 +41,7 @@
         "typeVersion": 1,
         "position": [
           -1024,
-          -608
+          -224
         ],
         "id": "725455ca-6b20-46d7-8bde-09da2cc82631",
         "name": "ManualTrigger"
@@ -59,7 +59,7 @@
         "typeVersion": 2.9,
         "position": [
           -128,
-          -848
+          -464
         ],
         "id": "e4af839e-6f5a-475e-ba13-f978f501f7b2",
         "name": "FindDuplicates",
@@ -99,7 +99,7 @@
         "typeVersion": 2.4,
         "position": [
           96,
-          -848
+          -464
         ],
         "id": "8b026d5e-7d0e-45ba-a687-b6e59642a65e",
         "name": "IFDuplicate"
@@ -112,7 +112,7 @@
         "typeVersion": 2,
         "position": [
           544,
-          -848
+          -496
         ],
         "id": "6a05176d-c3dd-46b7-a03c-cc00b346c711",
         "name": "RunChecks"
@@ -125,7 +125,7 @@
         "typeVersion": 2,
         "position": [
           544,
-          -608
+          -224
         ],
         "id": "580e8b0c-f573-49ae-ae37-fa2d116c7cab",
         "name": "MarkFailed"
@@ -142,7 +142,7 @@
         "typeVersion": 2.9,
         "position": [
           768,
-          -848
+          -496
         ],
         "id": "ec944c37-2b66-4e0c-ab9f-b41b6c8d0b48",
         "name": "LogDocument",
@@ -167,30 +167,6 @@
                   },
                   "conditions": [
                     {
-                      "id": "2bb5a1a4-dccf-44f2-9074-87c57ce0668d",
-                      "leftValue": "={{ $json.status }}",
-                      "rightValue": "review",
-                      "operator": {
-                        "type": "string",
-                        "operation": "equals"
-                      }
-                    }
-                  ],
-                  "combinator": "and"
-                },
-                "renameOutput": true,
-                "outputKey": "review"
-              },
-              {
-                "conditions": {
-                  "options": {
-                    "caseSensitive": true,
-                    "leftValue": "",
-                    "typeValidation": "strict",
-                    "version": 4
-                  },
-                  "conditions": [
-                    {
                       "leftValue": "={{ $json.status }}",
                       "rightValue": "clean",
                       "operator": {
@@ -204,6 +180,30 @@
                 },
                 "renameOutput": true,
                 "outputKey": "clean"
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 4
+                  },
+                  "conditions": [
+                    {
+                      "id": "20bc455c-19c5-4bd4-895a-3458fe84e115",
+                      "leftValue": "={{ $json.status }}",
+                      "rightValue": "failed",
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      }
+                    }
+                  ],
+                  "combinator": "and"
+                },
+                "renameOutput": true,
+                "outputKey": "failed"
               },
               {
                 "conditions": {
@@ -239,9 +239,9 @@
                   },
                   "conditions": [
                     {
-                      "id": "20bc455c-19c5-4bd4-895a-3458fe84e115",
+                      "id": "2bb5a1a4-dccf-44f2-9074-87c57ce0668d",
                       "leftValue": "={{ $json.status }}",
-                      "rightValue": "failed",
+                      "rightValue": "review",
                       "operator": {
                         "type": "string",
                         "operation": "equals"
@@ -251,7 +251,7 @@
                   "combinator": "and"
                 },
                 "renameOutput": true,
-                "outputKey": "failed"
+                "outputKey": "review"
               }
             ]
           },
@@ -261,7 +261,7 @@
         "typeVersion": 3.5,
         "position": [
           992,
-          -880
+          -528
         ],
         "id": "861cea4e-405c-467c-b94b-cbea455a599f",
         "name": "RouteStatus"
@@ -277,8 +277,8 @@
         "type": "n8n-nodes-base.postgres",
         "typeVersion": 2.9,
         "position": [
-          1216,
-          -992
+          2784,
+          -224
         ],
         "id": "67d4ec79-9612-414b-ae6d-7146a60b3a2e",
         "name": "AddToReviewQueue",
@@ -294,8 +294,8 @@
         "type": "n8n-nodes-base.noOp",
         "typeVersion": 1,
         "position": [
-          1664,
-          -768
+          3232,
+          -464
         ],
         "id": "6f4b0e6c-b022-4da9-a2ee-bc00563424f6",
         "name": "NextDocument"
@@ -321,7 +321,7 @@
         "typeVersion": 1.4,
         "position": [
           -1024,
-          -800
+          -416
         ],
         "id": "33ce2069-edb1-48fb-ab32-e8bbd8537231",
         "name": "GmailTrigger",
@@ -340,7 +340,7 @@
         "typeVersion": 2,
         "position": [
           -800,
-          -800
+          -416
         ],
         "id": "765589af-c28f-4953-bf1c-413459215b3e",
         "name": "SplitAttachment"
@@ -353,7 +353,7 @@
         "typeVersion": 3,
         "position": [
           -576,
-          -704
+          -320
         ],
         "id": "e19a4a0a-62c1-4e23-9611-ab26be6b4c9e",
         "name": "LoopOverItems"
@@ -366,7 +366,7 @@
         "typeVersion": 2,
         "position": [
           544,
-          -1040
+          -688
         ],
         "id": "973e7f87-8d9e-444f-af7c-ad632e395967",
         "name": "MarkDuplicate"
@@ -397,7 +397,7 @@
         "typeVersion": 4.5,
         "position": [
           320,
-          -752
+          -368
         ],
         "id": "dc13cecc-d08e-4790-942a-124697f5e53a",
         "name": "Claude",
@@ -427,8 +427,8 @@
         "type": "n8n-nodes-base.slack",
         "typeVersion": 2.7,
         "position": [
-          1440,
-          -992
+          3008,
+          -224
         ],
         "id": "1847687f-fe47-4cd9-8e79-ad964f2f6d96",
         "name": "SlackReview",
@@ -457,8 +457,8 @@
         "type": "n8n-nodes-base.slack",
         "typeVersion": 2.7,
         "position": [
-          1440,
-          -608
+          3008,
+          -784
         ],
         "id": "5d587bd9-9c44-4f0b-a4c1-df629007f812",
         "name": "SlackFailed",
@@ -470,6 +470,322 @@
           }
         },
         "onError": "continueRegularOutput"
+      },
+      {
+        "parameters": {
+          "url": "https://sandbox-quickbooks.api.intuit.com/v3/company/9341458863031045/query",
+          "authentication": "predefinedCredentialType",
+          "nodeCredentialType": "quickBooksOAuth2Api",
+          "sendQuery": true,
+          "queryParameters": {
+            "parameters": [
+              {
+                "name": "query",
+                "value": "={{ \"select * from Vendor where DisplayName = '\" + $('LogDocument').item.json.data.supplier_name.replace(/'/g, \"\\\\'\") + \"'\" }}"
+              },
+              {
+                "name": "minorversion",
+                "value": "75"
+              }
+            ]
+          },
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Accept",
+                "value": "application/json"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.5,
+        "position": [
+          1664,
+          -1136
+        ],
+        "id": "350395ce-4c7d-4467-aff9-2219c9bba270",
+        "name": "FindVendor",
+        "credentials": {
+          "quickBooksOAuth2Api": {
+            "id": "pxn5OvpNLveovnwD",
+            "name": "QuickBooksOAuth"
+          }
+        },
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict",
+              "version": 4
+            },
+            "conditions": [
+              {
+                "id": "41efeac6-2a72-4f8c-931d-91fb1507c6f6",
+                "leftValue": "={{ ($json.QueryResponse?.Vendor ?? []).length }}",
+                "rightValue": 0,
+                "operator": {
+                  "type": "number",
+                  "operation": "gt"
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.4,
+        "position": [
+          1888,
+          -1216
+        ],
+        "id": "756a6206-4fc0-4591-a716-f0c751bfc742",
+        "name": "IFVendorFound"
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "https://sandbox-quickbooks.api.intuit.com/v3/company/9341458863031045/vendor",
+          "authentication": "predefinedCredentialType",
+          "nodeCredentialType": "quickBooksOAuth2Api",
+          "sendQuery": true,
+          "queryParameters": {
+            "parameters": [
+              {
+                "name": "minorversion",
+                "value": "75"
+              }
+            ]
+          },
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Accept",
+                "value": "application/json"
+              }
+            ]
+          },
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify({ DisplayName: $('LogDocument').item.json.data.supplier_name, CurrencyRef: { value: $('LogDocument').item.json.data.currency } }) }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.5,
+        "position": [
+          2112,
+          -1072
+        ],
+        "id": "617311b1-342f-4148-b7c3-1f69fef03206",
+        "name": "CreateVendor",
+        "credentials": {
+          "quickBooksOAuth2Api": {
+            "id": "pxn5OvpNLveovnwD",
+            "name": "QuickBooksOAuth"
+          }
+        },
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "jsCode": "const EXPENSE_ACCOUNT_ID = '31';\nconst HOME_CURRENCY = 'USD';\n\n\nreturn $input.all().map((item, i) => {\n    const doc = $('LogDocument').itemMatching(i).json;\n    const data = doc.data;\n    const vendorId = item.json.QueryResponse?.Vendor?.[0]?.Id ?? item.json.Vendor?.Id;\n    const account = { AccountRef: { value: EXPENSE_ACCOUNT_ID } };\n\n    const lines = (data.rows ?? []).map(r => ({\n        DetailType: 'AccountBasedExpenseLineDetail',\n        Amount: r.amount,\n        Description: r.description ?? undefined,\n        AccountBasedExpenseLineDetail: account,\n    }));\n\n    if (data.tax) {\n        lines.push({\n            DetailType: 'AccountBasedExpenseLineDetail', Amount: data.tax,\n            Description: 'Tax', AccountBasedExpenseLineDetail: account,\n        });\n    }\n\n    let rate;\n    if (data.currency !== HOME_CURRENCY) {\n        rate = $('GetRate').itemMatching(i).json.ExchangeRate?.Rate;\n        if (!rate) throw new Error(`QuickBooks has no ${data.currency} rate for ${data.invoice_date}`);\n    }\n\n    return {\n        json: {\n            bill: {\n                VendorRef: { value: vendorId },\n                CurrencyRef: { value: data.currency },\n                ExchangeRate: rate,\n                TxnDate: data.invoice_date,\n                DocNumber: data.invoice_number?.slice(0, 21),\n                PrivateNote: `invoice-intake document ${doc.id}`,\n                Line: lines,\n            }\n        }\n    };\n});\n"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          2336,
+          -1280
+        ],
+        "id": "21eb9370-66ae-4d3f-8cdc-73ae72b7a537",
+        "name": "BuildBill",
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "https://sandbox-quickbooks.api.intuit.com/v3/company/9341458863031045/bill",
+          "authentication": "predefinedCredentialType",
+          "nodeCredentialType": "quickBooksOAuth2Api",
+          "sendQuery": true,
+          "queryParameters": {
+            "parameters": [
+              {
+                "name": "minorversion",
+                "value": "75"
+              },
+              {
+                "name": "requestid",
+                "value": "={{ 'invoice-intake-' + $('LogDocument').item.json.id }}"
+              }
+            ]
+          },
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Accept",
+                "value": "application/json"
+              }
+            ]
+          },
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify($json.bill) }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.5,
+        "position": [
+          2560,
+          -1360
+        ],
+        "id": "417e1121-6851-4c85-bcd4-05228b058224",
+        "name": "CreateBill",
+        "retryOnFail": true,
+        "waitBetweenTries": 5000,
+        "credentials": {
+          "quickBooksOAuth2Api": {
+            "id": "pxn5OvpNLveovnwD",
+            "name": "QuickBooksOAuth"
+          }
+        },
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "operation": "executeQuery",
+          "query": "UPDATE documents SET qbo_bill_id = $1 WHERE id = $2 RETURNING id;",
+          "options": {
+            "queryReplacement": "={{ [$json.Bill.Id, $('LogDocument').item.json.id] }}"
+          }
+        },
+        "type": "n8n-nodes-base.postgres",
+        "typeVersion": 2.9,
+        "position": [
+          3008,
+          -1408
+        ],
+        "id": "2b1313bd-c8ab-4989-a2cc-e0aecca81f1c",
+        "name": "SaveBillId",
+        "credentials": {
+          "postgres": {
+            "id": "YNYECYC97kiFwaqv",
+            "name": "intake_db"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "operation": "executeQuery",
+          "query": "UPDATE documents \nSET status = 'failed', reasons = reasons || $2::jsonb\nWHERE id = $1\nRETURNING id, status, data, reasons;\n",
+          "options": {
+            "queryReplacement": "={{ [$('LogDocument').item.json.id, JSON.stringify(['quickbooks: ' + ((String($json.error?.description ?? '').match(/Detail\\W+([^\"\\\\]+)/) ?? [])[1] ?? String($json.error?.message ?? 'error')).slice(0, 300)])] }}"
+          }
+        },
+        "type": "n8n-nodes-base.postgres",
+        "typeVersion": 2.9,
+        "position": [
+          2784,
+          -992
+        ],
+        "id": "70dd0baa-d963-4c4b-9c6a-a1373e740f39",
+        "name": "MarkPostFailed",
+        "credentials": {
+          "postgres": {
+            "id": "YNYECYC97kiFwaqv",
+            "name": "intake_db"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "url": "https://sandbox-quickbooks.api.intuit.com/v3/company/9341458863031045/exchangerate",
+          "authentication": "predefinedCredentialType",
+          "nodeCredentialType": "quickBooksOAuth2Api",
+          "sendQuery": true,
+          "queryParameters": {
+            "parameters": [
+              {
+                "name": "minorversion",
+                "value": "75"
+              },
+              {
+                "name": "asofdate",
+                "value": "={{ $('LogDocument').item.json.data.invoice_date }}"
+              },
+              {
+                "name": "sourcecurrencycode",
+                "value": "={{ $('LogDocument').item.json.data.currency }}"
+              }
+            ]
+          },
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Accept",
+                "value": "application/json"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.5,
+        "position": [
+          1440,
+          -1072
+        ],
+        "id": "7cd3e684-5e3e-45d2-b73a-2abafed1e6f3",
+        "name": "GetRate",
+        "credentials": {
+          "quickBooksOAuth2Api": {
+            "id": "pxn5OvpNLveovnwD",
+            "name": "QuickBooksOAuth"
+          }
+        },
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict",
+              "version": 4
+            },
+            "conditions": [
+              {
+                "id": "ac68646a-6f26-4767-8e75-79d31aa1f824",
+                "leftValue": "={{ $('LogDocument').item.json.data.currency }}",
+                "rightValue": "USD",
+                "operator": {
+                  "type": "string",
+                  "operation": "notEquals"
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.4,
+        "position": [
+          1216,
+          -992
+        ],
+        "id": "1eed4d3e-125b-48c8-8035-1bda01691772",
+        "name": "IsForeignCurrency"
       }
     ],
     "connections": {
@@ -572,21 +888,7 @@
         "main": [
           [
             {
-              "node": "AddToReviewQueue",
-              "type": "main",
-              "index": 0
-            }
-          ],
-          [
-            {
-              "node": "NextDocument",
-              "type": "main",
-              "index": 0
-            }
-          ],
-          [
-            {
-              "node": "NextDocument",
+              "node": "IsForeignCurrency",
               "type": "main",
               "index": 0
             }
@@ -594,6 +896,20 @@
           [
             {
               "node": "SlackFailed",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "NextDocument",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "AddToReviewQueue",
               "type": "main",
               "index": 0
             }
@@ -706,6 +1022,154 @@
             }
           ]
         ]
+      },
+      "FindVendor": {
+        "main": [
+          [
+            {
+              "node": "IFVendorFound",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "MarkPostFailed",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "IFVendorFound": {
+        "main": [
+          [
+            {
+              "node": "BuildBill",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "CreateVendor",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "CreateVendor": {
+        "main": [
+          [
+            {
+              "node": "BuildBill",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "MarkPostFailed",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "BuildBill": {
+        "main": [
+          [
+            {
+              "node": "CreateBill",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "MarkPostFailed",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "CreateBill": {
+        "main": [
+          [
+            {
+              "node": "SaveBillId",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "MarkPostFailed",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "SaveBillId": {
+        "main": [
+          [
+            {
+              "node": "NextDocument",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "MarkPostFailed": {
+        "main": [
+          [
+            {
+              "node": "SlackFailed",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "GetRate": {
+        "main": [
+          [
+            {
+              "node": "FindVendor",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "MarkPostFailed",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "IsForeignCurrency": {
+        "main": [
+          [
+            {
+              "node": "GetRate",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "FindVendor",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
       }
     },
     "settings": {
@@ -718,9 +1182,9 @@
     },
     "nodeGroups": [],
     "pinData": {},
-    "versionId": "02635a38-473b-4429-88f0-aea05e7f959d",
-    "activeVersionId": "f13767c2-c39b-43ab-bd49-8c941957aaae",
-    "versionCounter": 432,
+    "versionId": "d5ed6221-d106-4269-89e2-f90862ef1a62",
+    "activeVersionId": "d5ed6221-d106-4269-89e2-f90862ef1a62",
+    "versionCounter": 781,
     "triggerCount": 1,
     "sourceWorkflowId": null,
     "tags": [],
@@ -745,8 +1209,8 @@
       }
     ],
     "versionMetadata": {
-      "name": null,
-      "description": null
+      "name": "Version d5ed6221",
+      "description": ""
     }
   }
 ]

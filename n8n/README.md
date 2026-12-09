@@ -1,8 +1,6 @@
 # n8n workflow
 
-The same extraction as the Python package, run as an n8n workflow. It picks up invoices from email (or a test folder), sends each one to Claude with the same prompt and schema files, runs the checks, and logs every document to Postgres. Documents that need a person go to a review queue and post a message in Slack, and so do failures.
-
-Posting clean invoices to QuickBooks comes next.
+The same extraction as the Python package, run as an n8n workflow. It picks up invoices from email (or a test folder), sends each one to Claude with the same prompt and schema files, runs the checks, and logs every document to Postgres. Clean invoices are posted to QuickBooks Online as bills. Documents that need a person go to a review queue and post a message in Slack, and so do failures.
 
 ## What runs
 
@@ -35,12 +33,17 @@ docker compose up -d
 
 `sql/init.sql` creates the `intake` database and its tables the first time Postgres starts with an empty volume. To start over, run `docker compose down -v`.
 
-Then open http://localhost:5678, import [workflows/invoice-intake.json](workflows/invoice-intake.json) and add four credentials:
+Then open http://localhost:5678, import [workflows/invoice-intake.json](workflows/invoice-intake.json) and add five credentials:
 
 1. **Anthropic:** your API key.
 2. **Postgres:** host `postgres`, database `intake`, and the user and password from `.env`.
 3. **Gmail OAuth2:** needs a Google Cloud project with the Gmail API turned on and an OAuth client of type "Web application". Set its redirect URI to the one n8n shows in the credential dialog (`http://localhost:5678/rest/oauth2-credential/callback`). While the app is in Testing mode, add your own Gmail address as a test user, and expect to reconnect the credential every 7 days.
 4. **Slack API:** a Slack app with the `chat:write` bot scope, installed to the workspace. Paste its bot token (`xoxb-...`) as the access token; the signature secret isn't needed. Invite the bot to the channel with `/invite @invoice-intake`.
+5. **QuickBooks Online OAuth2:** an app on developer.intuit.com with the `com.intuit.quickbooks.accounting` scope. Use its development keys, add the same n8n redirect URI, and set the environment to Sandbox.
+
+In the QuickBooks company, turn on multicurrency (Account and settings → Advanced → Currency) and add the currencies your invoices use. The workflow currently handles USD, EUR, TZS and KES.
+
+In the QuickBooks nodes, replace the company ID in the URLs with yours. In **Build bill**, set `EXPENSE_ACCOUNT_ID` to the Id of the expense account bills should go to, and `HOME_CURRENCY` to the company's home currency. To find the account Id, query `select Id, Name from Account where AccountType = 'Expense'`.
 
 In the Gmail trigger, change the search filter to your own address. Invoices are sent to a plus address like `you+invoices@gmail.com`, so the trigger only reads those emails and not the whole inbox. In the two Slack nodes, pick your channel.
 
@@ -56,8 +59,12 @@ Loop over items (1 file at a time) → Build request → Find duplicate → dupl
                 └ error → Mark failed┘
                                      review    → Add to review queue → Slack message
                                      failed    → Slack alert
-                                     clean     → (QuickBooks, next)
                                      duplicate → (nothing)
+                                     clean     → QuickBooks:
+                                                   foreign currency? → Get rate
+                                                   → Find vendor → (Create vendor if missing)
+                                                   → Build bill → Create bill → Save bill ID
+                                                   any QuickBooks error → Mark post failed → Slack alert
                                      every route → next file
 ```
 
@@ -68,6 +75,9 @@ Loop over items (1 file at a time) → Build request → Find duplicate → dupl
 - **Find duplicate** looks up the hash. Only `clean` and `review` rows count, so a file that failed can be sent again. A forwarded or renamed file has the same bytes, so it's caught. A new scan of the same paper invoice isn't, since its bytes differ.
 - **Claude** retries 3 times, and errors go down a separate branch instead of stopping the run.
 - **Run checks** is `checks.py` written in JavaScript, plus the cost and the routing rule: `clean` when confidence is high and no check fired, otherwise `review`. When confidence isn't high, the reasons include `confidence_low` or `confidence_medium`, so a reviewer can see why the document is there.
+- **QuickBooks** gets every clean document as a bill. The vendor is looked up by supplier name and created in the invoice's currency if it doesn't exist. For a currency other than the company's home currency, the exchange rate for the invoice date comes from QuickBooks' own rates, because the API requires one on foreign-currency bills. Each row becomes a bill line, and the tax becomes one more line, so the bill total matches the invoice. All lines go to one expense account for now. The bill number is the invoice number, and the bill's memo holds the `documents` ID, so a bill can always be traced back. The bill ID is saved in `qbo_bill_id`.
+- **Create bill** sends a `requestid` made from the document ID. If a timeout makes n8n retry, QuickBooks returns the bill it already created instead of making a second one.
+- **Mark post failed** sets the document to `failed` with QuickBooks' error message as the reason, and posts the Slack alert. Since failed documents don't count as duplicates, the file can be sent again after fixing the problem.
 - **Slack messages** show the file, the sender, the supplier, the total and the reasons for a review, or the file and Claude's error message for a failure. Clean documents and duplicates don't post anything. If Slack is down, the document is still logged and the loop goes on.
 - **Loop over items** sends one file at a time through the whole chain, so the time logged for each document is its own.
 
@@ -83,12 +93,15 @@ The Code nodes and SQL queries are also saved as files, so they're easy to read 
 | Mark failed | [code/mark_failed.js](code/mark_failed.js) |
 | Log document | [sql/log_document.sql](sql/log_document.sql) |
 | Add to review queue | [sql/add_to_review_queue.sql](sql/add_to_review_queue.sql) |
+| Build bill | [code/build_bill.js](code/build_bill.js) |
+| Save bill ID | [sql/save_bill_id.sql](sql/save_bill_id.sql) |
+| Mark post failed | [sql/mark_post_failed.sql](sql/mark_post_failed.sql) |
 
 The tables are created by [sql/init.sql](sql/init.sql).
 
 ## Tables
 
-**`documents`** gets one row for every file processed: hash, file name, sender (empty for files from the test folder), status (`clean`, `review`, `failed`, `duplicate`), reasons, the extracted data, model, tokens, cost, seconds, and later the QuickBooks bill ID.
+**`documents`** gets one row for every file processed: hash, file name, sender (empty for files from the test folder), status (`clean`, `review`, `failed`, `duplicate`), reasons, the extracted data, model, tokens, cost, seconds and the QuickBooks bill ID.
 
 **`review_queue`** gets one row for each document that needs a person, with the data and reasons. Its state is `open`, `approved` or `rejected`.
 
@@ -118,6 +131,20 @@ Other things tested:
 - Forwarding an email that had already been processed logged its attachments as `duplicate`, with no Claude call.
 - A broken Claude request posted a failure alert with Claude's own error message ("anthropic-version: header is required").
 - `scan_030.jpg` is a heavy scan of an invoice whose printed total is 2,396.21. Haiku returned 2,396.11, the total calculated from the other fields, but marked it low confidence. So it went to review instead of being posted, and the Slack message showed the number a reviewer needs to check.
+
+### QuickBooks sandbox (2026-12-09)
+
+- Clean invoices in USD and EUR became bills within a few seconds, with the rows, tax, bill number, date and exchange rate. A new supplier was created as a vendor in the invoice's currency, and a known supplier reused its existing vendor.
+- An invoice with a negative "Discount 10%" row posted as a bill with that negative line, and the total matched the invoice (577.75 USD).
+- An invoice emailed from Gmail became a bill about a minute later, with a new vendor created on the way.
+- Sending the same Create bill request twice with the same `requestid` returned the same bill both times.
+- A KES invoice from a supplier whose vendor was set up in EUR was refused by QuickBooks ("You can only use one foreign currency per transaction"). The document was marked `failed` with that reason and posted a Slack alert.
+
+### Known gaps
+
+- **Duplicates after a database reset.** The duplicate check only knows the files in `documents`. If that table is cleared, the same invoice can be posted again. The fix is to also ask QuickBooks whether a bill with that vendor and bill number already exists before posting. The same check will catch an invoice sent again as a different file, like a new scan.
+- **One currency per vendor.** QuickBooks ties each vendor to one currency, so a supplier who bills in two currencies needs a second vendor.
+- **No categories yet.** Every line goes to the same expense account. Choosing the account per line is a separate step.
 
 ## Export
 
