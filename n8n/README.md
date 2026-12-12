@@ -45,7 +45,9 @@ In the QuickBooks company, turn on multicurrency (Account and settings → Advan
 
 In the QuickBooks nodes, replace the company ID in the URLs with yours. In **Build bill**, set `EXPENSE_ACCOUNT_ID` to the Id of the expense account bills should go to, and `HOME_CURRENCY` to the company's home currency. To find the account Id, query `select Id, Name from Account where AccountType = 'Expense'`.
 
-In the Gmail trigger, change the search filter to your own address. Invoices are sent to a plus address like `you+invoices@gmail.com`, so the trigger only reads those emails and not the whole inbox. In the two Slack nodes, pick your channel.
+In the Gmail trigger, change the search filter to your own address. Invoices are sent to a plus address like `you+invoices@gmail.com`, so the trigger only reads those emails and not the whole inbox. In the Slack nodes, pick your channel.
+
+Also import [workflows/invoice-intake-errors.json](workflows/invoice-intake-errors.json), select the Slack credential in it, and choose it under the main workflow's **Settings → Error Workflow**.
 
 ## The workflow
 
@@ -62,7 +64,8 @@ Loop over items (1 file at a time) → Build request → Find duplicate → dupl
                                      duplicate → (nothing)
                                      clean     → QuickBooks:
                                                    foreign currency? → Get rate
-                                                   → Find vendor → (Create vendor if missing)
+                                                   → Find vendor → found? → Find bill → already posted? → Mark QuickBooks duplicate
+                                                                   └ missing → Create vendor
                                                    → Build bill → Create bill → Save bill ID
                                                    any QuickBooks error → Mark post failed → Slack alert
                                      every route → next file
@@ -76,10 +79,12 @@ Loop over items (1 file at a time) → Build request → Find duplicate → dupl
 - **Claude** retries 3 times, and errors go down a separate branch instead of stopping the run.
 - **Run checks** is `checks.py` written in JavaScript, plus the cost and the routing rule: `clean` when confidence is high and no check fired, otherwise `review`. When confidence isn't high, the reasons include `confidence_low` or `confidence_medium`, so a reviewer can see why the document is there.
 - **QuickBooks** gets every clean document as a bill. The vendor is looked up by supplier name and created in the invoice's currency if it doesn't exist. For a currency other than the company's home currency, the exchange rate for the invoice date comes from QuickBooks' own rates, because the API requires one on foreign-currency bills. Each row becomes a bill line, and the tax becomes one more line, so the bill total matches the invoice. All lines go to one expense account for now. The bill number is the invoice number, and the bill's memo holds the `documents` ID, so a bill can always be traced back. The bill ID is saved in `qbo_bill_id`.
+- **Find bill** asks QuickBooks, before posting, whether that vendor already has a bill with this invoice number. For a receipt without a number, it compares that vendor's bills on the same date by total. If one exists, the document is marked `duplicate` with a reason like `duplicate_of_qbo_bill_153` and the existing bill's ID, and nothing is posted. This catches what the hash check can't: the same invoice sent again as a different file (a new scan, a phone photo, a re-exported PDF), and invoices posted before the `documents` table was cleared.
 - **Create bill** sends a `requestid` made from the document ID. If a timeout makes n8n retry, QuickBooks returns the bill it already created instead of making a second one.
-- **Mark post failed** sets the document to `failed` with QuickBooks' error message as the reason, and posts the Slack alert. Since failed documents don't count as duplicates, the file can be sent again after fixing the problem.
+- **Mark post failed** sets the document to `failed` with QuickBooks' error message as the reason (only the short text from QuickBooks' reply, not the whole JSON), and posts the Slack alert. Since failed documents don't count as duplicates, the file can be sent again after fixing the problem.
 - **Slack messages** show the file, the sender, the supplier, the total and the reasons for a review, or the file and Claude's error message for a failure. Clean documents and duplicates don't post anything. If Slack is down, the document is still logged and the loop goes on.
 - **Loop over items** sends one file at a time through the whole chain, so the time logged for each document is its own.
+- **The error workflow** (`invoice-intake-errors`) runs when the main workflow stops on an error that none of its branches handle, like a database failure or a bug in a Code node. It posts the node that failed, the error and a link to that execution. n8n only calls it for runs started by a trigger, not for runs started by hand in the editor.
 
 The Code nodes and SQL queries are also saved as files, so they're easy to read and review without opening n8n:
 
@@ -96,6 +101,8 @@ The Code nodes and SQL queries are also saved as files, so they're easy to read 
 | Build bill | [code/build_bill.js](code/build_bill.js) |
 | Save bill ID | [sql/save_bill_id.sql](sql/save_bill_id.sql) |
 | Mark post failed | [sql/mark_post_failed.sql](sql/mark_post_failed.sql) |
+| Match bill | [code/match_bill.js](code/match_bill.js) |
+| Mark QuickBooks duplicate | [sql/mark_qbo_duplicate.sql](sql/mark_qbo_duplicate.sql) |
 
 The tables are created by [sql/init.sql](sql/init.sql).
 
@@ -140,9 +147,18 @@ Other things tested:
 - Sending the same Create bill request twice with the same `requestid` returned the same bill both times.
 - A KES invoice from a supplier whose vendor was set up in EUR was refused by QuickBooks ("You can only use one foreign currency per transaction"). The document was marked `failed` with that reason and posted a Slack alert.
 
+### Failure tests (2026-12-12)
+
+- **Same invoice, different file.** A copy of an already posted invoice with one byte added had a new hash, so it went through Claude. QuickBooks already had a bill from that vendor with that invoice number, so the document was marked `duplicate_of_qbo_bill_153` and no second bill was made.
+- **Crash outside the error branches.** With an error thrown on purpose in Split attachments, the error workflow posted the node name, the error and a link to the failed execution.
+- **QuickBooks disconnected.** With the credential disconnected, the next clean invoice was marked `failed` with "Unable to sign without access token" and posted a Slack alert.
+- **A PDF that isn't an invoice.** A saved web page went to review with every required field missing and low confidence. Nothing was posted.
+
 ### Known gaps
 
-- **Duplicates after a database reset.** The duplicate check only knows the files in `documents`. If that table is cleared, the same invoice can be posted again. The fix is to also ask QuickBooks whether a bill with that vendor and bill number already exists before posting. The same check will catch an invoice sent again as a different file, like a new scan.
+- **Documents that aren't invoices.** The schema only knows invoices and receipts, so anything else lands in the review queue with empty fields. Adding a "not an invoice" type would let the workflow reject those on its own.
+- **A corrupt file** hasn't been tested yet. It should end as `failed` with Claude's error.
+- **Supplier names read differently.** Vendors are matched on the exact name. If Claude reads a name slightly differently on a new scan ("Mining Furniture" instead of "Mning Furniture"), a second vendor is created, and the QuickBooks duplicate check looks under that new vendor and finds nothing. Matching against the vendor list with a fuzzy comparison would close this.
 - **One currency per vendor.** QuickBooks ties each vendor to one currency, so a supplier who bills in two currencies needs a second vendor.
 - **No categories yet.** Every line goes to the same expense account. Choosing the account per line is a separate step.
 
@@ -154,6 +170,6 @@ After changing the workflow in n8n, export it again so `workflows/` matches:
 ./n8n/export.sh
 ```
 
-The script runs `n8n export:workflow` with the workflow's ID and a fixed file name, so each export overwrites `workflows/invoice-intake.json`. Exporting with `--separate` instead names the file after the workflow ID and leaves a second copy.
+The script runs `n8n export:workflow` for both workflows, each with its ID and a fixed file name, so each export overwrites `workflows/invoice-intake.json` and `workflows/invoice-intake-errors.json`. Exporting with `--separate` instead names the file after the workflow ID and leaves a second copy.
 
 Exports contain credential names and IDs, not the keys themselves.

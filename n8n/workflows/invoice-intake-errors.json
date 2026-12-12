@@ -1,0 +1,107 @@
+[
+  {
+    "updatedAt": "2026-12-12T13:04:13.301Z",
+    "createdAt": "2026-12-12T13:01:39.317Z",
+    "id": "GmuC0YGOnYgYV9sI",
+    "name": "invoice-intake-errors",
+    "description": null,
+    "active": true,
+    "isArchived": false,
+    "nodes": [
+      {
+        "parameters": {},
+        "type": "n8n-nodes-base.errorTrigger",
+        "typeVersion": 1,
+        "position": [
+          0,
+          0
+        ],
+        "id": "56d73fd8-2eb4-4ac4-9138-1190d0d9c275",
+        "name": "ErrorTrigger"
+      },
+      {
+        "parameters": {
+          "select": "channel",
+          "channelId": {
+            "__rl": true,
+            "value": "C0CQWSHMJPN",
+            "mode": "id"
+          },
+          "text": "=:rotating_light: *Workflow error* in {{ $json.workflow.name }}\n*Node:* {{ $json.execution.lastNodeExecuted }}\n*Error:* {{ $json.execution.error.message }}\n*Execution:* {{ $json.execution.url }}",
+          "otherOptions": {
+            "includeLinkToWorkflow": false
+          }
+        },
+        "type": "n8n-nodes-base.slack",
+        "typeVersion": 2.7,
+        "position": [
+          224,
+          0
+        ],
+        "id": "6498d7e5-f901-43b0-8bd3-53bcb63af50c",
+        "name": "Slack",
+        "webhookId": "6bec9c5b-1140-4e70-94db-a8d15cff84d9",
+        "credentials": {
+          "slackApi": {
+            "id": "0C9wzKKN0oAbQV0C",
+            "name": "SlackAPI"
+          }
+        },
+        "onError": "continueRegularOutput"
+      }
+    ],
+    "connections": {
+      "ErrorTrigger": {
+        "main": [
+          [
+            {
+              "node": "Slack",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "settings": {
+      "executionOrder": "v1",
+      "binaryMode": "separate"
+    },
+    "staticData": null,
+    "meta": {
+      "templateCredsSetupCompleted": true
+    },
+    "nodeGroups": [],
+    "pinData": {},
+    "versionId": "dab6412d-ad92-4d38-9f67-a4ac104b3659",
+    "activeVersionId": "dab6412d-ad92-4d38-9f67-a4ac104b3659",
+    "versionCounter": 12,
+    "triggerCount": 0,
+    "sourceWorkflowId": null,
+    "tags": [],
+    "shared": [
+      {
+        "updatedAt": "2026-12-12T13:01:39.317Z",
+        "createdAt": "2026-12-12T13:01:39.317Z",
+        "role": "workflow:owner",
+        "workflowId": "GmuC0YGOnYgYV9sI",
+        "projectId": "QZDlr2V1VigVXr7U",
+        "project": {
+          "updatedAt": "2026-12-04T20:23:09.451Z",
+          "createdAt": "2026-12-04T20:19:24.704Z",
+          "id": "QZDlr2V1VigVXr7U",
+          "name": "Ramadhan Pembe <owner@viniralabs.com>",
+          "type": "personal",
+          "icon": null,
+          "description": null,
+          "customTelemetryTags": [],
+          "creatorId": "d7a87f0c-6f50-42bc-8348-9af9d8d98bd2"
+        }
+      }
+    ],
+    "versionMetadata": {
+      "name": "Version dab6412d",
+      "description": ""
+    }
+  }
+]

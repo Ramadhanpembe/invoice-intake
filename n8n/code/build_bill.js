@@ -5,7 +5,10 @@ const HOME_CURRENCY = 'USD';
 return $input.all().map((item, i) => {
     const doc = $('LogDocument').itemMatching(i).json;
     const data = doc.data;
-    const vendorId = item.json.QueryResponse?.Vendor?.[0]?.Id ?? item.json.Vendor?.Id;
+    const vendorId = (
+        $('FindVendor').itemMatching(i).json.QueryResponse?.Vendor?.[0]?.Id 
+        ?? $('CreateVendor').itemMatching(i).json.Vendor?.Id
+    );
     const account = { AccountRef: { value: EXPENSE_ACCOUNT_ID } };
 
     const lines = (data.rows ?? []).map(r => ({
