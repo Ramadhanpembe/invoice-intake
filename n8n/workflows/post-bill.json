@@ -1,0 +1,746 @@
+[
+  {
+    "updatedAt": "2026-12-25T21:04:17.170Z",
+    "createdAt": "2026-12-25T20:02:20.531Z",
+    "id": "7mp0J67paQbfuLjB",
+    "name": "post-bill",
+    "description": null,
+    "active": true,
+    "isArchived": false,
+    "nodes": [
+      {
+        "parameters": {
+          "url": "https://sandbox-quickbooks.api.intuit.com/v3/company/9341458863031045/query",
+          "authentication": "predefinedCredentialType",
+          "nodeCredentialType": "quickBooksOAuth2Api",
+          "sendQuery": true,
+          "queryParameters": {
+            "parameters": [
+              {
+                "name": "query",
+                "value": "={{ \"select * from Vendor where DisplayName = '\" + $('Input').item.json.data.supplier_name.replace(/'/g, \"\\\\'\") + \"'\" }}"
+              },
+              {
+                "name": "minorversion",
+                "value": "75"
+              }
+            ]
+          },
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Accept",
+                "value": "application/json"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.5,
+        "position": [
+          560,
+          320
+        ],
+        "id": "e4c0ccb0-0120-4ad0-9ece-83098c78b51b",
+        "name": "FindVendor",
+        "credentials": {
+          "quickBooksOAuth2Api": {
+            "id": "pxn5OvpNLveovnwD",
+            "name": "QuickBooksOAuth"
+          }
+        },
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict",
+              "version": 4
+            },
+            "conditions": [
+              {
+                "id": "41efeac6-2a72-4f8c-931d-91fb1507c6f6",
+                "leftValue": "={{ ($json.QueryResponse?.Vendor ?? []).length }}",
+                "rightValue": 0,
+                "operator": {
+                  "type": "number",
+                  "operation": "gt"
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.4,
+        "position": [
+          784,
+          256
+        ],
+        "id": "ac3e3eb4-859e-4fa6-8473-137e7f5a80cc",
+        "name": "IFVendorFound"
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "https://sandbox-quickbooks.api.intuit.com/v3/company/9341458863031045/vendor",
+          "authentication": "predefinedCredentialType",
+          "nodeCredentialType": "quickBooksOAuth2Api",
+          "sendQuery": true,
+          "queryParameters": {
+            "parameters": [
+              {
+                "name": "minorversion",
+                "value": "75"
+              }
+            ]
+          },
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Accept",
+                "value": "application/json"
+              }
+            ]
+          },
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify({ DisplayName: $('Input').item.json.data.supplier_name, CurrencyRef: { value: $('Input').item.json.data.currency } }) }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.5,
+        "position": [
+          1456,
+          560
+        ],
+        "id": "bad293e8-409b-4166-993d-2495edc42099",
+        "name": "CreateVendor",
+        "credentials": {
+          "quickBooksOAuth2Api": {
+            "id": "pxn5OvpNLveovnwD",
+            "name": "QuickBooksOAuth"
+          }
+        },
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "jsCode": "const EXPENSE_ACCOUNT_ID = '31';\nconst HOME_CURRENCY = 'USD';\n\n\nreturn $input.all().map((item, i) => {\n    const doc = $('Input').itemMatching(i).json;\n    const data = doc.data;\n    const vendorId = (\n        $('FindVendor').itemMatching(i).json.QueryResponse?.Vendor?.[0]?.Id \n        ?? $('CreateVendor').itemMatching(i).json.Vendor?.Id\n    );\n    const account = { AccountRef: { value: EXPENSE_ACCOUNT_ID } };\n\n    const lines = (data.rows ?? []).map(r => ({\n        DetailType: 'AccountBasedExpenseLineDetail',\n        Amount: r.amount,\n        Description: r.description ?? undefined,\n        AccountBasedExpenseLineDetail: account,\n    }));\n\n    if (data.tax) {\n        lines.push({\n            DetailType: 'AccountBasedExpenseLineDetail', Amount: data.tax,\n            Description: 'Tax', AccountBasedExpenseLineDetail: account,\n        });\n    }\n\n    let rate;\n    if (data.currency !== HOME_CURRENCY) {\n        rate = $('GetRate').itemMatching(i).json.ExchangeRate?.Rate;\n        if (!rate) throw new Error(`QuickBooks has no ${data.currency} rate for ${data.invoice_date}`);\n    }\n\n    return {\n        json: {\n            bill: {\n                VendorRef: { value: vendorId },\n                CurrencyRef: { value: data.currency },\n                ExchangeRate: rate,\n                TxnDate: data.invoice_date,\n                DocNumber: data.invoice_number?.slice(0, 21),\n                PrivateNote: `invoice-intake document ${doc.id}`,\n                Line: lines,\n            }\n        }\n    };\n});\n"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          1680,
+          176
+        ],
+        "id": "8586b730-3552-4763-9ecf-ccf9cb45a911",
+        "name": "BuildBill",
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "https://sandbox-quickbooks.api.intuit.com/v3/company/9341458863031045/bill",
+          "authentication": "predefinedCredentialType",
+          "nodeCredentialType": "quickBooksOAuth2Api",
+          "sendQuery": true,
+          "queryParameters": {
+            "parameters": [
+              {
+                "name": "minorversion",
+                "value": "75"
+              },
+              {
+                "name": "requestid",
+                "value": "={{ 'invoice-intake-' + $('Input').item.json.id }}"
+              }
+            ]
+          },
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Accept",
+                "value": "application/json"
+              }
+            ]
+          },
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify($json.bill) }}",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.5,
+        "position": [
+          1904,
+          112
+        ],
+        "id": "18f69bb6-7771-4c10-9e45-40685d6d15e6",
+        "name": "CreateBill",
+        "retryOnFail": true,
+        "waitBetweenTries": 5000,
+        "credentials": {
+          "quickBooksOAuth2Api": {
+            "id": "pxn5OvpNLveovnwD",
+            "name": "QuickBooksOAuth"
+          }
+        },
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "operation": "executeQuery",
+          "query": "UPDATE documents SET qbo_bill_id = $1 WHERE id = $2 RETURNING id, 'posted' AS status, qbo_bill_id AS bill_id;",
+          "options": {
+            "queryReplacement": "={{ [$json.Bill.Id, $('Input').item.json.id] }}"
+          }
+        },
+        "type": "n8n-nodes-base.postgres",
+        "typeVersion": 2.9,
+        "position": [
+          2128,
+          64
+        ],
+        "id": "1585cbdb-7539-4f74-9a23-9471d725c838",
+        "name": "SaveBillId",
+        "credentials": {
+          "postgres": {
+            "id": "YNYECYC97kiFwaqv",
+            "name": "intake_db"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "operation": "executeQuery",
+          "query": "UPDATE documents \nSET status = 'failed', reasons = reasons || $2::jsonb\nWHERE id = $1\nRETURNING id, status, data, reasons;\n",
+          "options": {
+            "queryReplacement": "={{ [$('Input').item.json.id, JSON.stringify(['quickbooks: ' + (() => {\n  const raw = String($json.error?.description ?? $json.error?.message ?? 'error');\n  const pick = re => (raw.match(re) ?? [])[1];\n  return (pick(/detail\\\\*\"\\s*:\\s*\\\\*\"([^\"\\\\]+)/i) ?? pick(/message\\\\*\"\\s*:\\s*\\\\*\"([^\"\\\\]+)/i) ?? raw).slice(0, 300);\n})()])] }}"
+          }
+        },
+        "type": "n8n-nodes-base.postgres",
+        "typeVersion": 2.9,
+        "position": [
+          2128,
+          496
+        ],
+        "id": "6166f552-c4b7-4932-bccd-8f9402928a4d",
+        "name": "MarkPostFailed",
+        "credentials": {
+          "postgres": {
+            "id": "YNYECYC97kiFwaqv",
+            "name": "intake_db"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "url": "https://sandbox-quickbooks.api.intuit.com/v3/company/9341458863031045/exchangerate",
+          "authentication": "predefinedCredentialType",
+          "nodeCredentialType": "quickBooksOAuth2Api",
+          "sendQuery": true,
+          "queryParameters": {
+            "parameters": [
+              {
+                "name": "minorversion",
+                "value": "75"
+              },
+              {
+                "name": "asofdate",
+                "value": "={{ $('Input').item.json.data.invoice_date }}"
+              },
+              {
+                "name": "sourcecurrencycode",
+                "value": "={{ $('Input').item.json.data.currency }}"
+              }
+            ]
+          },
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Accept",
+                "value": "application/json"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.5,
+        "position": [
+          336,
+          400
+        ],
+        "id": "4c6f4296-3026-4710-84fb-c5515a4f54ef",
+        "name": "GetRate",
+        "credentials": {
+          "quickBooksOAuth2Api": {
+            "id": "pxn5OvpNLveovnwD",
+            "name": "QuickBooksOAuth"
+          }
+        },
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict",
+              "version": 4
+            },
+            "conditions": [
+              {
+                "id": "ac68646a-6f26-4767-8e75-79d31aa1f824",
+                "leftValue": "={{ $('Input').item.json.data.currency }}",
+                "rightValue": "USD",
+                "operator": {
+                  "type": "string",
+                  "operation": "notEquals"
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.4,
+        "position": [
+          112,
+          464
+        ],
+        "id": "784b35cb-ecfc-48f1-bd28-c3eaec310301",
+        "name": "IsForeignCurrency"
+      },
+      {
+        "parameters": {
+          "url": "https://sandbox-quickbooks.api.intuit.com/v3/company/9341458863031045/query",
+          "authentication": "predefinedCredentialType",
+          "nodeCredentialType": "quickBooksOAuth2Api",
+          "sendQuery": true,
+          "queryParameters": {
+            "parameters": [
+              {
+                "name": "minorversion",
+                "value": "75"
+              },
+              {
+                "name": "query",
+                "value": "={{ (() => {\n  const d = $('Input').item.json.data;\n  const v = $json.QueryResponse.Vendor[0].Id;\n  return d.invoice_number\n    ? `select Id, TotalAmt from Bill where VendorRef = '${v}' and DocNumber = '${d.invoice_number.slice(0, 21).replace(/'/g, \"\\\\'\")}'`\n    : `select Id, TotalAmt from Bill where VendorRef = '${v}' and TxnDate = '${d.invoice_date}'`;\n})() }}"
+              }
+            ]
+          },
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Accept",
+                "value": "application/json"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.5,
+        "position": [
+          1008,
+          160
+        ],
+        "id": "bf590e23-a789-460d-8a2f-db7ebfb6ab13",
+        "name": "FindBill",
+        "credentials": {
+          "quickBooksOAuth2Api": {
+            "id": "pxn5OvpNLveovnwD",
+            "name": "QuickBooksOAuth"
+          }
+        },
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "jsCode": "return $input.all().map((item, i) => {\n    const data = $('Input').itemMatching(i).json.data;\n    const bills = item.json.QueryResponse?.Bill ?? [];\n    const match = data.invoice_number\n        ? bills[0]\n        : bills.find(b => Math.abs(b.TotalAmt - data.total) <= 0.01);\n    return { json: { existing_bill_id: match?.Id ?? null } };\n});\n"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          1232,
+          80
+        ],
+        "id": "11b7759f-93b3-4441-b269-6e1dc8fd7bbc",
+        "name": "MatchBill"
+      },
+      {
+        "parameters": {
+          "operation": "executeQuery",
+          "query": "UPDATE documents\nSET status  = CASE WHEN qbo_bill_id = $3 THEN status  ELSE 'duplicate' END,\n    reasons = CASE WHEN qbo_bill_id = $3 THEN reasons ELSE $2::jsonb END,\n    qbo_bill_id = $3\nWHERE id = $1\nRETURNING id,\n          CASE WHEN status = 'duplicate' THEN 'duplicate' ELSE 'posted' END AS status,\n          qbo_bill_id AS bill_id;",
+          "options": {
+            "queryReplacement": "={{ [$('Input').item.json.id, JSON.stringify(['duplicate_of_qbo_bill_' + $json.existing_bill_id]), $json.existing_bill_id] }}"
+          }
+        },
+        "type": "n8n-nodes-base.postgres",
+        "typeVersion": 2.9,
+        "position": [
+          1680,
+          -16
+        ],
+        "id": "b91dbddf-560a-4af2-9cab-75d6eeb708d2",
+        "name": "MarkQboDuplicate",
+        "credentials": {
+          "postgres": {
+            "id": "YNYECYC97kiFwaqv",
+            "name": "intake_db"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict",
+              "version": 4
+            },
+            "conditions": [
+              {
+                "id": "762246a8-7aee-4ab8-bd1e-a85bc9c1e1e1",
+                "leftValue": "={{ $json.existing_bill_id }}",
+                "rightValue": "",
+                "operator": {
+                  "type": "string",
+                  "operation": "notEmpty",
+                  "singleValue": true
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.4,
+        "position": [
+          1456,
+          80
+        ],
+        "id": "bb1962db-6658-43ae-8065-1d3286e7f1f5",
+        "name": "IFBillExists"
+      },
+      {
+        "parameters": {
+          "jsCode": "return $input.all().map(item => {\n    const src = item.json.body ?? item.json;\n    return { json: { id: String(src.id ?? src.document_id), data: src.data } };\n});\n"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          -112,
+          464
+        ],
+        "id": "a1107caf-6cbf-4f37-8947-db225424b632",
+        "name": "Input"
+      },
+      {
+        "parameters": {
+          "inputSource": "passthrough"
+        },
+        "type": "n8n-nodes-base.executeWorkflowTrigger",
+        "typeVersion": 1.3,
+        "position": [
+          -336,
+          560
+        ],
+        "id": "4e1c14d0-72aa-43d6-8eed-f24527b343fa",
+        "name": "When Executed by Another Workflow"
+      },
+      {
+        "parameters": {
+          "httpMethod": "POST",
+          "path": "post-bill",
+          "authentication": "headerAuth",
+          "responseMode": "lastNode",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2.2,
+        "position": [
+          -336,
+          368
+        ],
+        "id": "a94f0fef-b748-4244-bdd9-ed475efbcac8",
+        "name": "Webhook",
+        "webhookId": "6dba5cb3-3ddf-40b9-ba1a-d95d79f1d061",
+        "credentials": {
+          "httpHeaderAuth": {
+            "id": "PRsMIXLziX5oCAKk",
+            "name": "WebhookAuth"
+          }
+        }
+      }
+    ],
+    "connections": {
+      "FindVendor": {
+        "main": [
+          [
+            {
+              "node": "IFVendorFound",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "MarkPostFailed",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "IFVendorFound": {
+        "main": [
+          [
+            {
+              "node": "FindBill",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "CreateVendor",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "CreateVendor": {
+        "main": [
+          [
+            {
+              "node": "BuildBill",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "MarkPostFailed",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "BuildBill": {
+        "main": [
+          [
+            {
+              "node": "CreateBill",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "MarkPostFailed",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "CreateBill": {
+        "main": [
+          [
+            {
+              "node": "SaveBillId",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "MarkPostFailed",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "GetRate": {
+        "main": [
+          [
+            {
+              "node": "FindVendor",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "MarkPostFailed",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "IsForeignCurrency": {
+        "main": [
+          [
+            {
+              "node": "GetRate",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "FindVendor",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "FindBill": {
+        "main": [
+          [
+            {
+              "node": "MatchBill",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "MarkPostFailed",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "MatchBill": {
+        "main": [
+          [
+            {
+              "node": "IFBillExists",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "IFBillExists": {
+        "main": [
+          [
+            {
+              "node": "MarkQboDuplicate",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "BuildBill",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Input": {
+        "main": [
+          [
+            {
+              "node": "IsForeignCurrency",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "When Executed by Another Workflow": {
+        "main": [
+          [
+            {
+              "node": "Input",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Webhook": {
+        "main": [
+          [
+            {
+              "node": "Input",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "settings": {
+      "executionOrder": "v1",
+      "binaryMode": "separate",
+      "timeSavedMode": "fixed",
+      "errorWorkflow": "GmuC0YGOnYgYV9sI",
+      "callerPolicy": "workflowsFromSameOwner",
+      "availableInMCP": false
+    },
+    "staticData": null,
+    "meta": {
+      "templateCredsSetupCompleted": true
+    },
+    "nodeGroups": [],
+    "pinData": {},
+    "versionId": "f836143e-34a2-4c15-a9e9-e8c3f60503eb",
+    "activeVersionId": "f836143e-34a2-4c15-a9e9-e8c3f60503eb",
+    "versionCounter": 26,
+    "triggerCount": 1,
+    "sourceWorkflowId": null,
+    "tags": [],
+    "shared": [
+      {
+        "updatedAt": "2026-12-25T20:02:20.531Z",
+        "createdAt": "2026-12-25T20:02:20.531Z",
+        "role": "workflow:owner",
+        "workflowId": "7mp0J67paQbfuLjB",
+        "projectId": "QZDlr2V1VigVXr7U",
+        "project": {
+          "updatedAt": "2026-12-04T20:23:09.451Z",
+          "createdAt": "2026-12-04T20:19:24.704Z",
+          "id": "QZDlr2V1VigVXr7U",
+          "name": "Ramadhan Pembe <owner@viniralabs.com>",
+          "type": "personal",
+          "icon": null,
+          "description": null,
+          "customTelemetryTags": [],
+          "creatorId": "d7a87f0c-6f50-42bc-8348-9af9d8d98bd2"
+        }
+      }
+    ],
+    "versionMetadata": {
+      "name": "Version f836143e",
+      "description": ""
+    }
+  }
+]

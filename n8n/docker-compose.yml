@@ -49,6 +49,7 @@ services:
             - ../schema:/files/schema:ro
             - ../data/docs:/files/docs:ro
             - ./workflows:/home/node/workflows
+            - ../storage:/files/storage
         depends_on:
             - postgres
 

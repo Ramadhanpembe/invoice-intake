@@ -22,7 +22,9 @@ for (const [i, item] of $input.all().entries()) {
     out.push({
         json: {
             file_name: bin.fileName,
+            file_ext: ext,
             sha256: crypto.createHash('sha256').update(buffer).digest('hex'),
+            sender: item.json.sender ?? null,
             started_at: Date.now(),
             body: {
                 model: MODEL,
@@ -31,7 +33,6 @@ for (const [i, item] of $input.all().entries()) {
                 output_config: {effort: 'low', format: { type: 'json_schema', schema: SCHEMA }},
                 messages: [{ role: 'user', content: [fileBlock, { type: 'text', text: USER }] }],
             },
-            sender: item.json.sender ?? null,
         },
         binary: item.binary,
     });

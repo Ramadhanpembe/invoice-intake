@@ -15,6 +15,7 @@ CREATE TABLE documents (
     cost_usd        numeric(10, 5),
     seconds         numeric(6, 2),
     qbo_bill_id     text,
+    file_path       text,
     created_at      timestamptz NOT NULL DEFAULT now()
 );
 
