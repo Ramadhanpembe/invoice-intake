@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}{{ item.file_name }} · Invoice review{% endblock %}
+
+{% block content %}
+<p><a href="/">← Back to the queue</a></p>
+<h1>{{ item.file_name }}</h1>
+<p class="muted">
+    Received {{ item.created_at.strftime("%d %b %Y %H:%M") }}
+    {% if item.sender %} from {{ item.sender }}{% endif %}
+</p>
+
+<div class="split">
+    <section class="doc">
+        {% if is_pdf %}
+            <iframe src="/files/{{ item.id }}" title="{{ item.file_name }}"></iframe>
+        {% else %}
+            <img src="/files/{{ item.id }}" alt="{{ item.file_name }}">
+        {% endif %}
+    </section>
+
+    {% include "_panel.html" %}
+</div>
+{% endblock %}

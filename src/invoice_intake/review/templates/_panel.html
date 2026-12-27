@@ -1,0 +1,60 @@
+{% macro field(name, label, value) %}
+<label class="field {{ 'flag' if name in flagged }}">
+    <span>{{ label }}</span>
+    <input name="{{ name }}" value="{{ value if value is not none }}">
+</label>
+{% endmacro %}
+
+{% macro cell(name, value) %}
+<td class="{{ 'flag' if name in flagged }}">
+    <input name="{{ name }}" value="{{ value if value is not none }}">
+</td>
+{% endmacro %}
+
+<form id="panel" class="panel" hx-post="/items/{{ item_id }}/check" hx-target="this" hx-swap="outerHTML">
+    <h2>Why it needs review</h2>
+    {% if reasons %}
+    <ul class="reasons">
+        {% for code in reasons %}
+            <li>{{ explain(code) }} <small class="muted">{{ code }}</small></li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p class="ok">All checks pass with these values.</p>
+    {% endif %}
+
+    <h2>What claude read <small class="muted">({{ data.document_type }})</small></h2>
+    <div class="fields">
+        {{ field("supplier_name", "Supplier", data.supplier_name) }}
+        {{ field("customer_name", "Customer", data.customer_name) }}
+        {{ field("invoice_number", "Invoice number", data.invoice_number) }}
+        {{ field("invoice_date", "Date (YYYY-MM-DD)", data.invoice_date) }}
+        {{ field("currency", "Currency", data.currency) }}
+        {{ field("subtotal", "Subtotal", data.subtotal) }}
+        {{ field("tax", "Tax", data.tax) }}
+        {{ field("total", "Total", data.total) }}
+    </div>
+
+    <h2>Rows</h2>
+    <table class="rows">
+        <thead>
+            <tr><th>#</th><th>Description</th><th>Qty</th><th>Unit price</th><th>Amount</th></tr>
+        </thead>
+        <tbody>
+            {% for row in data.rows %}
+            {% set i = loop.index %}
+            <tr>
+                <td>{{ i }}</td>
+                {{ cell("rows-%d-description" %i, row.description) }}
+                {{ cell("rows-%d-quantity" %i, row.quantity) }}
+                {{ cell("rows-%d-unit_price" %i, row.unit_price) }}
+                {{ cell("rows-%d-amount" %i, row.amount) }}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p class="actions">
+        <button type="submit">Re-check</button>
+        <small class="muted">Nothing is saved yet.</small>
+    </p>
+</form>

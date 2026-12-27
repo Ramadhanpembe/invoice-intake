@@ -8,7 +8,7 @@ Needs Python 3.14 and [uv](https://docs.astral.sh/uv/).
 
 ```bash
 uv sync
-cp .env.example .env   # then add your ANTHROPIC_API_KEY
+cp .env.example .env   # then fill in the values
 ```
 
 ## Usage
@@ -27,6 +27,35 @@ To make test invoices, see [data/README.md](data/README.md).
 ## n8n workflow
 
 The same pipeline also runs as an n8n workflow, in Docker with Postgres. It reads invoices sent as email attachments to a Gmail address, uses the same prompt and schema files, runs the checks and skips files it has already processed. Clean invoices are posted to QuickBooks Online as bills, in the invoice's currency. Documents that need a person go to a review queue with a Slack message, failures post a Slack alert, and every document is logged with its status, cost and time. Setup and results are in [n8n/README.md](n8n/README.md).
+
+## Review page
+
+A small web page for the documents in the review queue, built with FastAPI, Jinja templates and htmx. The code is in [src/invoice_intake/review/](src/invoice_intake/review/), and it reads the same Postgres database as the n8n workflow.
+
+It needs two more values in `.env` (see `.env.example`):
+
+- `REVIEW_DATABASE_URL`: the `intake` database at `localhost:5432`, with the Postgres user and password from `n8n/.env`
+- `STORAGE_DIR`: the folder where n8n stores the original files, `storage/documents`
+
+Start it from the project root, so the storage path resolves:
+
+```bash
+uv run uvicorn invoice_intake.review.app:app --reload --port 8001
+```
+
+What it does so far:
+
+- The queue page at http://localhost:8001 lists the open items with the file, supplier, total and reasons.
+- Each item opens a page with the original PDF or photo on the left and what Claude read on the right, in fields you can edit. The reasons are written in plain English, and the fields they point at are highlighted. For a row whose quantity times unit price doesn't match its amount, that's the three cells of that row.
+- **Re-check** sends the edited values to the server, runs them through `checks.py` (the same rules as the workflow) and swaps in the panel with the new reasons, without reloading the page. Claude's confidence isn't part of a re-check, since a person has now read the document.
+
+Files are served by queue item id, and only from `STORAGE_DIR`, so the page never shows a path on disk or serves anything outside that folder.
+
+Tried on the six open items (2026-12-27). On `scan_021.jpg`, the checks flagged row 4. Changing that row's amount to quantity times unit price cleared the row flag but made the subtotal check fire, because the original amount was the one that matched the subtotal. So the misread was in the quantity or the unit price, and the photo is what settles it. That kind of back and forth is what the page is for.
+
+Nothing is saved yet. Approve (post the bill through the `post-bill` webhook and close the item) and Reject with a note come next.
+
+Known limit: a value that isn't a number, like `12,5o`, comes back as an empty field marked missing, instead of an error that says what's wrong.
 
 ## Checks
 

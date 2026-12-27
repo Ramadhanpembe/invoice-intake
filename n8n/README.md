@@ -125,7 +125,7 @@ The tables are created by [sql/init.sql](sql/init.sql).
 
 If your `documents` table was created before `file_path` existed, add it with `ALTER TABLE documents ADD COLUMN file_path text;`.
 
-**`review_queue`** gets one row for each document that needs a person, with the data and reasons. Its state is `open`, `approved` or `rejected`.
+**`review_queue`** gets one row for each document that needs a person, with the data and reasons. Its state is `open`, `approved` or `rejected`. The review page lists the open rows and shows each one next to its stored file; see [Review page](../README.md#review-page) in the main README.
 
 To clear both tables and reset the IDs:
 
