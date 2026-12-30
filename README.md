@@ -2,6 +2,20 @@
 
 Reads invoices and receipts (PDF, JPEG or PNG) with Claude and turns them into JSON that matches `schema/invoice.schema.json`. Each run also reports token usage, cost in USD and how long the call took.
 
+## How it works
+
+```mermaid
+flowchart LR
+    intake["<b>n8n: invoice-intake</b><br>emailed PDF or photo<br>skip files already seen<br>Claude Haiku 5.5 reads it<br>check rows, totals, dates"] --> clean{"Clean and<br>high<br>confidence?"}
+    clean -->|yes| post["<b>n8n: post-bill</b><br>find or create the vendor<br>skip bills QuickBooks has<br>create the QuickBooks bill"]
+    clean -->|no| queue["Review queue<br>+ Slack<br>message"]
+    queue --> page["<b>Review page</b><br>file next to<br>editable fields,<br>Re-check"]
+    page -->|approve| post
+    page -->|reject with<br>a note| closed["Closed,<br>nothing posted"]
+```
+
+Every document is logged in Postgres with its status, reasons, cost and time, and failures post a Slack alert. The step-by-step workflow is in [n8n/README.md](n8n/README.md), and the review page is described [below](#review-page).
+
 ## Setup
 
 Needs Python 3.14 and [uv](https://docs.astral.sh/uv/).
