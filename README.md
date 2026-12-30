@@ -32,12 +32,13 @@ The same pipeline also runs as an n8n workflow, in Docker with Postgres. It read
 
 A small web page for the documents in the review queue, built with FastAPI, Jinja templates and htmx. The code is in [src/invoice_intake/review/](src/invoice_intake/review/), and it reads the same Postgres database as the n8n workflow.
 
-It needs four more values in `.env` (see `.env.example`):
+It needs five more values in `.env` (see `.env.example`):
 
 - `REVIEW_DATABASE_URL`: the `intake` database at `localhost:5432`, with the Postgres user and password from `n8n/.env`
 - `STORAGE_DIR`: the folder where n8n stores the original files, `storage/documents`
 - `POST_BILL_URL`: the `post-bill` webhook, `http://localhost:5678/webhook/post-bill`
 - `POST_BILL_API_KEY`: the same key as `WEBHOOK_API_KEY` in `n8n/.env`
+- `TIMEZONE`: the timezone for times on the page, like `Africa/Dar_es_Salaam` (UTC if not set)
 
 Start it from the project root, so the storage path resolves:
 
@@ -65,7 +66,6 @@ Known limits:
 
 - A value that isn't a number, like `12,5o`, comes back as an empty field marked missing, instead of an error that says what's wrong.
 - A supplier can only be posted in the currency QuickBooks already has for them (see [Known gaps](n8n/README.md#known-gaps)).
-- Times on the page are in UTC.
 
 ## Checks
 

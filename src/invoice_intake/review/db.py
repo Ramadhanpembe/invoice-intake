@@ -8,10 +8,11 @@ from psycopg.types.json import Jsonb
 
 load_dotenv()
 DATABASE_URL = os.environ["REVIEW_DATABASE_URL"]
+TIMEZONE = os.environ.get("TIMEZONE", "UTC")
 
 
 def connect():
-    return psycopg.connect(DATABASE_URL, row_factory=dict_row)
+    return psycopg.connect(DATABASE_URL, row_factory=dict_row, options=f"-c timezone={TIMEZONE}")
 
 
 def open_items() -> list[dict]:
