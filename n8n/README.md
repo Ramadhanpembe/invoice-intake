@@ -186,6 +186,7 @@ Other things tested:
 - **Documents that aren't invoices.** The schema only knows invoices and receipts, so anything else lands in the review queue with empty fields. Adding a "not an invoice" type would let the workflow reject those on its own.
 - **A corrupt file** hasn't been tested yet. It should end as `failed` with Claude's error.
 - **Supplier names read differently.** Vendors are matched on the exact name. If Claude reads a name slightly differently on a new scan ("Mining Furniture" instead of "Mning Furniture"), a second vendor is created, and the QuickBooks duplicate check looks under that new vendor and finds nothing. Matching against the vendor list with a fuzzy comparison would close this.
+- **Possible duplicates with a misread number.** Find bill matches on vendor and invoice number. When a scan is misread (INV-0494 instead of INV_6494), the same invoice can be posted twice, which happened once in testing (bills 154 and 157). Looking for a bill from the same vendor with the same total in the last few weeks, and sending a match to review as a possible duplicate, would close this.
 - **One currency per vendor.** QuickBooks ties each vendor to one currency, so a supplier who bills in two currencies needs a second vendor.
 - **No categories yet.** Every line goes to the same expense account. Choosing the account per line is a separate step.
 

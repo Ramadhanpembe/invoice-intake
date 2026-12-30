@@ -76,6 +76,8 @@ Tried on the six open items (2026-12-27 and 2026-12-30). On `scan_021.jpg`, the 
 
 With row 4 set to 8 × 22.48 from the photo, all checks passed and approving it posted bill 157. For `hard_014.pdf` I stopped n8n before approving: the page said "Nothing was posted. Couldn't reach n8n", and after starting n8n again the same click posted bill 158, with no second bill. `hard_002.pdf` is a EUR invoice from a supplier QuickBooks already has as a USD vendor, so QuickBooks refused it ("You can only use one foreign currency per transaction"). The page showed that message and kept the item open. Rejecting `scan_022.jpg` without a note was refused, and with a note it closed the item.
 
+Bill 157 turned out to be a mistake on my part. `scan_021.jpg` was a heavy scan of an invoice already posted as bill 154 from its PDF. Claude misread the year (2025 instead of 2026) and one digit of the number (INV-0494 instead of INV_6494). Neither breaks the arithmetic, so the page only flagged row 4, and `confidence_low` ("Check every value") was the only hint. I fixed the row, approved, and QuickBooks got a second copy of the bill, which I then deleted. The QuickBooks duplicate check matches on the invoice number, so a misread number gets past it (see [Known gaps](n8n/README.md#known-gaps)).
+
 Known limits:
 
 - A value that isn't a number, like `12,5o`, comes back as an empty field marked missing, instead of an error that says what's wrong.
