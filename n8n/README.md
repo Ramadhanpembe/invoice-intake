@@ -85,11 +85,11 @@ Webhook POST /webhook/post-bill ┴→ Input → foreign currency? → Get rate
 - **Manual trigger** and **Read files from disk** feed files from `data/docs/` for testing, through the same loop.
 - **Build request** reads the prompt and schema files, hashes the file (SHA-256) and builds the Claude request: a document block for PDFs, an image block for JPEG and PNG. Other file types are skipped.
 - **Save file** writes the original file to `storage/documents/<sha256>.<ext>` before anything else can fail, so every document, failed ones included, can be shown on the review page. The path goes in the `file_path` column. A duplicate has the same name and bytes, so it never makes a second copy.
-- **Find duplicate** looks up the hash. Only `clean` and `review` rows count, so a file that failed can be sent again. A forwarded or renamed file has the same bytes, so it's caught. A new scan of the same paper invoice isn't, since its bytes differ.
+- **Find duplicate** looks up the hash. Only `clean`, `review`, `approved` and `rejected` rows count, so a file that failed can be sent again. A forwarded or renamed file has the same bytes, so it's caught. A new scan of the same paper invoice isn't, since its bytes differ.
 - **Claude** retries 3 times, and errors go down a separate branch instead of stopping the run.
 - **Run checks** is `checks.py` written in JavaScript, plus the cost and the routing rule: `clean` when confidence is high and no check fired, otherwise `review`. When confidence isn't high, the reasons include `confidence_low` or `confidence_medium`, so a reviewer can see why the document is there.
 - **Post bill** calls the `post-bill` workflow for every clean document and waits for its answer. If the answer is `failed`, the main workflow posts the Slack alert.
-- **`post-bill`** can be started two ways: by the main workflow, or by a POST to its webhook with `{ "document_id": …, "data": {…} }` and the `X-Api-Key` header. The review page will use the webhook to post a bill when someone approves a document. **Input** turns both kinds of call into the same `id` and `data`. Every run ends with one answer: `{"id", "status": "posted", "bill_id"}`, `{"id", "status": "duplicate", "bill_id"}` or the failed document with its reasons.
+- **`post-bill`** can be started two ways: by the main workflow, or by a POST to its webhook with `{ "document_id": …, "data": {…} }` and the `X-Api-Key` header. The review page uses the webhook to post a bill when someone approves a document. **Input** turns both kinds of call into the same `id` and `data`. Every run ends with one answer: `{"id", "status": "posted", "bill_id"}`, `{"id", "status": "duplicate", "bill_id"}` or the failed document with its reasons.
 - **QuickBooks** gets every clean document as a bill. The vendor is looked up by supplier name and created in the invoice's currency if it doesn't exist. For a currency other than the company's home currency, the exchange rate for the invoice date comes from QuickBooks' own rates, because the API requires one on foreign-currency bills. Each row becomes a bill line, and the tax becomes one more line, so the bill total matches the invoice. All lines go to one expense account for now. The bill number is the invoice number, and the bill's memo holds the `documents` ID, so a bill can always be traced back. The bill ID is saved in `qbo_bill_id`.
 - **Find bill** asks QuickBooks, before posting, whether that vendor already has a bill with this invoice number. For a receipt without a number, it compares that vendor's bills on the same date by total. If one exists, the document is marked `duplicate` with a reason like `duplicate_of_qbo_bill_153` and the existing bill's ID, and nothing is posted. If the bill found is the document's own bill (it was already posted, and someone approves it again), the status is left alone and the answer is `posted` with that bill. This catches what the hash check can't: the same invoice sent again as a different file (a new scan, a phone photo, a re-exported PDF), and invoices posted before the `documents` table was cleared.
 - **Create bill** sends a `requestid` made from the document ID. If a timeout makes n8n retry, QuickBooks returns the bill it already created instead of making a second one.
@@ -121,11 +121,11 @@ The tables are created by [sql/init.sql](sql/init.sql).
 
 ## Tables
 
-**`documents`** gets one row for every file processed: hash, file name, sender (empty for files from the test folder), status (`clean`, `review`, `failed`, `duplicate`), reasons, the extracted data, model, tokens, cost, seconds, the QuickBooks bill ID and the path of the stored file.
+**`documents`** gets one row for every file processed: hash, file name, sender (empty for files from the test folder), status (`clean`, `review`, `approved`, `rejected`, `failed`, `duplicate`), reasons, the extracted data, model, tokens, cost, seconds, the QuickBooks bill ID and the path of the stored file.
 
 If your `documents` table was created before `file_path` existed, add it with `ALTER TABLE documents ADD COLUMN file_path text;`.
 
-**`review_queue`** gets one row for each document that needs a person, with the data and reasons. Its state is `open`, `approved` or `rejected`. The review page lists the open rows and shows each one next to its stored file; see [Review page](../README.md#review-page) in the main README.
+**`review_queue`** gets one row for each document that needs a person, with the data and reasons. Its state is `open`, `approved` or `rejected`. Closing an item sets the state, a note and `resolved_at`, and sets the document's status to match. On approve, `data` is replaced by the values the reviewer corrected, while `documents.data` keeps what Claude read. The review page lists the open rows and shows each one next to its stored file; see [Review page](../README.md#review-page) in the main README.
 
 To clear both tables and reset the IDs:
 
@@ -174,6 +174,12 @@ Other things tested:
 - A clean invoice from the test folder was posted through `post-bill`, with its file saved under `storage/documents/` and the path in `file_path`. A KES invoice for a vendor set up in EUR came back from `post-bill` as `failed`, and the main workflow posted the alert.
 - Posting a review document through the webhook returned `posted` with the new bill ID. Posting it again returned `posted` with the same bill, without a second bill and without changing the document's status.
 - A request with a wrong key was refused with 403 before the workflow ran.
+
+### Approvals from the review page (2026-12-30)
+
+- Two review documents were approved on the review page and became bills 157 and 158, with the reviewer's corrections in the bill.
+- With n8n stopped, approving posted nothing and the item stayed open. After starting n8n, the same approve posted one bill.
+- A EUR invoice from a supplier set up in QuickBooks as USD was refused ("You can only use one foreign currency per transaction"). `post-bill` marked the document `failed`, and its review item stayed open for a person to reject or fix.
 
 ### Known gaps
 

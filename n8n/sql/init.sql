@@ -6,7 +6,7 @@ CREATE TABLE documents (
     sha256          text NOT NULL,
     file_name       text NOT NULL,
     sender          text,
-    status          text NOT NULL CHECK (status IN ('clean', 'review', 'failed', 'duplicate')),
+    status          text NOT NULL CHECK (status IN ('clean', 'review', 'approved', 'rejected', 'failed', 'duplicate')),
     reasons         jsonb NOT NULL DEFAULT '[]',
     data            jsonb,
     model           text,

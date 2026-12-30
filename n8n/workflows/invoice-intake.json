@@ -1,6 +1,6 @@
 [
   {
-    "updatedAt": "2026-12-25T20:47:47.017Z",
+    "updatedAt": "2026-12-29T23:01:35.776Z",
     "createdAt": "2026-12-04T20:30:12.032Z",
     "id": "rDi0DbDAWsgTYgJV",
     "name": "invoice-intake",
@@ -23,7 +23,7 @@
       },
       {
         "parameters": {
-          "fileSelector": "=/files/docs/inv_007.pdf",
+          "fileSelector": "=/files/docs/{hard_002.pdf,hard_009.pdf,hard_014.pdf,scan_021.jpg,scan_022.jpg,scan_024.jpg}",
           "options": {}
         },
         "type": "n8n-nodes-base.readWriteFile",
@@ -49,7 +49,7 @@
       {
         "parameters": {
           "operation": "executeQuery",
-          "query": "SELECT (\n  SELECT id \n  FROM documents \n  WHERE sha256 = $1 AND status IN ('clean', 'review')\n  LIMIT 1\n)::INT AS duplicate_of;",
+          "query": "SELECT (\n  SELECT id \n  FROM documents \n  WHERE sha256 = $1 AND status IN ('clean', 'review', 'approved', 'rejected')\n  LIMIT 1\n)::INT AS duplicate_of;\n  ",
           "options": {
             "queryBatching": "independently",
             "queryReplacement": "={{ $json.sha256 }}"
@@ -840,9 +840,9 @@
     },
     "nodeGroups": [],
     "pinData": {},
-    "versionId": "9a0873ed-8ab8-4a3f-b01f-3ce1f93130c5",
-    "activeVersionId": "9a0873ed-8ab8-4a3f-b01f-3ce1f93130c5",
-    "versionCounter": 969,
+    "versionId": "62f2ef3c-f0ca-4224-91a1-ac1968a1b6cb",
+    "activeVersionId": "62f2ef3c-f0ca-4224-91a1-ac1968a1b6cb",
+    "versionCounter": 973,
     "triggerCount": 1,
     "sourceWorkflowId": null,
     "tags": [],
@@ -867,7 +867,7 @@
       }
     ],
     "versionMetadata": {
-      "name": "Version 9a0873ed",
+      "name": "Version 62f2ef3c",
       "description": ""
     }
   }
