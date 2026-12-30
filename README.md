@@ -1,6 +1,23 @@
 # invoice-intake
 
-Reads invoices and receipts (PDF, JPEG or PNG) with Claude and turns them into JSON that matches `schema/invoice.schema.json`. Each run also reports token usage, cost in USD and how long the call took.
+Invoices arrive by email as PDFs or phone photos. Claude reads each one into structured data, code checks that the numbers add up, and clean invoices become bills in QuickBooks Online with no one touching them. Anything that doesn't add up, or that Claude wasn't sure about, goes to a review page. There a person sees the original next to what was read, fixes what's wrong, and approves or rejects it.
+
+Built with n8n, Claude Haiku 5.5, Python, Postgres, FastAPI and htmx, and tested against a QuickBooks Online sandbox.
+
+![A blurry photo of an invoice on the review page, with the total flagged](docs/screenshots/review-item.png)
+
+*A photo of an invoice whose printed total is 10.00 higher than its subtotal plus tax. The checks caught it, and the page highlights the three fields involved.*
+
+## Results
+
+On 88 test documents (clean PDFs, tricky layouts and photos with blur, tilt and noise):
+
+- **46 were posted automatically, and none of those were wrong.** The other 42 went to review. Every document Claude misread was marked low confidence, so none of the misreads reached QuickBooks on their own.
+- On the 58 PDFs, every field was read correctly and every deliberate mistake in the test set (wrong totals, missing invoice numbers) was flagged.
+- **About $0.0009 per document** with Claude Haiku 5.5, and about 4 seconds.
+- The same file sent twice is skipped without calling Claude, and an invoice QuickBooks already has is not posted again.
+
+The numbers come from a Python eval that scores every run against hand-checked answers. Details are under [Eval results](#eval-results) below.
 
 ## How it works
 
@@ -14,7 +31,34 @@ flowchart LR
     page -->|reject with<br>a note| closed["Closed,<br>nothing posted"]
 ```
 
-Every document is logged in Postgres with its status, reasons, cost and time, and failures post a Slack alert. The step-by-step workflow is in [n8n/README.md](n8n/README.md), and the review page is described [below](#review-page).
+Every document is logged in Postgres with its status, reasons, cost and time, and failures post a Slack alert. The node-by-node workflow is in [n8n/README.md](n8n/README.md), and the review page is described [below](#review-page).
+
+![The invoice-intake workflow in n8n](docs/screenshots/n8n-invoice-intake.png)
+
+![The post-bill workflow in n8n](docs/screenshots/n8n-post-bill.png)
+
+## What the team sees
+
+A Slack message for each document that needs a person, then the queue on the review page:
+
+<img src="docs/screenshots/slack-review.png" alt="Slack review messages" width="420">
+
+![The review queue](docs/screenshots/review-queue.png)
+
+After approval, the item shows what happened, and the bill is in QuickBooks with the invoice's lines, currency and exchange rate. The memo holds the document's ID, so every bill can be traced back to its file:
+
+![An approved item on the review page](docs/screenshots/approved-item.png)
+
+![A bill in QuickBooks Online](docs/screenshots/quickbooks-bill.png)
+
+## What it doesn't do yet
+
+- Supplier names and invoice numbers are matched exactly, so a misread one can create a second vendor or let a duplicate bill through. This happened once in testing, as described under [Review page](#review-page).
+- Every line goes to one expense account. Choosing the account per line is a separate step.
+- QuickBooks ties each vendor to one currency, so a supplier who bills in two currencies needs a second vendor.
+- It runs locally in Docker. Deploying it behind a login is the next step.
+
+The full list is under [Known gaps](n8n/README.md#known-gaps).
 
 ## Setup
 
@@ -118,7 +162,7 @@ Each run writes one JSON file per document and a `summary.md` to `eval/runs/<dat
 
 Use `--limit 5` to try only the first few documents. If a run stops partway, pass the same folder name to `--run-name` and it will skip the documents it already did.
 
-## Results
+## Eval results
 
 ### Clean set (30 invoices, 2026-11-28)
 
