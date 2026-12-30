@@ -19,6 +19,12 @@
         {% endif %}
     </section>
 
-    {% include "_panel.html" %}
+    {% if message %}
+        {% set kind = "muted" %}
+        {% include "_done.html" %}
+    {% else %}
+        {% include "_panel.html" %}
+    {% endif %}
+    
 </div>
 {% endblock %}

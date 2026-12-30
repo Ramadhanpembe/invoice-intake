@@ -3,6 +3,7 @@ import os
 import psycopg
 from dotenv import load_dotenv
 from psycopg.rows import dict_row
+from psycopg.types.json import Jsonb
 
 
 load_dotenv()
@@ -43,6 +44,8 @@ def get_item(item_id: int) -> dict | None:
                     r.data,
                     r.reasons,
                     r.state,
+                    r.note,
+                    r.resolved_at,
                     r.created_at,
                     d.id            AS document_id,
                     d.file_name,
@@ -54,4 +57,28 @@ def get_item(item_id: int) -> dict | None:
             """, 
             (item_id,),
         ).fetchone()
+
+
+def close_item(item_id: int, state: str, note: str | None = None,
+                data: dict | None = None) -> bool:
+    with connect() as conn:
+        row = conn.execute(
+            """
+                UPDATE review_queue
+                SET state = %s,
+                    note = %s,
+                    data = COALESCE(%s, data),
+                    resolved_at = now()
+                WHERE id = %s AND state = 'open'
+                RETURNING document_id
+            """,
+            (state, note, Jsonb(data) if data is not None else None, item_id),
+        ).fetchone()
+        if row is None:
+            return False
+        conn.execute(
+            "UPDATE documents SET status = %s WHERE id = %s",
+            (state, row["document_id"]),
+        )
+        return True
     

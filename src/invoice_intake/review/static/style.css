@@ -101,3 +101,19 @@ button {
     font: inherit;
     cursor: pointer;
 }
+.error {
+    color: #b91c1c;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 4px;
+    padding: 8px 10px;
+}
+button.secondary {
+    background: #fff;
+    color: #b91c1c;
+    border-color: #b91c1c;
+}
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}

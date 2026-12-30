@@ -32,10 +32,12 @@ The same pipeline also runs as an n8n workflow, in Docker with Postgres. It read
 
 A small web page for the documents in the review queue, built with FastAPI, Jinja templates and htmx. The code is in [src/invoice_intake/review/](src/invoice_intake/review/), and it reads the same Postgres database as the n8n workflow.
 
-It needs two more values in `.env` (see `.env.example`):
+It needs four more values in `.env` (see `.env.example`):
 
 - `REVIEW_DATABASE_URL`: the `intake` database at `localhost:5432`, with the Postgres user and password from `n8n/.env`
 - `STORAGE_DIR`: the folder where n8n stores the original files, `storage/documents`
+- `POST_BILL_URL`: the `post-bill` webhook, `http://localhost:5678/webhook/post-bill`
+- `POST_BILL_API_KEY`: the same key as `WEBHOOK_API_KEY` in `n8n/.env`
 
 Start it from the project root, so the storage path resolves:
 
@@ -43,19 +45,27 @@ Start it from the project root, so the storage path resolves:
 uv run uvicorn invoice_intake.review.app:app --reload --port 8001
 ```
 
-What it does so far:
+What it does:
 
 - The queue page at http://localhost:8001 lists the open items with the file, supplier, total and reasons.
 - Each item opens a page with the original PDF or photo on the left and what Claude read on the right, in fields you can edit. The reasons are written in plain English, and the fields they point at are highlighted. For a row whose quantity times unit price doesn't match its amount, that's the three cells of that row.
 - **Re-check** sends the edited values to the server, runs them through `checks.py` (the same rules as the workflow) and swaps in the panel with the new reasons, without reloading the page. Claude's confidence isn't part of a re-check, since a person has now read the document.
+- **Approve and post** appears once a re-check passes. The server runs the checks again before doing anything, then sends the corrected values to the `post-bill` webhook. When QuickBooks creates the bill, the item closes as `approved` with the note "Posted as QuickBooks bill N", and the corrected values are saved in `review_queue.data`. `documents.data` keeps what Claude read, so the two can be compared later.
+- If QuickBooks already has that bill, the item closes as `rejected` with a note naming the existing bill. If QuickBooks refuses the bill or n8n can't be reached, the page shows the reason, nothing is posted, and the item stays open with the edited values still in the form.
+- **Reject** needs a short note and closes the item without posting anything.
+- Both buttons ask for confirmation first, and Approve is disabled while its request runs, so a double click can't post twice. A closed item's link (from the Slack message, say) shows what happened and when, instead of the form.
 
 Files are served by queue item id, and only from `STORAGE_DIR`, so the page never shows a path on disk or serves anything outside that folder.
 
-Tried on the six open items (2026-12-27). On `scan_021.jpg`, the checks flagged row 4. Changing that row's amount to quantity times unit price cleared the row flag but made the subtotal check fire, because the original amount was the one that matched the subtotal. So the misread was in the quantity or the unit price, and the photo is what settles it. That kind of back and forth is what the page is for.
+Tried on the six open items (2026-12-27 and 2026-12-30). On `scan_021.jpg`, the checks flagged row 4. Changing that row's amount to quantity times unit price cleared the row flag but made the subtotal check fire, because the original amount was the one that matched the subtotal. So the misread was in the quantity or the unit price, and the photo is what settles it. That kind of back and forth is what the page is for.
 
-Nothing is saved yet. Approve (post the bill through the `post-bill` webhook and close the item) and Reject with a note come next.
+With row 4 set to 8 × 22.48 from the photo, all checks passed and approving it posted bill 157. For `hard_014.pdf` I stopped n8n before approving: the page said "Nothing was posted. Couldn't reach n8n", and after starting n8n again the same click posted bill 158, with no second bill. `hard_002.pdf` is a EUR invoice from a supplier QuickBooks already has as a USD vendor, so QuickBooks refused it ("You can only use one foreign currency per transaction"). The page showed that message and kept the item open. Rejecting `scan_022.jpg` without a note was refused, and with a note it closed the item.
 
-Known limit: a value that isn't a number, like `12,5o`, comes back as an empty field marked missing, instead of an error that says what's wrong.
+Known limits:
+
+- A value that isn't a number, like `12,5o`, comes back as an empty field marked missing, instead of an error that says what's wrong.
+- A supplier can only be posted in the currency QuickBooks already has for them (see [Known gaps](n8n/README.md#known-gaps)).
+- Times on the page are in UTC.
 
 ## Checks
 
